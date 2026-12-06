@@ -49,6 +49,17 @@ jobs:
               state: 'open',
               per_page: 100,
             })
+            for (const issue of open.data) {
+              if (issue.pull_request) continue
+              if (issue.title === title || !issue.title.startsWith('Content check failed')) continue
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: issue.number,
+                state: 'closed',
+                state_reason: 'not_planned',
+              })
+            }
             if (open.data.some((issue) => issue.title === title)) {
               core.info('An issue for this date already exists.')
               return
