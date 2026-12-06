@@ -86,8 +86,8 @@ sources:
     publisher: Neon
     url: https://neon.com/pricing
     tier: primary
-    retrievedAt: 2026-11-05
-    note: Page says last updated 2026-10-31. Free storage is 1 GB per project, 20 GB per account.
+    retrievedAt: 2026-12-06
+    note: Page says last updated 2026-12-01. Free storage is 1 GB per project, 20 GB per account. Databricks acquired Neon; the Postgres product is branded Lakebase Postgres.
 
   - id: src-better-auth-security
     title: Security
