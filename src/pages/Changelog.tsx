@@ -5,6 +5,29 @@ import { CONTENT_MANIFEST as manifest } from '@/content/generated/manifest'
 
 const entries = [
   {
+    date: '2026-12-06',
+    version: '0.5.1',
+    title: 'Deep links, review dates and advisory patches',
+    changes: [
+      'Fixed production deep links: every route now serves the app on a direct visit or refresh instead of returning 404.',
+      'Re-checked the Neon Free plan limits against the pricing page updated 2026-12-01; the figures are unchanged and the claim moves to its next review window.',
+      'Patched the critical cross-spawn and low minimatch dev advisories.',
+      'The weekly check now closes superseded drift reports instead of leaving one open issue per Monday.',
+    ],
+    verified: [
+      'Deep links verified on production against the deployed build; /path, /verification, /module/f-git and /cheatsheets returned 404 before the fix.',
+      'npm audit reports 4 moderate dev-only advisories in drizzle-kit\'s esbuild chain; the cross-spawn critical is resolved.',
+      'The full local suite passes: validation, lint, strict typecheck, 60 unit tests, 27/27 snippets and 52/52 e2e including 44 axe scans.',
+      'check:links reports 200/200 sources reachable on 6 Dec 2026.',
+    ],
+    quarantined: [
+      'Google and GitHub OAuth remain disabled until provider credentials are configured.',
+    ],
+    deferred: [
+      'The next production deploy of this fix needs an explicit go-ahead because it auto-deploys from main.',
+    ],
+  },
+  {
     date: '2026-11-19',
     version: '0.5.0',
     title: 'A reading-first redesign and an agent-ready library',

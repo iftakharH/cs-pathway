@@ -1,6 +1,6 @@
 {
   "name": "cs-pathway",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "private": true,
   "type": "module",
   "description": "A source-verified roadmap, tracker and cheatsheet library for CS students heading into 2027.",

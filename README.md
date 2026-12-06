@@ -304,10 +304,10 @@ Three findings matter more than the table:
   skill and `AGENTS.md` were discovered in print mode.
 
 `npm run check:versions` compares every stamped tool with its registry. The current result is
-12 current, 2 behind, 3 intentional baselines and 42 manual. Docker 29.7.2 built and ran the
+11 current, 3 behind, 3 intentional baselines and 42 manual. Docker 29.7.2 built and ran the
 cheatsheet's multi-stage Dockerfile against a minimal Node app on `node:24-alpine` on 18 Nov 2026
-(UTC); the container ran non-root and returned the test response. 29.10.0 is newer and flagged for
-a re-check. TypeScript
+(UTC); the container ran non-root and returned the test response. Docker 29.10.1, Transformers
+5.26.0 and PEFT 0.22.0 are newer and flagged for a re-check. TypeScript
 snippets are stamped 7.0.2 after the whole repository and every snippet typechecked with it; the
 dev compiler stays at 6.0.3 because `typescript-eslint` requires `<6.1`. PostgreSQL is stamped
 18.6 after all seven SQL snippets matched on Neon; 18.7 is newer and treated as a baseline.
@@ -327,7 +327,7 @@ uses an illustrative post-money conversion, not a named accelerator's terms. Com
 tax and payment rules are explicitly left to the official page for the reader's jurisdiction,
 because those rules cannot be stated accurately worldwide.
 
-## Verification (19 Nov 2026)
+## Verification (6 Dec 2026)
 
 | Check | Result |
 | --- | --- |
@@ -342,9 +342,9 @@ because those rules cannot be stated accurately worldwide.
 | `npm run test:auth` | Pass: sign-up, state write, export, cross-user isolation and delete against Neon |
 | Vercel preview | Pass: `/api/auth/ok`, sign-up, sign-in, session, state PUT/GET and account deletion |
 | Lighthouse mobile | 6 Nov 2026: Performance 99-100 and accessibility 100 on home, module, harnesses, sign-in and verification |
-| `npm run check:links` | 198/200 reachable on 6 Nov 2026; 2 bot-blocked (OpenAI docs and pricing return 403) |
-| `npm run check:stale` | No claims past review (last run 19 Nov 2026) |
-| `npm run check:versions` | 12 current, 2 behind, 3 intentional baselines, 42 manual review |
+| `npm run check:links` | 200/200 reachable on 6 Dec 2026 |
+| `npm run check:stale` | N1 re-checked against neon.com/pricing on 6 Dec 2026; no claims past review |
+| `npm run check:versions` | 11 current, 3 behind, 3 intentional baselines, 42 manual review |
 | `npm audit` | 4 moderate dev-only advisories in drizzle-kit's esbuild chain; no runtime dependency reported |
 
 Not run or not verified on that date: Google/GitHub OAuth with real provider credentials and a
@@ -370,12 +370,12 @@ chunks; the global session check is a small fetch-backed hook.
   Docker was built and run successfully; the stamp moves only after the newer tag is checked.
 - Email verification and password reset are out of scope until a free sender is confirmed.
 - Two links are blocked to automated checkers; both are valid pages in a browser.
-- `npm audit` reports 4 moderate dev-only advisories in drizzle-kit's esbuild chain. Dependabot's
-  minimatch/esbuild update path is blocked by an eslint peer resolution; no production dependency
-  is reported.
-- CI and the weekly workflow have run on GitHub. Issue #1 tracks the original Docker 28 drift;
-  Docker 29.7.2 is now built and run, but the issue is still open because the current GitHub token
-  cannot write issues. Close it after reviewing the build. Dependabot is enabled.
+- `npm audit` reports 4 moderate dev-only advisories in drizzle-kit's esbuild chain. The critical
+  cross-spawn and low minimatch advisories were patched on 6 Dec 2026; no production dependency is
+  reported.
+- CI and the weekly workflow have run on GitHub. Issues #1-#6 report version drift (Docker,
+  Transformers, PEFT); the current GitHub token cannot close them, so the workflow now closes
+  superseded reports itself from the next weekly run. Dependabot is enabled.
 
 ## License and ownership
 
