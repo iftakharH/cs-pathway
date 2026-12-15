@@ -350,7 +350,7 @@ because those rules cannot be stated accurately worldwide.
 | axe-core                 | 0 serious/critical on 22 representative routes in both themes                                                                            |
 | `npm run test:auth`      | Pass: profile and profile-less writes, tombstones, export, cross-user isolation, bad-date and unknown-tombstone 400, delete against Neon |
 | Production               | `cs-pathway.vercel.app` serves deep links and `/api/health`; account flows verified on the Vercel preview and local API                  |
-| Lighthouse mobile        | 16 Dec 2026: Performance 97-100 and accessibility 100 on home, module, harnesses, sign-in and verification                               |
+| Lighthouse mobile        | 16 Dec 2026 (0.7.0): Performance 93-100 and accessibility 100 on home, module, harnesses, sign-in and verification                         |
 | `npm run check:links`    | 200/200 reachable on 16 Dec 2026                                                                                                         |
 | `npm run check:stale`    | No claims past review on 16 Dec 2026                                                                                                     |
 | `npm run check:versions` | 13 current, 1 behind, 3 intentional baselines, 42 manual review                                                                          |
