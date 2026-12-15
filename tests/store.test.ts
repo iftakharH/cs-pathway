@@ -5,7 +5,9 @@ import {
   dueReviewItems,
   exportGuestJson,
   getSnapshot,
+  hasProgress,
   importGuestJson,
+  mergeGuestStates,
   recordQuiz,
   recordReviewAnswer,
   resetGuestData,
@@ -13,6 +15,7 @@ import {
   setPlacement,
   setProfile,
   togglePin,
+  type GuestState,
 } from '@/lib/store'
 
 beforeEach(() => {
@@ -144,5 +147,102 @@ describe('guest store', () => {
     expect(reset?.box).toBe(0)
     expect(reset?.misses).toBe(2)
     expect(reset?.lastReviewedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+  })
+})
+
+describe('hasProgress', () => {
+  it('counts tool state, placement and questions even without a profile', () => {
+    expect(hasProgress(EMPTY_STATE)).toBe(false)
+    expect(hasProgress({ ...EMPTY_STATE, tools: { runway: { months: 8 } } })).toBe(true)
+    expect(
+      hasProgress({
+        ...EMPTY_STATE,
+        review: { shipped: '', blocked: '', next: '', updatedAt: '2026-12-01' },
+      }),
+    ).toBe(true)
+  })
+})
+
+describe('mergeGuestStates', () => {
+  const t1 = '2026-12-01T10:00:00.000Z'
+  const t2 = '2026-12-02T10:00:00.000Z'
+  const t3 = '2026-12-03T10:00:00.000Z'
+
+  function state(patch: Partial<GuestState>): GuestState {
+    return { ...EMPTY_STATE, ...patch }
+  }
+
+  it('keeps the newest progress and unions notes and pins', () => {
+    const server = state({
+      progress: { 'f-git': { status: 'in_progress', updatedAt: t1 } },
+      notes: {
+        'module:f-git': { body: 'server copy', updatedAt: t1 },
+        'module:p1-node': { body: 'server only', updatedAt: t1 },
+      },
+      pins: { 'git-undo': t1 },
+    })
+    const local = state({
+      progress: {
+        'f-git': { status: 'done', updatedAt: t2 },
+        'p1-react': { status: 'in_progress', updatedAt: t2 },
+      },
+      notes: {
+        'module:f-git': { body: 'browser copy', updatedAt: t2 },
+        'module:p1-react': { body: 'browser only', updatedAt: t2 },
+      },
+      pins: { 'git-undo': t2, 'mcp-server': t2 },
+    })
+
+    const merged = mergeGuestStates(server, t1, local)
+    expect(merged.progress['f-git']?.status).toBe('done')
+    expect(merged.progress['p1-react']?.status).toBe('in_progress')
+    expect(merged.notes['module:f-git']?.body).toBe('browser copy')
+    expect(merged.notes['module:p1-node']?.body).toBe('server only')
+    expect(merged.notes['module:p1-react']?.body).toBe('browser only')
+    expect(Object.keys(merged.pins).sort()).toEqual(['git-undo', 'mcp-server'])
+  })
+
+  it('keeps the server copy for conflicts when the account is newer', () => {
+    const server = state({
+      notes: { 'module:f-git': { body: 'account wins', updatedAt: t3 } },
+      profile: { hoursPerWeek: 6, targetPhase: '1', startedAt: t1 },
+      tools: { runway: { months: 6 } },
+    })
+    const local = state({
+      notes: {
+        'module:f-git': { body: 'stale browser copy', updatedAt: t1 },
+        'module:p1-node': { body: 'local only', updatedAt: t1 },
+      },
+      profile: { hoursPerWeek: 12, targetPhase: '2', startedAt: t1 },
+      tools: { runway: { months: 2 }, pricing: { seats: 20 } },
+    })
+
+    const merged = mergeGuestStates(server, t3, local)
+    expect(merged.notes['module:f-git']?.body).toBe('account wins')
+    expect(merged.notes['module:p1-node']?.body).toBe('local only')
+    expect(merged.profile?.hoursPerWeek).toBe(6)
+    expect(merged.tools).toEqual({ runway: { months: 6 }, pricing: { seats: 20 } })
+  })
+
+  it('takes the newer browser profile when the browser copy is newer', () => {
+    const server = state({ profile: { hoursPerWeek: 6, targetPhase: '1', startedAt: t1 } })
+    const local = state({
+      profile: { hoursPerWeek: 10, targetPhase: '2', startedAt: t2 },
+      progress: { 'f-git': { status: 'done', updatedAt: t3 } },
+    })
+    expect(mergeGuestStates(server, t1, local).profile?.hoursPerWeek).toBe(10)
+  })
+
+  it('deduplicates activity and keeps the newest 200 entries', () => {
+    const server = state({ activity: [{ at: t2, kind: 'note:saved', refId: 'module:f-git' }] })
+    const local = state({
+      activity: [
+        { at: t3, kind: 'quiz:completed', refId: 'f-git' },
+        { at: t2, kind: 'note:saved', refId: 'module:f-git' },
+      ],
+    })
+    const merged = mergeGuestStates(server, t1, local)
+    expect(merged.activity).toHaveLength(2)
+    expect(merged.activity[0]?.at).toBe(t3)
   })
 })

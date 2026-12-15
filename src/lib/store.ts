@@ -155,7 +155,11 @@ function normaliseImport(raw: unknown): GuestState | null {
   const notes: GuestState['notes'] = {}
   if (isRecord(raw.notes)) {
     for (const [key, value] of Object.entries(raw.notes)) {
-      if (!isRecord(value) || typeof value.body !== 'string' || typeof value.updatedAt !== 'string') {
+      if (
+        !isRecord(value) ||
+        typeof value.body !== 'string' ||
+        typeof value.updatedAt !== 'string'
+      ) {
         return null
       }
       if (value.body.length > MAX_NOTE_LENGTH) return null
@@ -219,7 +223,8 @@ function normaliseImport(raw: unknown): GuestState | null {
       shipped: typeof raw.review.shipped === 'string' ? raw.review.shipped : '',
       blocked: typeof raw.review.blocked === 'string' ? raw.review.blocked : '',
       next: typeof raw.review.next === 'string' ? raw.review.next : '',
-      updatedAt: typeof raw.review.updatedAt === 'string' ? raw.review.updatedAt : new Date().toISOString(),
+      updatedAt:
+        typeof raw.review.updatedAt === 'string' ? raw.review.updatedAt : new Date().toISOString(),
     }
   }
 
@@ -314,7 +319,10 @@ function update(updater: (current: GuestState) => GuestState) {
 function record(kind: string, refId: string, current: GuestState): GuestState {
   return {
     ...current,
-    activity: [{ at: new Date().toISOString(), kind, refId }, ...current.activity].slice(0, MAX_ACTIVITY),
+    activity: [{ at: new Date().toISOString(), kind, refId }, ...current.activity].slice(
+      0,
+      MAX_ACTIVITY,
+    ),
   }
 }
 
@@ -353,17 +361,13 @@ export function setPlacement(placement: GuestState['placement']) {
 
 export function setModuleStatus(moduleId: string, status: ModuleStatus) {
   update((current) =>
-    record(
-      `module:${status}`,
-      moduleId,
-      {
-        ...current,
-        progress: {
-          ...current.progress,
-          [moduleId]: { status, updatedAt: new Date().toISOString() },
-        },
+    record(`module:${status}`, moduleId, {
+      ...current,
+      progress: {
+        ...current.progress,
+        [moduleId]: { status, updatedAt: new Date().toISOString() },
       },
-    ),
+    }),
   )
 }
 
@@ -459,9 +463,13 @@ export function dueReviewItems(
     .sort((a, b) => a.dueAt.localeCompare(b.dueAt))
 }
 
-export function saveNote(key: string, body: string): { ok: boolean; error?: string } {  const trimmed = body.trim()
+export function saveNote(key: string, body: string): { ok: boolean; error?: string } {
+  const trimmed = body.trim()
   if (trimmed.length > MAX_NOTE_LENGTH) {
-    return { ok: false, error: `Notes are limited to ${MAX_NOTE_LENGTH.toLocaleString()} characters.` }
+    return {
+      ok: false,
+      error: `Notes are limited to ${MAX_NOTE_LENGTH.toLocaleString()} characters.`,
+    }
   }
   update((current) => {
     const notes = { ...current.notes }
@@ -567,11 +575,128 @@ export function hasProgress(current: GuestState): boolean {
     Object.keys(current.proofs).length > 0 ||
     Object.keys(current.pins).length > 0 ||
     Object.keys(current.reviews).length > 0 ||
-    current.profile !== null
+    Object.keys(current.tools).length > 0 ||
+    current.profile !== null ||
+    current.placement !== null ||
+    current.review !== null ||
+    current.streakEnabled ||
+    current.activity.length > 0
   )
 }
 
-export function exportNotesMarkdown(current: GuestState, moduleTitle: (id: string) => string): string {
+function moment(value: string | null | undefined): number {
+  if (!value) return Number.NEGATIVE_INFINITY
+  const parsed = Date.parse(value)
+  return Number.isFinite(parsed) ? parsed : Number.NEGATIVE_INFINITY
+}
+
+/** The newest timestamp anywhere in a state, used to compare copies from two devices. */
+export function latestStateMoment(current: GuestState): number {
+  const moments = [
+    ...Object.values(current.progress).map((item) => item.updatedAt),
+    ...Object.values(current.quizzes).map((item) => item.takenAt),
+    ...Object.values(current.notes).map((item) => item.updatedAt),
+    ...Object.values(current.proofs).map((item) => item.createdAt),
+    ...Object.values(current.pins),
+    ...Object.values(current.reviews).map((item) => item.lastReviewedAt ?? item.dueAt),
+    current.profile?.startedAt ?? '',
+    current.placement?.completedAt ?? '',
+    current.review?.updatedAt ?? '',
+    current.activity[0]?.at ?? '',
+  ].map((value) => moment(value))
+  return moments.reduce((max, value) => Math.max(max, value), 0)
+}
+
+function mergeByMoment<T>(
+  server: Record<string, T>,
+  local: Record<string, T>,
+  stamp: (item: T) => string | null | undefined,
+): Record<string, T> {
+  const merged: Record<string, T> = { ...server }
+  for (const [key, value] of Object.entries(local)) {
+    const existing = merged[key]
+    // A tie keeps the server copy so the result is deterministic.
+    if (existing === undefined || moment(stamp(value)) > moment(stamp(existing))) {
+      merged[key] = value
+    }
+  }
+  return merged
+}
+
+/**
+ * Combine a browser copy and an account copy without discarding either history.
+ * Each record keeps whichever side changed it most recently. Records that exist
+ * on only one side are kept. There are no deletion tombstones, so a record deleted
+ * on one side can return from the other side; the UI calls this a merge, not a sync.
+ */
+export function mergeGuestStates(
+  server: GuestState,
+  serverUpdatedAt: string | null,
+  local: GuestState,
+): GuestState {
+  const serverNewer = moment(serverUpdatedAt) > latestStateMoment(local)
+
+  const profile =
+    server.profile && local.profile
+      ? serverNewer
+        ? server.profile
+        : local.profile
+      : (server.profile ?? local.profile)
+
+  const placement =
+    server.placement && local.placement
+      ? moment(local.placement.completedAt) > moment(server.placement.completedAt)
+        ? local.placement
+        : server.placement
+      : (server.placement ?? local.placement)
+
+  const review =
+    server.review && local.review
+      ? moment(local.review.updatedAt) > moment(server.review.updatedAt)
+        ? local.review
+        : server.review
+      : (server.review ?? local.review)
+
+  const tools: GuestState['tools'] = { ...server.tools }
+  for (const [key, value] of Object.entries(local.tools)) {
+    if (!(key in tools) || !serverNewer) tools[key] = value
+  }
+
+  const activityKeys = new Set<string>()
+  const activity: ActivityRecord[] = []
+  for (const item of [...local.activity, ...server.activity]) {
+    const key = `${item.at}|${item.kind}|${item.refId}`
+    if (activityKeys.has(key)) continue
+    activityKeys.add(key)
+    activity.push(item)
+  }
+  activity.sort((a, b) => moment(b.at) - moment(a.at))
+
+  return {
+    version: 1,
+    profile,
+    placement,
+    progress: mergeByMoment(server.progress, local.progress, (item) => item.updatedAt),
+    quizzes: mergeByMoment(server.quizzes, local.quizzes, (item) => item.takenAt),
+    notes: mergeByMoment(server.notes, local.notes, (item) => item.updatedAt),
+    proofs: mergeByMoment(server.proofs, local.proofs, (item) => item.createdAt),
+    pins: mergeByMoment(server.pins, local.pins, (item) => item),
+    tools,
+    review,
+    streakEnabled: serverNewer ? server.streakEnabled : local.streakEnabled,
+    activity: activity.slice(0, MAX_ACTIVITY),
+    reviews: mergeByMoment(
+      server.reviews,
+      local.reviews,
+      (item) => item.lastReviewedAt ?? item.dueAt,
+    ),
+  }
+}
+
+export function exportNotesMarkdown(
+  current: GuestState,
+  moduleTitle: (id: string) => string,
+): string {
   const entries = Object.entries(current.notes)
   if (entries.length === 0) return ''
   return [

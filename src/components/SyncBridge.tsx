@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
-import { CloudDownload, CloudUpload, Loader2 } from 'lucide-react'
+import { CloudDownload, CloudUpload, GitMerge, Loader2 } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { useSession } from '@/lib/session'
 import { fetchServerState, pushServerState } from '@/lib/api'
 import {
   getSnapshot,
   hasProgress,
+  latestStateMoment,
+  mergeGuestStates,
   replaceGuestState,
   subscribe,
   type GuestState,
@@ -24,21 +26,6 @@ export function setSyncEnabled(userId: string, enabled: boolean) {
 
 function isSyncEnabled(userId: string) {
   return window.localStorage.getItem(flagKey(userId)) === 'on'
-}
-
-function latestLocalMoment(state: GuestState): number {
-  const moments = [
-    ...Object.values(state.progress).map((item) => item.updatedAt),
-    ...Object.values(state.quizzes).map((item) => item.takenAt),
-    ...Object.values(state.notes).map((item) => item.updatedAt),
-    ...Object.values(state.proofs).map((item) => item.createdAt),
-    ...Object.values(state.pins),
-    state.review?.updatedAt ?? '',
-    state.activity[0]?.at ?? '',
-  ]
-    .map((value) => new Date(value).getTime())
-    .filter((value) => Number.isFinite(value))
-  return moments.length ? Math.max(...moments) : 0
 }
 
 type Status = 'idle' | 'checking' | 'choice' | 'ready' | 'error'
@@ -95,7 +82,7 @@ export function SyncBridge() {
         }
 
         if (isSyncEnabled(userId)) {
-          const localMoment = latestLocalMoment(local)
+          const localMoment = latestStateMoment(local)
           const serverMoment = new Date(server.updatedAt).getTime()
           if (Number.isFinite(serverMoment) && serverMoment > localMoment + 5000) {
             replaceGuestState(server.state)
@@ -175,16 +162,43 @@ export function SyncBridge() {
   if (status === 'choice') {
     const local = getSnapshot()
     const hasServer = Boolean(serverUpdatedAt)
+    const accountId = userId
+
+    async function mergeWithAccount() {
+      if (!serverState) return
+      setBusy('merge')
+      setError('')
+      try {
+        const merged = mergeGuestStates(serverState, serverUpdatedAt, local)
+        if (!replaceGuestState(merged)) {
+          setError('The account data could not be read.')
+          return
+        }
+        const result = await pushServerState(merged)
+        setSyncEnabled(accountId, true)
+        setServerUpdatedAt(result.updatedAt)
+        setStatus('ready')
+      } catch (cause) {
+        setError(
+          cause instanceof Error ? cause.message : 'Could not merge this browser with the account.',
+        )
+      } finally {
+        setBusy('')
+      }
+    }
+
     return (
       <div className="no-print border-b border-accent/30 bg-accent-soft">
         <div className="container-page flex flex-wrap items-center justify-between gap-3 py-3">
           <div className="min-w-0">
             <p className="text-sm font-medium text-ink">
-              {hasServer ? 'This account already has saved data' : 'Save this browser’s progress?'}
-            </p>
-            <p className="mt-0.5 text-xs leading-relaxed text-muted">
               {hasServer
-                ? 'Choose which copy to keep. Loading the account replaces this browser; uploading replaces the account.'
+                ? 'This account already has saved data'
+                : 'Save this browser\u2019s progress?'}
+            </p>
+            <p className="mt-0.5 max-w-2xl text-xs leading-relaxed text-muted">
+              {hasServer
+                ? 'Merge keeps both histories and the newest version of each record. Or keep just one copy: loading the account replaces this browser, and uploading replaces the account.'
                 : 'You are signed in. Save your modules, notes and proof records to the account.'}
             </p>
             {error ? (
@@ -195,39 +209,52 @@ export function SyncBridge() {
           </div>
           <div className="flex flex-wrap gap-2">
             {hasServer ? (
-              <Button
-                size="sm"
-                variant="secondary"
-                disabled={busy !== ''}
-                onClick={() => {
-                  if (!serverState) return
-                  setBusy('load')
-                  const ok = replaceGuestState(serverState)
-                  setBusy('')
-                  if (!ok) {
-                    setError('The account data could not be read.')
-                    return
-                  }
-                  setSyncEnabled(userId, true)
-                  setStatus('ready')
-                }}
-              >
-                <CloudDownload size={14} aria-hidden="true" />
-                Load account
-              </Button>
+              <>
+                <Button size="sm" disabled={busy !== ''} onClick={mergeWithAccount}>
+                  {busy === 'merge' ? (
+                    <Loader2 size={14} className="animate-spin" aria-hidden="true" />
+                  ) : (
+                    <GitMerge size={14} aria-hidden="true" />
+                  )}
+                  Merge with account
+                </Button>
+                <Button
+                  size="sm"
+                  variant="secondary"
+                  disabled={busy !== ''}
+                  onClick={() => {
+                    if (!serverState) return
+                    setBusy('load')
+                    const ok = replaceGuestState(serverState)
+                    setBusy('')
+                    if (!ok) {
+                      setError('The account data could not be read.')
+                      return
+                    }
+                    setSyncEnabled(accountId, true)
+                    setStatus('ready')
+                  }}
+                >
+                  <CloudDownload size={14} aria-hidden="true" />
+                  Use account only
+                </Button>
+              </>
             ) : null}
             <Button
               size="sm"
+              variant={hasServer ? 'secondary' : undefined}
               disabled={busy !== ''}
               onClick={async () => {
                 setBusy('upload')
                 try {
                   await pushServerState(local)
-                  setSyncEnabled(userId, true)
+                  setSyncEnabled(accountId, true)
                   setStatus('ready')
                   setServerUpdatedAt(new Date().toISOString())
                 } catch (cause) {
-                  setError(cause instanceof Error ? cause.message : 'Could not upload this browser.')
+                  setError(
+                    cause instanceof Error ? cause.message : 'Could not upload this browser.',
+                  )
                 } finally {
                   setBusy('')
                 }
@@ -238,7 +265,7 @@ export function SyncBridge() {
               ) : (
                 <CloudUpload size={14} aria-hidden="true" />
               )}
-              {hasServer ? 'Keep this browser and replace account' : 'Import my progress'}
+              {hasServer ? 'Use browser only' : 'Import my progress'}
             </Button>
           </div>
         </div>
