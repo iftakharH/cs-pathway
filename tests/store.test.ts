@@ -245,4 +245,78 @@ describe('mergeGuestStates', () => {
     expect(merged.activity).toHaveLength(2)
     expect(merged.activity[0]?.at).toBe(t3)
   })
+
+  it('keeps a newer browser deletion instead of resurrecting the server note or pin', () => {
+    const server = state({
+      notes: { 'module:f-git': { body: 'old note', updatedAt: t1 } },
+      pins: { 'git-undo': t1 },
+    })
+    const local = state({
+      tombstones: { notes: { 'module:f-git': t2 }, pins: { 'git-undo': t2 } },
+    })
+    const merged = mergeGuestStates(server, t1, local)
+    expect(merged.notes['module:f-git']).toBeUndefined()
+    expect(merged.pins['git-undo']).toBeUndefined()
+    expect(merged.tombstones.notes['module:f-git']).toBe(t2)
+    expect(merged.tombstones.pins['git-undo']).toBe(t2)
+  })
+
+  it('lets a newer note or pin beat an older tombstone', () => {
+    const server = state({
+      notes: { 'module:f-git': { body: 'new note', updatedAt: t3 } },
+      pins: { 'git-undo': t3 },
+    })
+    const local = state({
+      tombstones: { notes: { 'module:f-git': t1 }, pins: { 'git-undo': t1 } },
+    })
+    const merged = mergeGuestStates(server, t3, local)
+    expect(merged.notes['module:f-git']?.body).toBe('new note')
+    expect(merged.pins['git-undo']).toBe(t3)
+    expect(merged.tombstones.notes['module:f-git']).toBeUndefined()
+    expect(merged.tombstones.pins['git-undo']).toBeUndefined()
+  })
+
+  it('propagates a newer server deletion without dropping unrelated local records', () => {
+    const server = state({
+      tombstones: { notes: { 'module:f-git': t3 }, pins: {} },
+    })
+    const local = state({
+      notes: { 'module:f-git': { body: 'stale note', updatedAt: t1 } },
+      pins: { 'git-undo': t1 },
+    })
+    const merged = mergeGuestStates(server, t3, local)
+    expect(merged.notes['module:f-git']).toBeUndefined()
+    expect(merged.pins['git-undo']).toBe(t1)
+  })
+})
+
+describe('deletion tombstones', () => {
+  it('records a tombstone when a note is deleted and clears it when rewritten', () => {
+    saveNote('module:f-git', 'keep this')
+    saveNote('module:f-git', '')
+    expect(getSnapshot().notes['module:f-git']).toBeUndefined()
+    expect(getSnapshot().tombstones.notes['module:f-git']).toBeDefined()
+    saveNote('module:f-git', 'back again')
+    expect(getSnapshot().tombstones.notes['module:f-git']).toBeUndefined()
+  })
+
+  it('records a tombstone when a pin is removed and clears it when pinned again', () => {
+    togglePin('git-undo')
+    togglePin('git-undo')
+    expect(getSnapshot().pins['git-undo']).toBeUndefined()
+    expect(getSnapshot().tombstones.pins['git-undo']).toBeDefined()
+    togglePin('git-undo')
+    expect(getSnapshot().tombstones.pins['git-undo']).toBeUndefined()
+  })
+
+  it('imports an older export without tombstones', () => {
+    setProfile(7, '1')
+    const data = JSON.parse(exportGuestJson()) as Record<string, unknown>
+    delete data.tombstones
+    data.notes = { 'module:f-git': { body: 'old export', updatedAt: '2026-11-01T00:00:00.000Z' } }
+    resetGuestData()
+    expect(importGuestJson(JSON.stringify(data)).ok).toBe(true)
+    expect(getSnapshot().tombstones).toEqual({ notes: {}, pins: {} })
+    expect(getSnapshot().notes['module:f-git']?.body).toBe('old export')
+  })
 })

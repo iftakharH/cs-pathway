@@ -12,6 +12,7 @@ import {
   uuid,
 } from 'drizzle-orm/pg-core'
 import { user } from './auth-schema.js'
+import type { StateTombstones } from './state-schema.js'
 
 export const profile = pgTable(
   'profile',
@@ -26,6 +27,10 @@ export const profile = pgTable(
     targetPhase: text('target_phase'),
     startedAt: timestamp('started_at', { withTimezone: true }),
     placement: jsonb('placement'),
+    tombstones: jsonb('tombstones')
+      .$type<StateTombstones>()
+      .notNull()
+      .default({ notes: {}, pins: {} }),
     streakEnabled: boolean('streak_enabled').notNull().default(false),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
   },

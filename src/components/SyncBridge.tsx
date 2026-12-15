@@ -6,7 +6,6 @@ import { fetchServerState, pushServerState } from '@/lib/api'
 import {
   getSnapshot,
   hasProgress,
-  latestStateMoment,
   mergeGuestStates,
   replaceGuestState,
   subscribe,
@@ -82,10 +81,24 @@ export function SyncBridge() {
         }
 
         if (isSyncEnabled(userId)) {
-          const localMoment = latestStateMoment(local)
-          const serverMoment = new Date(server.updatedAt).getTime()
-          if (Number.isFinite(serverMoment) && serverMoment > localMoment + 5000) {
-            replaceGuestState(server.state)
+          // This browser is linked to the account, so reconcile instead of letting
+          // either side overwrite the other. Deletions carry tombstones.
+          const merged = mergeGuestStates(server.state, server.updatedAt, local)
+          if (!replaceGuestState(merged)) {
+            setError('The account data could not be read.')
+            setStatus('error')
+            return
+          }
+          if (JSON.stringify(merged) !== JSON.stringify(server.state)) {
+            pushServerState(merged)
+              .then((result) => {
+                if (!cancelled) setServerUpdatedAt(result.updatedAt)
+              })
+              .catch(() => {
+                if (!cancelled) {
+                  setError('Could not save the merged change. It stays in this browser.')
+                }
+              })
           }
           setStatus('ready')
           return
@@ -268,6 +281,16 @@ export function SyncBridge() {
               {hasServer ? 'Use browser only' : 'Import my progress'}
             </Button>
           </div>
+        </div>
+      </div>
+    )
+  }
+
+  if (error) {
+    return (
+      <div className="no-print border-b border-warn/40 bg-warn-soft/60">
+        <div className="container-page py-2 text-xs text-ink">
+          {error} Your work is still saved in this browser.
         </div>
       </div>
     )

@@ -56,12 +56,24 @@ function validateContentIds(state: ReturnType<typeof stateSchema.parse>): string
 
   for (const [key, value] of Object.entries(state.notes)) {
     if (value.body.length > 5000) return `Note ${key} is too long.`
-    if (key.startsWith('module:') && !moduleIds.has(key.slice(7))) return `Unknown module id in ${key}`
+    if (key.startsWith('module:') && !moduleIds.has(key.slice(7)))
+      return `Unknown module id in ${key}`
     if (key.startsWith('cheat:') && !cheatIds.has(key.slice(6))) return `Unknown cheat id in ${key}`
     if (!key.startsWith('module:') && !key.startsWith('cheat:')) return `Unknown note key: ${key}`
   }
 
   for (const cheatId of Object.keys(state.pins)) {
+    if (!cheatIds.has(cheatId)) return `Unknown cheat id: ${cheatId}`
+  }
+
+  for (const key of Object.keys(state.tombstones?.notes ?? {})) {
+    if (key.startsWith('module:') && !moduleIds.has(key.slice(7))) {
+      return `Unknown module id in ${key}`
+    }
+    if (key.startsWith('cheat:') && !cheatIds.has(key.slice(6))) return `Unknown cheat id in ${key}`
+    if (!key.startsWith('module:') && !key.startsWith('cheat:')) return `Unknown note key: ${key}`
+  }
+  for (const cheatId of Object.keys(state.tombstones?.pins ?? {})) {
     if (!cheatIds.has(cheatId)) return `Unknown cheat id: ${cheatId}`
   }
 

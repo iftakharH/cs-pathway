@@ -1,0 +1,1 @@
+ALTER TABLE "profile" ADD COLUMN "tombstones" jsonb DEFAULT '{"notes":{},"pins":{}}'::jsonb NOT NULL;

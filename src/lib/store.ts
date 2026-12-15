@@ -34,6 +34,11 @@ export type ReviewItem = {
 
 export const REVIEW_INTERVALS = [1, 3, 7, 14, 30, 60] as const
 
+export type StateTombstones = {
+  notes: Record<string, string>
+  pins: Record<string, string>
+}
+
 export type GuestState = {
   version: 1
   profile: { hoursPerWeek: number; targetPhase: PhaseId; startedAt: string } | null
@@ -53,6 +58,8 @@ export type GuestState = {
   streakEnabled: boolean
   activity: ActivityRecord[]
   reviews: Record<string, ReviewItem>
+  /** Deletion times for notes and pins so a merge does not resurrect them. */
+  tombstones: StateTombstones
 }
 
 const STORAGE_KEY = 'cs-pathway:v1'
@@ -73,6 +80,7 @@ export const EMPTY_STATE: GuestState = {
   streakEnabled: false,
   activity: [],
   reviews: {},
+  tombstones: { notes: {}, pins: {} },
 }
 
 const phaseIdValues = ['F', '1', '2', '3', 'S'] as const
@@ -258,6 +266,28 @@ function normaliseImport(raw: unknown): GuestState | null {
     }
   }
 
+  const tombstones: StateTombstones = { notes: {}, pins: {} }
+  if (isRecord(raw.tombstones)) {
+    for (const bucket of ['notes', 'pins'] as const) {
+      const entries = raw.tombstones[bucket]
+      if (!isRecord(entries)) continue
+      for (const [key, stamp] of Object.entries(entries)) {
+        if (typeof stamp === 'string' && key.length > 0) tombstones[bucket][key] = stamp
+      }
+    }
+  }
+  // Older exports have no tombstones. Drop any tombstone a live record already superseded.
+  for (const [key, note] of Object.entries(notes)) {
+    if (tombstones.notes[key] && moment(note.updatedAt) >= moment(tombstones.notes[key])) {
+      delete tombstones.notes[key]
+    }
+  }
+  for (const [key, stamp] of Object.entries(pins)) {
+    if (tombstones.pins[key] && moment(stamp) >= moment(tombstones.pins[key])) {
+      delete tombstones.pins[key]
+    }
+  }
+
   return {
     version: 1,
     profile: isProfile(raw.profile) ? raw.profile : null,
@@ -272,6 +302,7 @@ function normaliseImport(raw: unknown): GuestState | null {
     streakEnabled: raw.streakEnabled === true,
     activity: activity.slice(0, MAX_ACTIVITY),
     reviews,
+    tombstones,
   }
 }
 
@@ -471,14 +502,22 @@ export function saveNote(key: string, body: string): { ok: boolean; error?: stri
       error: `Notes are limited to ${MAX_NOTE_LENGTH.toLocaleString()} characters.`,
     }
   }
+  const now = new Date().toISOString()
   update((current) => {
     const notes = { ...current.notes }
+    const deletedNotes = { ...current.tombstones.notes }
     if (trimmed.length === 0) {
       delete notes[key]
+      deletedNotes[key] = now
     } else {
-      notes[key] = { body: trimmed, updatedAt: new Date().toISOString() }
+      notes[key] = { body: trimmed, updatedAt: now }
+      delete deletedNotes[key]
     }
-    return record(trimmed.length ? 'note:saved' : 'note:deleted', key, { ...current, notes })
+    return record(trimmed.length ? 'note:saved' : 'note:deleted', key, {
+      ...current,
+      notes,
+      tombstones: { ...current.tombstones, notes: deletedNotes },
+    })
   })
   return { ok: true }
 }
@@ -507,14 +546,22 @@ export function saveProof(
 }
 
 export function togglePin(cheatId: string) {
+  const now = new Date().toISOString()
   update((current) => {
     const pins = { ...current.pins }
+    const deletedPins = { ...current.tombstones.pins }
     if (pins[cheatId]) {
       delete pins[cheatId]
+      deletedPins[cheatId] = now
     } else {
-      pins[cheatId] = new Date().toISOString()
+      pins[cheatId] = now
+      delete deletedPins[cheatId]
     }
-    return record(pins[cheatId] ? 'cheat:pinned' : 'cheat:unpinned', cheatId, { ...current, pins })
+    return record(pins[cheatId] ? 'cheat:pinned' : 'cheat:unpinned', cheatId, {
+      ...current,
+      pins,
+      tombstones: { ...current.tombstones, pins: deletedPins },
+    })
   })
 }
 
@@ -580,7 +627,9 @@ export function hasProgress(current: GuestState): boolean {
     current.placement !== null ||
     current.review !== null ||
     current.streakEnabled ||
-    current.activity.length > 0
+    current.activity.length > 0 ||
+    Object.keys(current.tombstones.notes).length > 0 ||
+    Object.keys(current.tombstones.pins).length > 0
   )
 }
 
@@ -599,6 +648,8 @@ export function latestStateMoment(current: GuestState): number {
     ...Object.values(current.proofs).map((item) => item.createdAt),
     ...Object.values(current.pins),
     ...Object.values(current.reviews).map((item) => item.lastReviewedAt ?? item.dueAt),
+    ...Object.values(current.tombstones.notes),
+    ...Object.values(current.tombstones.pins),
     current.profile?.startedAt ?? '',
     current.placement?.completedAt ?? '',
     current.review?.updatedAt ?? '',
@@ -623,11 +674,58 @@ function mergeByMoment<T>(
   return merged
 }
 
+function mergeWithTombstones<T>(
+  serverRecords: Record<string, T>,
+  localRecords: Record<string, T>,
+  serverDeleted: Record<string, string>,
+  localDeleted: Record<string, string>,
+  stamp: (item: T) => string | null | undefined,
+): { records: Record<string, T>; deleted: Record<string, string> } {
+  type Candidate =
+    { kind: 'record'; at: number; record: T } | { kind: 'deleted'; at: number; stamp: string }
+  const records: Record<string, T> = {}
+  const deleted: Record<string, string> = {}
+  const keys = new Set([
+    ...Object.keys(serverRecords),
+    ...Object.keys(localRecords),
+    ...Object.keys(serverDeleted),
+    ...Object.keys(localDeleted),
+  ])
+  for (const key of keys) {
+    const candidates: Candidate[] = []
+    const serverRecord = serverRecords[key]
+    if (key in serverRecords && serverRecord !== undefined) {
+      candidates.push({ kind: 'record', at: moment(stamp(serverRecord)), record: serverRecord })
+    }
+    const localRecord = localRecords[key]
+    if (key in localRecords && localRecord !== undefined) {
+      candidates.push({ kind: 'record', at: moment(stamp(localRecord)), record: localRecord })
+    }
+    const serverTomb = serverDeleted[key]
+    if (key in serverDeleted && serverTomb !== undefined) {
+      candidates.push({ kind: 'deleted', at: moment(serverTomb), stamp: serverTomb })
+    }
+    const localTomb = localDeleted[key]
+    if (key in localDeleted && localTomb !== undefined) {
+      candidates.push({ kind: 'deleted', at: moment(localTomb), stamp: localTomb })
+    }
+    let winner = candidates[0]
+    for (const candidate of candidates) {
+      // Strictly greater: a record beats a tombstone on a tie, and the server wins same-kind ties.
+      if (candidate.at > (winner?.at ?? Number.NEGATIVE_INFINITY)) winner = candidate
+    }
+    if (!winner) continue
+    if (winner.kind === 'record') records[key] = winner.record
+    else deleted[key] = winner.stamp
+  }
+  return { records, deleted }
+}
+
 /**
  * Combine a browser copy and an account copy without discarding either history.
  * Each record keeps whichever side changed it most recently. Records that exist
- * on only one side are kept. There are no deletion tombstones, so a record deleted
- * on one side can return from the other side; the UI calls this a merge, not a sync.
+ * on only one side are kept. Notes and pins carry deletion tombstones, so a newer
+ * deletion beats an older copy instead of resurrecting it.
  */
 export function mergeGuestStates(
   server: GuestState,
@@ -672,15 +770,32 @@ export function mergeGuestStates(
   }
   activity.sort((a, b) => moment(b.at) - moment(a.at))
 
+  const serverTombs = server.tombstones ?? { notes: {}, pins: {} }
+  const localTombs = local.tombstones ?? { notes: {}, pins: {} }
+  const notes = mergeWithTombstones(
+    server.notes,
+    local.notes,
+    serverTombs.notes,
+    localTombs.notes,
+    (item) => item.updatedAt,
+  )
+  const pins = mergeWithTombstones(
+    server.pins,
+    local.pins,
+    serverTombs.pins,
+    localTombs.pins,
+    (item) => item,
+  )
+
   return {
     version: 1,
     profile,
     placement,
     progress: mergeByMoment(server.progress, local.progress, (item) => item.updatedAt),
     quizzes: mergeByMoment(server.quizzes, local.quizzes, (item) => item.takenAt),
-    notes: mergeByMoment(server.notes, local.notes, (item) => item.updatedAt),
+    notes: notes.records,
     proofs: mergeByMoment(server.proofs, local.proofs, (item) => item.createdAt),
-    pins: mergeByMoment(server.pins, local.pins, (item) => item),
+    pins: pins.records,
     tools,
     review,
     streakEnabled: serverNewer ? server.streakEnabled : local.streakEnabled,
@@ -690,6 +805,7 @@ export function mergeGuestStates(
       local.reviews,
       (item) => item.lastReviewedAt ?? item.dueAt,
     ),
+    tombstones: { notes: notes.deleted, pins: pins.deleted },
   }
 }
 

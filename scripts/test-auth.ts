@@ -50,6 +50,7 @@ function stateFor(note: string): ServerState {
     streakEnabled: false,
     activity: [{ at: now, kind: 'note:saved', refId: 'module:f-git' }],
     reviews: {},
+    tombstones: { notes: { 'module:p1-node': now }, pins: { 'mcp-server': now } },
   }
 }
 
@@ -127,10 +128,12 @@ async function main() {
     )
 
     // A saved state without a plan must still persist: progress before planning is real data.
-    const noPlan = stateFor('A note without a plan')
+    const expectedTombs = stateFor('A note without a plan').tombstones
+    if (!expectedTombs) throw new Error('state fixture is missing tombstones')
+    const noPlan = { ...stateFor('A note without a plan'), profile: null }
     const putA3 = await call(base, '/api/state', a.jar, {
       method: 'PUT',
-      body: JSON.stringify({ state: { ...noPlan, profile: null } }),
+      body: JSON.stringify({ state: noPlan }),
     })
     assert(putA3.ok, `profile-less state write failed: ${putA3.status} ${await putA3.text()}`)
     const getA3 = await call(base, '/api/state', a.jar)
@@ -141,6 +144,14 @@ async function main() {
       'state without a weekly plan was dropped',
     )
     assert(stateA3.updatedAt !== null, 'profile-less state has no updatedAt')
+    assert(
+      stateA3.state.tombstones?.notes['module:p1-node'] === expectedTombs.notes['module:p1-node'],
+      'note tombstone did not persist',
+    )
+    assert(
+      stateA3.state.tombstones?.pins['mcp-server'] === expectedTombs.pins['mcp-server'],
+      'pin tombstone did not persist',
+    )
     const summaryA = await call(base, '/api/state/summary', a.jar)
     const summaryBody = (await summaryA.json()) as { hasData: boolean }
     assert(summaryBody.hasData, 'summary said no data after a profile-less write')
@@ -152,6 +163,20 @@ async function main() {
       body: JSON.stringify({ state: badDate }),
     })
     assert(putBad.status === 400, `unparseable date should be a 400, got ${putBad.status}`)
+
+    const badTombstone = stateFor('bad tombstone')
+    badTombstone.tombstones = {
+      notes: { 'module:not-a-module': new Date().toISOString() },
+      pins: {},
+    }
+    const putBadTombstone = await call(base, '/api/state', a.jar, {
+      method: 'PUT',
+      body: JSON.stringify({ state: badTombstone }),
+    })
+    assert(
+      putBadTombstone.status === 400,
+      `unknown tombstone key should be a 400, got ${putBadTombstone.status}`,
+    )
 
     const deleteB = await call(base, '/api/account', b.jar, { method: 'DELETE' })
     assert(deleteB.ok, `delete B failed: ${deleteB.status}`)

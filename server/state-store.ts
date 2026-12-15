@@ -29,6 +29,7 @@ export function emptyState(): ServerState {
     streakEnabled: false,
     activity: [],
     reviews: {},
+    tombstones: { notes: {}, pins: {} },
   }
 }
 
@@ -160,6 +161,10 @@ export async function getState(userId: string): Promise<{
       refId: row.refId,
     })),
     reviews,
+    tombstones: {
+      notes: profileRow.tombstones?.notes ?? {},
+      pins: profileRow.tombstones?.pins ?? {},
+    },
   }
 
   return { state: stateSchema.parse(state), updatedAt: profileRow.updatedAt.toISOString() }
@@ -192,6 +197,7 @@ export async function replaceState(userId: string, state: ServerState): Promise<
       targetPhase: state.profile?.targetPhase ?? null,
       startedAt: state.profile ? asDate(state.profile.startedAt) : null,
       placement: state.placement,
+      tombstones: state.tombstones ?? { notes: {}, pins: {} },
       streakEnabled: state.streakEnabled,
       updatedAt,
     }

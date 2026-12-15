@@ -35,6 +35,13 @@ const activitySchema = z.strictObject({
   refId: z.string().min(1).max(200),
 })
 
+export const tombstonesSchema = z.strictObject({
+  notes: z.record(z.string().min(1), isoDateTime),
+  pins: z.record(z.string().min(1), isoDateTime),
+})
+
+export type StateTombstones = z.infer<typeof tombstonesSchema>
+
 const reviewItemSchema = z.strictObject({
   questionId: z.string().min(1).max(200),
   moduleId: z.string().min(1).max(200),
@@ -78,6 +85,7 @@ export const stateSchema = z.strictObject({
   streakEnabled: z.boolean(),
   activity: z.array(activitySchema).max(200),
   reviews: z.record(z.string(), reviewItemSchema),
+  tombstones: tombstonesSchema.optional(),
 })
 
 export type ServerState = z.infer<typeof stateSchema>
