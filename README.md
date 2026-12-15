@@ -197,8 +197,12 @@ Accounts are implemented with Better Auth 1.7.18, Drizzle ORM and Neon Postgres:
 - `/signin`, `/signup` and `/account` with name, hours, target phase, sessions, export and delete;
 - `/dashboard`, `/notes` and `/pins` remain usable as guest-local views; server data is only
   reachable with a session. No server endpoint accepts a `userId` from the client.
-- on first sign-in, the sync banner asks whether to import this browser, load the account, or
-  keep the account copy. It never overwrites both silently.
+- on first sign-in, the sync banner offers **Merge with account** (keeps both histories and the
+  newest version of each record), or keeping just one copy: the browser or the account. It never
+  overwrites both silently. Merge has no deletion tombstones, so a record deleted on one side can
+  return from the other copy; pick one copy when you want a deletion to win.
+- the `profile` row is the account anchor for any saved state. Plan fields stay null when a learner
+  has studied without building a weekly plan, so progress is not dropped on sync.
 - after a choice, changes sync with a debounce and flush on tab hide.
 
 The database has 14 tables: Better Auth's `user`, `session`, `account` and `verification`, plus
@@ -304,14 +308,15 @@ Three findings matter more than the table:
   skill and `AGENTS.md` were discovered in print mode.
 
 `npm run check:versions` compares every stamped tool with its registry. The current result is
-11 current, 3 behind, 3 intentional baselines and 42 manual. Docker 29.7.2 built and ran the
-cheatsheet's multi-stage Dockerfile against a minimal Node app on `node:24-alpine` on 18 Nov 2026
-(UTC); the container ran non-root and returned the test response. Docker 29.10.1, Transformers
-5.26.0 and PEFT 0.22.0 are newer and flagged for a re-check. TypeScript
-snippets are stamped 7.0.2 after the whole repository and every snippet typechecked with it; the
-dev compiler stays at 6.0.3 because `typescript-eslint` requires `<6.1`. PostgreSQL is stamped
-18.6 after all seven SQL snippets matched on Neon; 18.7 is newer and treated as a baseline.
-Transformers 5.22.1 is also flagged against 5.23.0.
+14 current, 1 behind, 3 intentional baselines and 41 manual. pgvector 1.0.0, scikit-learn 1.10.0,
+Transformers 5.27.1 and PEFT 0.22.0 were re-checked against current documentation on 15 Dec 2026
+(UTC). Docker 29.7.2 remains stamped: it built and ran the cheatsheet's multi-stage Dockerfile
+against a minimal Node app on `node:24-alpine` on 18 Nov 2026 (UTC), but 29.10.2 is newer and the
+local Docker Desktop 4.90.0 ships engine 29.7.2. The stamp moves after the newer engine is installed
+and the image is rebuilt. TypeScript snippets are stamped 7.0.2 after the whole repository and every
+snippet typechecked with it; the dev compiler stays at 6.0.3 because `typescript-eslint` requires
+`<6.1`. PostgreSQL is stamped 18.6 after all seven SQL snippets matched on Neon; 19.0 is newer and
+treated as an intentional baseline alongside Node.js 22.21.0 and Python 3.11.15.
 
 ## Worldwide startup sources
 
@@ -327,55 +332,54 @@ uses an illustrative post-money conversion, not a named accelerator's terms. Com
 tax and payment rules are explicitly left to the official page for the reader's jurisdiction,
 because those rules cannot be stated accurately worldwide.
 
-## Verification (6 Dec 2026)
+## Verification (16 Dec 2026)
 
 | Check | Result |
 | --- | --- |
 | `npm run validate` | 31 modules, 109 cheatsheets, 155 questions, 14 claims, 12 sources, 7 harnesses |
 | `npm run lint` | Pass, 0 warnings |
 | `npm run typecheck` | Pass, strict |
-| `npm test` | 60 tests pass |
+| `npm test` | 65 tests pass |
 | `npm run test:snippets` | 27/27 executable snippets pass |
 | `npm run build` | Pass |
-| `npm run e2e` | 49/49 Playwright tests pass (1 account journey + 6 guest journeys + 42 axe: 21 routes × light/dark) |
+| `npm run e2e` | 53/53 Playwright tests pass (2 account journeys + 7 guest/agent journeys + 44 axe: 22 routes x light/dark) |
 | axe-core | 0 serious/critical on 22 representative routes in both themes |
-| `npm run test:auth` | Pass: sign-up, state write, export, cross-user isolation and delete against Neon |
-| Vercel preview | Pass: `/api/auth/ok`, sign-up, sign-in, session, state PUT/GET and account deletion |
-| Lighthouse mobile | 6 Nov 2026: Performance 99-100 and accessibility 100 on home, module, harnesses, sign-in and verification |
-| `npm run check:links` | 200/200 reachable on 6 Dec 2026 |
-| `npm run check:stale` | N1 re-checked against neon.com/pricing on 6 Dec 2026; no claims past review |
-| `npm run check:versions` | 11 current, 3 behind, 3 intentional baselines, 42 manual review |
+| `npm run test:auth` | Pass: sign-up, profile and profile-less state writes, export, cross-user isolation, bad-date 400 and delete against Neon |
+| Production | `cs-pathway.vercel.app` serves deep links and `/api/health`; account flows verified on the Vercel preview and local API |
+| Lighthouse mobile | 16 Dec 2026: Performance 97-100 and accessibility 100 on home, module, harnesses, sign-in and verification |
+| `npm run check:links` | 200/200 reachable on 16 Dec 2026 |
+| `npm run check:stale` | No claims past review on 16 Dec 2026 |
+| `npm run check:versions` | 14 current, 1 behind, 3 intentional baselines, 41 manual review |
 | `npm audit` | 4 moderate dev-only advisories in drizzle-kit's esbuild chain; no runtime dependency reported |
 
-Not run or not verified on that date: Google/GitHub OAuth with real provider credentials and a
-Vercel production deployment. Antigravity CLI was executed; its workspace skill and `AGENTS.md`
-were discovered in print mode.
+Not verified on that date: Google/GitHub OAuth with real provider credentials. Antigravity CLI was
+executed; its workspace skill and `AGENTS.md` were discovered in print mode.
 
-Initial JavaScript is 112 KB gzip. Better Auth loads only on the sign-in, sign-up and account
+Initial JavaScript is 113 KB gzip. Better Auth loads only on the sign-in, sign-up and account
 chunks; the global session check is a small fetch-backed hook.
 
 ## Known gaps
 
 - Email/password accounts and Neon sync are live. Google and GitHub OAuth are wired but disabled
   until their client IDs and secrets are set; no provider login has been executed.
-- A Vercel production deployment has not been tested. The project is linked and the Neon resource
-  is connected, but no production deploy has run with the auth environment.
+- Production is live at `cs-pathway.vercel.app`. Deep links, `/api/health` and the static indexes
+  are verified; the full account journey is verified on the Vercel preview and local API, not by
+  creating a throwaway account in production.
 - Guest `/dashboard`, `/notes` and `/pins` are local-only views. They are not redirected to sign-in;
   a signed-in user still needs a session for server data. If strict route protection is required,
   change the router guards and rewrite the guest e2e tests.
+- `check:versions` flags Docker 29.7.2 against 29.10.2. Docker Desktop 4.102.0 is available via
+  winget (installed: 4.90.0); the stamp moves after the newer engine is installed and the Dockerfile
+  is rebuilt. Every other stamped tool is current or an intentional baseline.
 - Gemini CLI is marked legacy and Antigravity CLI is covered for skills, MCP and rules. Feature
   parity across the Antigravity app, CLI and IDE can change; the row records what the docs said on
   6 Nov 2026.
-- `check:versions` flags Docker 29.7.2 against 29.10.0 and Transformers 5.22.1 against 5.23.0.
-  Docker was built and run successfully; the stamp moves only after the newer tag is checked.
 - Email verification and password reset are out of scope until a free sender is confirmed.
-- Two links are blocked to automated checkers; both are valid pages in a browser.
 - `npm audit` reports 4 moderate dev-only advisories in drizzle-kit's esbuild chain. The critical
   cross-spawn and low minimatch advisories were patched on 6 Dec 2026; no production dependency is
   reported.
-- CI and the weekly workflow have run on GitHub. Issues #1-#6 report version drift (Docker,
-  Transformers, PEFT); the current GitHub token cannot close them, so the workflow now closes
-  superseded reports itself from the next weekly run. Dependabot is enabled.
+- CI and the weekly workflow have run on GitHub. Superseded drift reports are now closed by the
+  workflow itself; issue #8 (15 Dec) stays open for the Docker drift. Dependabot is enabled.
 
 ## License and ownership
 

@@ -5,6 +5,33 @@ import { CONTENT_MANIFEST as manifest } from '@/content/generated/manifest'
 
 const entries = [
   {
+    date: '2026-12-16',
+    version: '0.6.0',
+    title: 'Safe first-sign-in merge and profile-less sync',
+    changes: [
+      'First sign-in on a browser with guest progress now offers Merge with account, which keeps both histories and the newest version of each record.',
+      'Saved state no longer requires a weekly plan: the profile row is an anchor whose plan fields can be null, so module progress, notes and proofs sync before a plan exists.',
+      'hasProgress now counts placement, weekly review, tool state and the streak toggle, so those records are never treated as empty.',
+      'Unparseable dates in a state write return 400 instead of a server error.',
+      'Re-checked pgvector 1.0.0, scikit-learn 1.10.0, Transformers 5.27.1 and PEFT 0.22.0 against current documentation and moved their stamps.',
+      'Removed the remaining Not found eyebrow labels from the module, phase and playbook error pages.',
+    ],
+    verified: [
+      'All 65 unit tests and 53 Playwright tests pass, including a new first-sign-in merge journey and 44 axe scans.',
+      'Authorization tests pass against Neon: profile and profile-less state writes, export, cross-user isolation, bad-date 400 and delete.',
+      'Lighthouse mobile on production: Performance 97-100 and accessibility 100 on home, module, harnesses, sign-in and verification.',
+      'check:links reports 200/200 reachable; check:stale reports no claims past review.',
+      'Docker 29.7.2 remains the only version stamp behind (latest 29.10.2); Docker Desktop 4.102.0 is available via winget.',
+    ],
+    quarantined: [
+      'Google and GitHub OAuth remain disabled until provider credentials are configured.',
+    ],
+    deferred: [
+      'Docker 29.10.2 needs a Docker Desktop upgrade before the image can be rebuilt and stamped.',
+      'Merge has no deletion tombstones; a record deleted on one side can return from the other copy.',
+    ],
+  },
+  {
     date: '2026-12-06',
     version: '0.5.1',
     title: 'Deep links, review dates and advisory patches',
