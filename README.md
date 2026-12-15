@@ -23,18 +23,18 @@ for the routes, environment variables and deletion path.
 
 ## What is in the build
 
-| Area | Count |
-| --- | --- |
-| Phases | 5 (F, 1, 2, 3, S) |
-| Modules | 31 |
-| Quiz questions | 155, each with a source page |
-| Cheatsheets | 109 |
-| Executable snippets | 27 |
-| Claims | 14 |
-| Sources | 12 (all primary) |
-| Harnesses verified | 7 |
-| Playbook entries | 4 |
-| Startup tools | 8 |
+| Area                | Count                        |
+| ------------------- | ---------------------------- |
+| Phases              | 5 (F, 1, 2, 3, S)            |
+| Modules             | 31                           |
+| Quiz questions      | 155, each with a source page |
+| Cheatsheets         | 109                          |
+| Executable snippets | 27                           |
+| Claims              | 14                           |
+| Sources             | 12 (all primary)             |
+| Harnesses verified  | 7                            |
+| Playbook entries    | 4                            |
+| Startup tools       | 8                            |
 
 The counts come from `src/content/generated/manifest.ts`, produced by the content build.
 
@@ -63,24 +63,24 @@ Open `http://localhost:5173`. Public pages need no environment variables. Accoun
 
 ## Commands
 
-| Command | What it does |
-| --- | --- |
-| `npm run dev` | Build content, then start Vite. |
-| `npm run content` | Validate YAML and generate typed content. |
-| `npm run validate` | Run the full content rules. Fails on an unsourced claim. |
-| `npm run lint` | ESLint, including React hooks rules. |
-| `npm run typecheck` | `tsc --noEmit`, strict. |
-| `npm test` | Vitest unit and UI tests. |
-| `npm run test:snippets` | Execute every `runnable` snippet and compare output. |
-| `npm run build` | Validate, generate, typecheck and build to `dist/`. |
-| `npm run e2e` | Playwright: guest journey, every phase, axe scans. |
-| `npm run check:links` | Fetch every source, resource and quiz URL. |
-| `npm run check:stale` | Fail when a claim is past `reviewAfter`. |
+| Command                  | What it does                                                                              |
+| ------------------------ | ----------------------------------------------------------------------------------------- |
+| `npm run dev`            | Build content, then start Vite.                                                           |
+| `npm run content`        | Validate YAML and generate typed content.                                                 |
+| `npm run validate`       | Run the full content rules. Fails on an unsourced claim.                                  |
+| `npm run lint`           | ESLint, including React hooks rules.                                                      |
+| `npm run typecheck`      | `tsc --noEmit`, strict.                                                                   |
+| `npm test`               | Vitest unit and UI tests.                                                                 |
+| `npm run test:snippets`  | Execute every `runnable` snippet and compare output.                                      |
+| `npm run build`          | Validate, generate, typecheck and build to `dist/`.                                       |
+| `npm run e2e`            | Playwright: guest journey, every phase, axe scans.                                        |
+| `npm run check:links`    | Fetch every source, resource and quiz URL.                                                |
+| `npm run check:stale`    | Fail when a claim is past `reviewAfter`.                                                  |
 | `npm run check:versions` | Compare tool stamps with npm, PyPI, endoflife.date and GitHub. `--strict` fails on drift. |
-| `npm run verify` | Lint, types, unit tests, snippets and build in one command. |
-| `npm run db:generate` | Generate a Drizzle migration from the auth and app schema. |
-| `npm run db:migrate` | Apply pending migrations to the unpooled Neon URL. |
-| `npm run test:auth` | Live sign-up, isolation, export and delete check against Neon. |
+| `npm run verify`         | Lint, types, unit tests, snippets and build in one command.                               |
+| `npm run db:generate`    | Generate a Drizzle migration from the auth and app schema.                                |
+| `npm run db:migrate`     | Apply pending migrations to the unpooled Neon URL.                                        |
+| `npm run test:auth`      | Live sign-up, isolation, export and delete check against Neon.                            |
 
 ## Content: how to add a claim, module or cheatsheet
 
@@ -199,11 +199,15 @@ Accounts are implemented with Better Auth 1.7.18, Drizzle ORM and Neon Postgres:
   reachable with a session. No server endpoint accepts a `userId` from the client.
 - on first sign-in, the sync banner offers **Merge with account** (keeps both histories and the
   newest version of each record), or keeping just one copy: the browser or the account. It never
-  overwrites both silently. Merge has no deletion tombstones, so a record deleted on one side can
-  return from the other copy; pick one copy when you want a deletion to win.
+  overwrites both silently.
+- notes and pins carry deletion tombstones (`tombstones.notes`, `tombstones.pins`). A newer deletion
+  beats an older copy during a merge, so deleting a note or unpinning a sheet on one device does not
+  resurrect it from another. These are the only per-record deletes in the UI.
+- once this browser is linked to an account, every load reconciles the browser and account copies
+  with the same merge rule and pushes the result when it differs. Changes still debounce after a
+  choice and flush on tab hide.
 - the `profile` row is the account anchor for any saved state. Plan fields stay null when a learner
   has studied without building a weekly plan, so progress is not dropped on sync.
-- after a choice, changes sync with a debounce and flush on tab hide.
 
 The database has 14 tables: Better Auth's `user`, `session`, `account` and `verification`, plus
 `profile`, `module_progress`, `quiz_attempt`, `proof_submission`, `note`, `cheat_pin`,
@@ -308,7 +312,7 @@ Three findings matter more than the table:
   skill and `AGENTS.md` were discovered in print mode.
 
 `npm run check:versions` compares every stamped tool with its registry. The current result is
-14 current, 1 behind, 3 intentional baselines and 41 manual. pgvector 1.0.0, scikit-learn 1.10.0,
+13 current, 1 behind, 3 intentional baselines and 42 manual. pgvector 1.0.0, scikit-learn 1.10.0,
 Transformers 5.27.1 and PEFT 0.22.0 were re-checked against current documentation on 15 Dec 2026
 (UTC). Docker 29.7.2 remains stamped: it built and ran the cheatsheet's multi-stage Dockerfile
 against a minimal Node app on `node:24-alpine` on 18 Nov 2026 (UTC), but 29.10.2 is newer and the
@@ -334,29 +338,29 @@ because those rules cannot be stated accurately worldwide.
 
 ## Verification (16 Dec 2026)
 
-| Check | Result |
-| --- | --- |
-| `npm run validate` | 31 modules, 109 cheatsheets, 155 questions, 14 claims, 12 sources, 7 harnesses |
-| `npm run lint` | Pass, 0 warnings |
-| `npm run typecheck` | Pass, strict |
-| `npm test` | 65 tests pass |
-| `npm run test:snippets` | 27/27 executable snippets pass |
-| `npm run build` | Pass |
-| `npm run e2e` | 53/53 Playwright tests pass (2 account journeys + 7 guest/agent journeys + 44 axe: 22 routes x light/dark) |
-| axe-core | 0 serious/critical on 22 representative routes in both themes |
-| `npm run test:auth` | Pass: sign-up, profile and profile-less state writes, export, cross-user isolation, bad-date 400 and delete against Neon |
-| Production | `cs-pathway.vercel.app` serves deep links and `/api/health`; account flows verified on the Vercel preview and local API |
-| Lighthouse mobile | 16 Dec 2026: Performance 97-100 and accessibility 100 on home, module, harnesses, sign-in and verification |
-| `npm run check:links` | 200/200 reachable on 16 Dec 2026 |
-| `npm run check:stale` | No claims past review on 16 Dec 2026 |
-| `npm run check:versions` | 14 current, 1 behind, 3 intentional baselines, 41 manual review |
-| `npm audit` | 4 moderate dev-only advisories in drizzle-kit's esbuild chain; no runtime dependency reported |
+| Check                    | Result                                                                                                                                   |
+| ------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run validate`       | 31 modules, 109 cheatsheets, 155 questions, 14 claims, 12 sources, 7 harnesses                                                           |
+| `npm run lint`           | Pass, 0 warnings                                                                                                                         |
+| `npm run typecheck`      | Pass, strict                                                                                                                             |
+| `npm test`               | 71 tests pass                                                                                                                            |
+| `npm run test:snippets`  | 27/27 executable snippets pass                                                                                                           |
+| `npm run build`          | Pass                                                                                                                                     |
+| `npm run e2e`            | 54/54 Playwright tests pass (3 account journeys + 7 guest/agent journeys + 44 axe: 22 routes x light/dark)                               |
+| axe-core                 | 0 serious/critical on 22 representative routes in both themes                                                                            |
+| `npm run test:auth`      | Pass: profile and profile-less writes, tombstones, export, cross-user isolation, bad-date and unknown-tombstone 400, delete against Neon |
+| Production               | `cs-pathway.vercel.app` serves deep links and `/api/health`; account flows verified on the Vercel preview and local API                  |
+| Lighthouse mobile        | 16 Dec 2026: Performance 97-100 and accessibility 100 on home, module, harnesses, sign-in and verification                               |
+| `npm run check:links`    | 200/200 reachable on 16 Dec 2026                                                                                                         |
+| `npm run check:stale`    | No claims past review on 16 Dec 2026                                                                                                     |
+| `npm run check:versions` | 13 current, 1 behind, 3 intentional baselines, 42 manual review                                                                          |
+| `npm audit`              | 4 moderate dev-only advisories in drizzle-kit's esbuild chain; no runtime dependency reported                                            |
 
 Not verified on that date: Google/GitHub OAuth with real provider credentials. Antigravity CLI was
 executed; its workspace skill and `AGENTS.md` were discovered in print mode.
 
-Initial JavaScript is 113 KB gzip. Better Auth loads only on the sign-in, sign-up and account
-chunks; the global session check is a small fetch-backed hook.
+Initial JavaScript is 113 KB gzip (113.2 KB with the merge code). Better Auth loads only on the
+sign-in, sign-up and account chunks; the global session check is a small fetch-backed hook.
 
 ## Known gaps
 

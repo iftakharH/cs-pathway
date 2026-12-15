@@ -6,6 +6,30 @@ import { CONTENT_MANIFEST as manifest } from '@/content/generated/manifest'
 const entries = [
   {
     date: '2026-12-16',
+    version: '0.7.0',
+    title: 'Multi-device merge with deletion tombstones and a ruled secondary-page pass',
+    changes: [
+      'Notes and pins now record deletion tombstones, so a merge keeps a deletion made on another device instead of resurrecting the old copy.',
+      'Browsers linked to an account reconcile both copies on every load with the merge rule and push the result when it differs; push errors are shown instead of being swallowed.',
+      'Replaced page-structure cards and eyebrow labels with ruled sections on claims, glossary, sources, playbook, module facts, phase, plan, start, notes, corrections, trends and about. Quiz questions and the proof workflow remain the only card surfaces.',
+      'Glossary source links sit on their own line instead of running into the definition.',
+      'Migration 0003 adds the tombstones jsonb column to the profile anchor row.',
+    ],
+    verified: [
+      '71 unit tests and 54 Playwright tests pass, including a new multi-device journey: device two edits merge, a deletion reaches the server, and a stale device cannot resurrect the deleted note.',
+      'Authorization tests pass against Neon for tombstones and reject unknown tombstone keys with 400.',
+      'Visual check at 1440 and 390 for the reworked pages; no horizontal overflow.',
+      'Docker Desktop still reported 4.90.0 / engine 29.7.2 during this build, so the Docker stamp stays 29.7.2.',
+    ],
+    quarantined: [
+      'Google and GitHub OAuth remain disabled until provider credentials are configured.',
+    ],
+    deferred: [
+      'Docker 29.10.2 needs a Docker Desktop restart or upgrade on this machine before the image can be rebuilt and stamped.',
+    ],
+  },
+  {
+    date: '2026-12-16',
     version: '0.6.0',
     title: 'Safe first-sign-in merge and profile-less sync',
     changes: [
@@ -43,7 +67,7 @@ const entries = [
     ],
     verified: [
       'Deep links verified on production against the deployed build; /path, /verification, /module/f-git and /cheatsheets returned 404 before the fix.',
-      'npm audit reports 4 moderate dev-only advisories in drizzle-kit\'s esbuild chain; the cross-spawn critical is resolved.',
+      "npm audit reports 4 moderate dev-only advisories in drizzle-kit's esbuild chain; the cross-spawn critical is resolved.",
       'The full local suite passes: validation, lint, strict typecheck, 60 unit tests, 27/27 snippets and 52/52 e2e including 44 axe scans.',
       'check:links reports 200/200 sources reachable on 6 Dec 2026.',
     ],
