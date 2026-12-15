@@ -16,11 +16,11 @@ authored motion: the phase explorer panel wipe. Everything else changes state qu
 
 ## Type
 
-| Role | Family | Notes |
-| --- | --- | --- |
-| Display and headings | Fraunces Variable | Self-hosted Latin subset, optical sizing, weight 500 |
-| Body, labels, controls | Instrument Sans Variable | 16px floor, line height 1.6 |
-| Code, data, timestamps | System monospace | Tabular numerals where values align |
+| Role                   | Family                   | Notes                                                |
+| ---------------------- | ------------------------ | ---------------------------------------------------- |
+| Display and headings   | Fraunces Variable        | Self-hosted Latin subset, optical sizing, weight 500 |
+| Body, labels, controls | Instrument Sans Variable | 16px floor, line height 1.6                          |
+| Code, data, timestamps | System monospace         | Tabular numerals where values align                  |
 
 - Prose measure: 45–75 characters. Long notes and proof copy use `max-w-[68ch]`.
 - Headings: `text-wrap: balance`; paragraphs and list items: `text-wrap: pretty`.
@@ -29,18 +29,18 @@ authored motion: the phase explorer panel wipe. Everything else changes state qu
 
 ## Colour
 
-| Token | Light | Dark |
-| --- | --- | --- |
-| `--bg` | `#f5f4ef` | `#0c100f` |
-| `--surface` | `#fffefa` | `#141917` |
+| Token         | Light     | Dark      |
+| ------------- | --------- | --------- |
+| `--bg`        | `#f5f4ef` | `#0c100f` |
+| `--surface`   | `#fffefa` | `#141917` |
 | `--surface-2` | `#edede4` | `#1b221f` |
-| `--ink` | `#14181a` | `#e9ede8` |
-| `--muted` | `#56615c` | `#a2aca6` |
-| `--faint` | `#5f6963` | `#98a39d` |
-| `--line` | `#dcdcd1` | `#29312d` |
-| `--accent` | `#0e6552` | `#5cccad` |
-| `--warn` | `#8a4b00` | `#e3a75a` |
-| `--danger` | `#9b2c2c` | `#f08a8a` |
+| `--ink`       | `#14181a` | `#e9ede8` |
+| `--muted`     | `#56615c` | `#a2aca6` |
+| `--faint`     | `#5f6963` | `#98a39d` |
+| `--line`      | `#dcdcd1` | `#29312d` |
+| `--accent`    | `#0e6552` | `#5cccad` |
+| `--warn`      | `#8a4b00` | `#e3a75a` |
+| `--danger`    | `#9b2c2c` | `#f08a8a` |
 
 Body and placeholder text stay at 4.5:1 or better. Evidence labels use text plus an icon, never
 colour alone. Selection and caret use the accent.
@@ -51,7 +51,8 @@ colour alone. Selection and caret use the accent.
 - Page header: breadcrumb, title, lede, then actions. Actions sit below the lede on mobile and to the
   right on desktop.
 - Prefer full-width ruled rows over grids of equal cards. Cards are for a single repeated tool
-  surface, not for page structure.
+  surface, not for page structure. The only card surfaces left are quiz questions and the proof
+  workflow; every other list, sidebar and stat block is ruled.
 - Corners are square or near-square (`0.25rem`). No large soft cards, no nested cards.
 - Spacing is tight inside a group and generous between groups. More space above a heading than
   below it.

@@ -13,16 +13,16 @@ export default function Methodology() {
         breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Methodology' }]}
       />
 
-      <div className="grid gap-3 border-b border-line py-6 sm:grid-cols-4">
+      <div className="grid grid-cols-2 gap-x-6 gap-y-4 py-6 sm:grid-cols-4">
         {[
           ['Claims', manifest.counts.claims],
           ['Sources', manifest.counts.sources],
           ['Modules', manifest.counts.modules],
           ['Cheatsheets', manifest.counts.cheatsheets],
         ].map(([label, value]) => (
-          <div key={label} className="card p-4">
-            <p className="eyebrow mb-1">{label}</p>
-            <p className="mono tabular text-xl text-ink">{value}</p>
+          <div key={label} className="border-t border-line pt-3">
+            <p className="text-xs text-faint">{label}</p>
+            <p className="mono tabular mt-1 text-2xl leading-none text-ink">{value}</p>
           </div>
         ))}
       </div>
@@ -75,8 +75,8 @@ export default function Methodology() {
           least one free resource, one official resource, five quiz questions with a source URL and
           a proof rubric.
         </p>
-        <div className="not-prose my-4 rounded-sm border border-line bg-surface p-4">
-          <p className="eyebrow mb-2">Also enforced</p>
+        <div className="not-prose my-4 border-t border-line pt-3">
+          <p className="mb-2 text-xs font-semibold text-ink">Also enforced</p>
           <ul className="space-y-1.5 text-sm text-muted">
             <li>— Unique ids across claims, modules, cheatsheets and sources.</li>
             <li>— No module may reference a missing claim, cheatsheet or prerequisite.</li>
@@ -95,9 +95,9 @@ export default function Methodology() {
           fails.
         </p>
         <p>
-          Everything else — shell commands, config files, vendor request shapes — is marked
-          “checked against docs, not executed”, with a link to the exact documentation section. We
-          do not claim that a command was run when it was only read.
+          Everything else — shell commands, config files, vendor request shapes — is marked “checked
+          against docs, not executed”, with a link to the exact documentation section. We do not
+          claim that a command was run when it was only read.
         </p>
 
         <h2>5. Review windows</h2>
@@ -105,9 +105,15 @@ export default function Methodology() {
           <table className="w-full min-w-[34rem] text-left text-sm">
             <thead>
               <tr className="border-b border-line text-xs text-faint">
-                <th scope="col" className="py-2 pr-4 font-medium">Content</th>
-                <th scope="col" className="px-4 py-2 font-medium">Review window</th>
-                <th scope="col" className="px-4 py-2 font-medium">Why</th>
+                <th scope="col" className="py-2 pr-4 font-medium">
+                  Content
+                </th>
+                <th scope="col" className="px-4 py-2 font-medium">
+                  Review window
+                </th>
+                <th scope="col" className="px-4 py-2 font-medium">
+                  Why
+                </th>
               </tr>
             </thead>
             <tbody className="text-muted">

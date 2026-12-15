@@ -56,10 +56,10 @@ export default function About() {
 
           <h2>How it is built</h2>
           <p>
-            React, Vite and TypeScript with strict types. Content lives in YAML in the repository and
-            is validated at build time; the build fails when a claim lacks a primary source or two
-            independent secondary sources. Cheatsheet snippets are executed in CI where possible.
-            The public pages do not need a database.
+            React, Vite and TypeScript with strict types. Content lives in YAML in the repository
+            and is validated at build time; the build fails when a claim lacks a primary source or
+            two independent secondary sources. Cheatsheet snippets are executed in CI where
+            possible. The public pages do not need a database.
           </p>
           <p>
             Accounts are optional. Guests keep progress in this browser; a signed-in account syncs
@@ -116,7 +116,7 @@ export default function About() {
             <SourceChip claimId="V1" />
           </Callout>
 
-          <div className="card p-4">
+          <div className="border-t border-line pt-3">
             <p className="flex items-start gap-2 text-xs leading-relaxed text-muted">
               <ShieldCheck size={14} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
               No analytics, no tracking cookies and no third-party scripts. The only stored

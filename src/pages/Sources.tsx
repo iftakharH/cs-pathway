@@ -6,7 +6,11 @@ import { claims, sources } from '@/lib/claims'
 import { formatDate, plural } from '@/lib/format'
 
 export default function Sources() {
-  const groups: Array<{ tier: 'primary' | 'secondary' | 'community'; title: string; note: string }> = [
+  const groups: Array<{
+    tier: 'primary' | 'secondary' | 'community'
+    title: string
+    note: string
+  }> = [
     {
       tier: 'primary',
       title: 'Primary sources',
@@ -30,7 +34,11 @@ export default function Sources() {
         title="The bibliography behind the claims"
         lede="Each record shows the publisher, tier, retrieval date and the URL. Source records are public even when the claim they support is not on the current page."
         breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Sources' }]}
-        actions={<ButtonLink to="/claims" variant="secondary">Claim explorer</ButtonLink>}
+        actions={
+          <ButtonLink to="/claims" variant="secondary">
+            Claim explorer
+          </ButtonLink>
+        }
       />
 
       <div className="flex flex-wrap gap-x-8 gap-y-2 border-b border-line py-4">
@@ -60,9 +68,9 @@ export default function Sources() {
                 <span className="mono text-[10px] text-faint">{plural(list.length, 'record')}</span>
               </div>
               <p className="mb-4 max-w-2xl text-sm leading-relaxed text-muted">{group.note}</p>
-              <ul className="space-y-3">
+              <ul className="border-t border-line">
                 {list.map((source) => (
-                  <li key={source.id} className="card p-4">
+                  <li key={source.id} className="border-b border-line py-4">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div className="min-w-0">
                         <a
@@ -79,11 +87,18 @@ export default function Sources() {
                       <span className="mono shrink-0 text-[10px] text-faint">{source.id}</span>
                     </div>
                     <div className="mono mt-2 flex flex-wrap gap-x-4 gap-y-1 text-[10px] text-faint">
-                      {source.publishedAt ? <span>published {formatDate(source.publishedAt)}</span> : null}
+                      {source.publishedAt ? (
+                        <span>published {formatDate(source.publishedAt)}</span>
+                      ) : null}
                       <span>retrieved {formatDate(source.retrievedAt)}</span>
-                      <span>{claims.filter((claim) => claim.sourceIds.includes(source.id)).length} linked claims</span>
+                      <span>
+                        {claims.filter((claim) => claim.sourceIds.includes(source.id)).length}{' '}
+                        linked claims
+                      </span>
                     </div>
-                    {source.note ? <p className="mt-2 text-xs leading-relaxed text-muted">{source.note}</p> : null}
+                    {source.note ? (
+                      <p className="mt-2 text-xs leading-relaxed text-muted">{source.note}</p>
+                    ) : null}
                   </li>
                 ))}
               </ul>

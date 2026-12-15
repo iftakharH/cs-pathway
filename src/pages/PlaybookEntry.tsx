@@ -50,9 +50,9 @@ export default function PlaybookEntry() {
         <div className="min-w-0 space-y-8">
           <section>
             <h2 className="mb-3 text-xl">Tools</h2>
-            <ul className="space-y-3">
+            <ul className="border-t border-line">
               {entry.tools.map((tool) => (
-                <li key={tool.name} className="card p-4">
+                <li key={tool.name} className="border-b border-line py-4">
                   <div className="flex flex-wrap items-start justify-between gap-2">
                     <div>
                       <p className="text-sm font-medium text-ink">{tool.name}</p>
@@ -155,8 +155,8 @@ export default function PlaybookEntry() {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <div className="card p-4">
-            <p className="eyebrow mb-2">Risk</p>
+          <div className="border-t border-ink pt-3">
+            <p className="mb-2 text-xs font-semibold text-ink">Risk</p>
             <span
               className={`mono inline-flex rounded border px-2 py-1 text-[10px] uppercase tracking-wider ${riskStyles[entry.risk]}`}
             >
@@ -168,8 +168,8 @@ export default function PlaybookEntry() {
             </p>
           </div>
           {entry.phase ? (
-            <div className="card p-4">
-              <p className="eyebrow mb-2">Phase</p>
+            <div className="border-t border-line pt-3">
+              <p className="mb-2 text-xs font-semibold text-ink">Phase</p>
               <p className="text-sm text-ink">{getPhase(entry.phase)?.name}</p>
               <ButtonLink
                 to={`/phase/${entry.phase}`}

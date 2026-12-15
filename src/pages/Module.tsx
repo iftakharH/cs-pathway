@@ -345,8 +345,8 @@ export default function ModulePage() {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <div className="card p-4">
-            <p className="eyebrow mb-2">Module facts</p>
+          <div className="border-t border-ink pt-3">
+            <p className="mb-2 text-xs font-semibold text-ink">Module facts</p>
             <dl className="space-y-2 text-xs">
               <div className="flex justify-between gap-2">
                 <dt className="text-faint">Estimate</dt>
@@ -378,7 +378,7 @@ export default function ModulePage() {
             </p>
           </div>
 
-          <nav aria-label="On this page" className="card p-4">
+          <nav aria-label="On this page" className="border-t border-line pt-3">
             <p className="mb-2 text-xs font-semibold text-ink">On this page</p>
             <ul className="space-y-1.5 text-sm">
               {[
@@ -419,8 +419,8 @@ export default function ModulePage() {
           </nav>
 
           {module.prerequisites.length > 0 ? (
-            <div className="card p-4">
-              <p className="eyebrow mb-2">Assumes you can</p>
+            <div className="border-t border-line pt-3">
+              <p className="mb-2 text-xs font-semibold text-ink">Assumes you can</p>
               <ul className="space-y-1 text-xs text-muted">
                 {module.prerequisites.map((prerequisiteId) => {
                   const prerequisite = getModule(prerequisiteId)

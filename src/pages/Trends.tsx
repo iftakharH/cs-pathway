@@ -32,15 +32,18 @@ export default function Trends() {
 
               {items.length === 0 ? (
                 <Callout tone="warn" title="No forecast has met the bar">
-                  A forecast is published only when a named analyst or institution made it, the
-                  date is known, and the claim states what would prove it wrong. None met that bar
-                  at this build, so this section is empty by design. An empty section is more
-                  honest than a confident guess.
+                  A forecast is published only when a named analyst or institution made it, the date
+                  is known, and the claim states what would prove it wrong. None met that bar at
+                  this build, so this section is empty by design. An empty section is more honest
+                  than a confident guess.
                 </Callout>
               ) : (
-                <div className="grid gap-4 md:grid-cols-2">
+                <div className="grid gap-x-8 gap-y-6 md:grid-cols-2">
                   {items.map((trend) => (
-                    <article key={trend.id} className="card flex h-full flex-col p-5">
+                    <article
+                      key={trend.id}
+                      className="flex h-full flex-col border-t border-line pt-4"
+                    >
                       <p className="mono mb-2 inline-flex w-fit rounded border border-line bg-surface-2 px-2 py-1 text-[10px] uppercase tracking-wider text-muted">
                         {trendLevelLabel(trend.level)}
                       </p>

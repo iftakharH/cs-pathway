@@ -54,9 +54,13 @@ export default function Glossary() {
           body="Try a shorter word, or browse the list with an empty search."
         />
       ) : (
-        <dl className="grid gap-4 pb-12 md:grid-cols-2">
+        <dl className="grid gap-x-8 gap-y-5 pb-12 md:grid-cols-2">
           {filtered.map((item) => (
-            <div key={item.term} id={anchor(item.term)} className="card scroll-mt-24 p-4">
+            <div
+              key={item.term}
+              id={anchor(item.term)}
+              className="scroll-mt-24 border-t border-line pt-3"
+            >
               <dt className="text-lg">{item.term}</dt>
               <dd className="mt-1.5 text-sm leading-relaxed text-muted">
                 {item.definition}
@@ -64,7 +68,7 @@ export default function Glossary() {
                   href={item.sourceUrl}
                   target="_blank"
                   rel="noreferrer noopener"
-                  className="mt-3 inline-flex items-center gap-1 text-xs font-medium text-accent link-underline"
+                  className="mt-2 flex w-fit items-center gap-1 text-xs font-medium text-accent link-underline"
                 >
                   {item.sourceTitle}
                   <ExternalLink size={11} aria-hidden="true" />

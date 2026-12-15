@@ -1,4 +1,13 @@
-import { AlertTriangle, ArrowRight, KeyRound, Lock, ShieldCheck, Terminal, EyeOff, Ban } from 'lucide-react'
+import {
+  AlertTriangle,
+  ArrowRight,
+  KeyRound,
+  Lock,
+  ShieldCheck,
+  Terminal,
+  EyeOff,
+  Ban,
+} from 'lucide-react'
 import { PageHeader, Callout } from '@/components/ui/Section'
 import { ButtonLink } from '@/components/ui/Button'
 
@@ -51,21 +60,22 @@ export default function PlaybookSecurity() {
           { label: 'Playbook', to: '/playbook' },
           { label: 'Security' },
         ]}
-        actions={<ButtonLink to="/playbook" variant="secondary">Back to the playbook</ButtonLink>}
+        actions={
+          <ButtonLink to="/playbook" variant="secondary">
+            Back to the playbook
+          </ButtonLink>
+        }
       />
 
-      <div className="grid gap-4 py-8 md:grid-cols-2">
-        {rules.map((rule, index) => (
-          <section key={rule.title} className="card p-5">
-            <div className="mb-3 flex items-center gap-3">
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-sm border border-line bg-surface-2 text-accent">
-                <rule.Icon size={16} aria-hidden="true" />
+      <div className="grid gap-x-8 gap-y-6 py-8 md:grid-cols-2">
+        {rules.map((rule) => (
+          <section key={rule.title} className="border-t border-line pt-4">
+            <div className="mb-2 flex items-start gap-3">
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-sm border border-line bg-surface-2 text-accent">
+                <rule.Icon size={15} aria-hidden="true" />
               </span>
-              <span className="mono text-[10px] uppercase tracking-wider text-faint">
-                Rule {String(index + 1).padStart(2, '0')}
-              </span>
+              <h2 className="pt-0.5 text-lg">{rule.title}</h2>
             </div>
-            <h2 className="text-lg">{rule.title}</h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">{rule.body}</p>
           </section>
         ))}
@@ -85,7 +95,11 @@ export default function PlaybookSecurity() {
                 'It can send email, spend money or deploy without a confirmation step.',
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
-                  <AlertTriangle size={14} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
+                  <AlertTriangle
+                    size={14}
+                    className="mt-0.5 shrink-0 text-warn"
+                    aria-hidden="true"
+                  />
                   {item}
                 </li>
               ))}
@@ -104,9 +118,9 @@ export default function PlaybookSecurity() {
                 webhook, or take the affected branch or key offline.
               </li>
               <li>
-                <strong className="text-ink">3. Check the evidence.</strong> Read the audit log,
-                the commit history and the database changes. Write down what you know and what you
-                do not.
+                <strong className="text-ink">3. Check the evidence.</strong> Read the audit log, the
+                commit history and the database changes. Write down what you know and what you do
+                not.
               </li>
               <li>
                 <strong className="text-ink">4. Fix the cause.</strong> Rotate the secret, narrow
@@ -119,9 +133,9 @@ export default function PlaybookSecurity() {
 
       <section className="space-y-4 pb-12">
         <Callout tone="warn" title="Prompt injection is not a solved problem">
-          A model cannot reliably tell an instruction from data. The defence is architectural:
-          least privilege, human approval for consequential actions, and an audit trail you can
-          read afterwards.
+          A model cannot reliably tell an instruction from data. The defence is architectural: least
+          privilege, human approval for consequential actions, and an audit trail you can read
+          afterwards.
         </Callout>
         <div className="flex flex-wrap gap-3 text-sm">
           <a

@@ -22,10 +22,17 @@ function labelFor(key: string): { label: string; to?: string } {
 
 export default function Notes() {
   const state = useGuestState()
-  const entries = Object.entries(state.notes).sort(([, a], [, b]) => b.updatedAt.localeCompare(a.updatedAt))
+  const entries = Object.entries(state.notes).sort(([, a], [, b]) =>
+    b.updatedAt.localeCompare(a.updatedAt),
+  )
 
   function exportMarkdown() {
-    const lines = ['# My cs-pathway notes', '', `Exported ${new Date().toISOString().slice(0, 10)}`, '']
+    const lines = [
+      '# My cs-pathway notes',
+      '',
+      `Exported ${new Date().toISOString().slice(0, 10)}`,
+      '',
+    ]
     for (const [key, note] of entries) {
       const { label } = labelFor(key)
       lines.push(`## ${label}`, '', note.body, '', `_Updated ${note.updatedAt.slice(0, 10)}_`, '')
@@ -51,7 +58,12 @@ export default function Notes() {
               <Printer size={14} aria-hidden="true" />
               Print
             </Button>
-            <Button size="sm" onClick={exportMarkdown} disabled={entries.length === 0} className="no-print">
+            <Button
+              size="sm"
+              onClick={exportMarkdown}
+              disabled={entries.length === 0}
+              className="no-print"
+            >
               <Download size={14} aria-hidden="true" />
               Export Markdown
             </Button>
@@ -72,11 +84,11 @@ export default function Notes() {
             <p className="mb-5 text-xs text-faint no-print">
               {plural(entries.length, 'note')} · newest first
             </p>
-            <div className="space-y-4">
+            <div className="border-t border-line">
               {entries.map(([key, note]) => {
                 const { label, to } = labelFor(key)
                 return (
-                  <article key={key} className="card p-5">
+                  <article key={key} className="border-b border-line py-5">
                     <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
                         <h2 className="text-lg">
@@ -101,7 +113,9 @@ export default function Notes() {
                         Delete
                       </Button>
                     </div>
-                    <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-muted">{note.body}</p>
+                    <p className="mt-3 whitespace-pre-wrap text-sm leading-relaxed text-muted">
+                      {note.body}
+                    </p>
                     <p className="mono mt-3 text-[10px] text-faint">
                       Updated {formatDate(note.updatedAt.slice(0, 10))}
                     </p>

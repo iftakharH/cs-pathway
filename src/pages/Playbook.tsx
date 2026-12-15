@@ -26,9 +26,9 @@ export default function Playbook() {
         }
       />
 
-      <div className="grid gap-4 py-8 md:grid-cols-2">
+      <div className="grid gap-x-8 gap-y-6 py-8 md:grid-cols-2">
         {playbook.map((entry) => (
-          <article key={entry.id} className="card flex h-full flex-col p-5">
+          <article key={entry.id} className="flex h-full flex-col border-t border-line pt-4">
             <div className="mb-2 flex flex-wrap items-center gap-2">
               <span
                 className={`mono rounded border px-2 py-1 text-[9px] uppercase tracking-wider ${riskStyles[entry.risk]}`}
@@ -63,13 +63,17 @@ export default function Playbook() {
         <SectionHeader
           title="An install line is not a fact"
           lede="Tools are marked as verified only when the vendor's current docs were checked and dated. Unverified install lines are hidden rather than guessed."
-          action={<ButtonLink to="/methodology" variant="ghost" size="sm">Methodology</ButtonLink>}
+          action={
+            <ButtonLink to="/methodology" variant="ghost" size="sm">
+              Methodology
+            </ButtonLink>
+          }
         />
         <div className="mt-6">
           <Callout tone="warn" title="Tool output is untrusted input">
             A skill, MCP server or document can carry instructions aimed at your agent. Read the
-            source, scope the credentials, and never auto-approve a write or a payment. The
-            security page is the checklist.
+            source, scope the credentials, and never auto-approve a write or a payment. The security
+            page is the checklist.
           </Callout>
         </div>
       </section>

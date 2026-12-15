@@ -68,7 +68,7 @@ export default function Phase() {
             <ProgressBar value={progress.ratio} label="Phase progress, by evidence" />
           </div>
 
-          <ol className="space-y-3">
+          <ol className="border-t border-line">
             {inPhase.map((module, moduleIndex) => {
               const status = state.progress[module.id]?.status
               const done = status === 'done' || status === 'proof_submitted'
@@ -77,7 +77,7 @@ export default function Phase() {
                 .filter(Boolean)
               return (
                 <li key={module.id}>
-                  <article className="card p-5">
+                  <article className="border-b border-line py-5">
                     <div className="flex items-start gap-3">
                       <span className="mono mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded border border-line bg-surface-2 text-[11px] text-muted">
                         {module.order}
@@ -173,16 +173,16 @@ export default function Phase() {
         </div>
 
         <aside className="space-y-4 lg:sticky lg:top-24 lg:self-start">
-          <div className="card p-4">
-            <p className="eyebrow mb-2">What you can do after</p>
+          <div className="border-t border-ink pt-3">
+            <p className="mb-2 text-xs font-semibold text-ink">What you can do after</p>
             <p className="text-sm leading-relaxed text-ink">{phase.outcome}</p>
           </div>
-          <div className="card p-4">
-            <p className="eyebrow mb-2">The gate</p>
+          <div className="border-t border-line pt-3">
+            <p className="mb-2 text-xs font-semibold text-ink">The gate</p>
             <p className="text-sm leading-relaxed text-muted">{phase.gate}</p>
           </div>
-          <div className="card p-4">
-            <p className="eyebrow mb-2">What you leave with</p>
+          <div className="border-t border-line pt-3">
+            <p className="mb-2 text-xs font-semibold text-ink">What you leave with</p>
             <p className="text-sm leading-relaxed text-muted">{phase.proofSummary}</p>
             {lastModule ? (
               <Link

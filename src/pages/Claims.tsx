@@ -47,7 +47,9 @@ export default function Claims() {
           verifiedAt: claim.verifiedAt,
           reviewAfter: claim.reviewAfter,
           sourceIds: claim.sourceIds.join(' | '),
-          sourceUrls: sourcesForClaim(claim).map((source) => source.url).join(' | '),
+          sourceUrls: sourcesForClaim(claim)
+            .map((source) => source.url)
+            .join(' | '),
         })),
       ),
       'text/csv',
@@ -78,7 +80,12 @@ export default function Claims() {
               </option>
             ))}
           </FilterSelect>
-          <FilterSelect label="Confidence" id="claim-confidence" value={confidence} onChange={setConfidence}>
+          <FilterSelect
+            label="Confidence"
+            id="claim-confidence"
+            value={confidence}
+            onChange={setConfidence}
+          >
             <option value="all">All confidence</option>
             <option value="high">High</option>
             <option value="medium">Medium</option>
@@ -108,7 +115,7 @@ export default function Claims() {
         </p>
       </div>
 
-      <ul className="space-y-3 py-6">
+      <ul className="mt-4 border-t border-line">
         {filtered.map((claim) => {
           const sourceCount = claim.sourceIds.length
           return (
@@ -116,7 +123,7 @@ export default function Claims() {
               <button
                 type="button"
                 onClick={() => setOpenId(claim.id)}
-                className="card w-full p-4 text-left hover:border-accent"
+                className="group w-full border-b border-line py-4 text-left"
               >
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="mono rounded border border-line bg-surface-2 px-2 py-1 text-[10px] font-semibold text-muted">
@@ -131,7 +138,9 @@ export default function Claims() {
                     <span className="mono text-[10px] text-faint">phase {claim.phase}</span>
                   ) : null}
                 </div>
-                <p className="mt-2 text-sm leading-relaxed text-ink">{claim.statement}</p>
+                <p className="mt-2 text-sm leading-relaxed text-ink group-hover:text-accent">
+                  {claim.statement}
+                </p>
                 <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[10px] text-faint">
                   <span className="mono">
                     {sourceCount} source{sourceCount === 1 ? '' : 's'}
@@ -150,7 +159,12 @@ export default function Claims() {
         <p className="pb-12 text-sm text-muted">No claim matches those filters.</p>
       ) : null}
 
-      <div className={cx('border-t border-line py-6 text-xs leading-relaxed text-muted', 'print:hidden')}>
+      <div
+        className={cx(
+          'border-t border-line py-6 text-xs leading-relaxed text-muted',
+          'print:hidden',
+        )}
+      >
         <p>
           Source records are public on the{' '}
           <a href="/sources" className="text-accent link-underline">
@@ -169,9 +183,7 @@ export default function Claims() {
         </p>
       </div>
 
-      {openClaim ? (
-        <ClaimDrawer claim={openClaim} open onClose={() => setOpenId(null)} />
-      ) : null}
+      {openClaim ? <ClaimDrawer claim={openClaim} open onClose={() => setOpenId(null)} /> : null}
     </div>
   )
 }

@@ -7,21 +7,12 @@ import { moduleSummaries } from '@/lib/catalog'
 import { phases, getPhase } from '@/lib/phases'
 import { todayIso } from '@/lib/dates'
 import { buildPlan } from '@/lib/planner'
-import {
-  placementScenarios,
-  recommendPhase,
-  type PlacementResult,
-} from '@/lib/placement'
+import { placementScenarios, recommendPhase, type PlacementResult } from '@/lib/placement'
 import { setPlacement, setProfile, useGuestState } from '@/lib/store'
 import { cx } from '@/lib/format'
 import type { PhaseId } from '@/content/schema'
 
-const ratingsLabels = [
-  'New to it',
-  'I have read about it',
-  'I have used it',
-  'I can explain it',
-]
+const ratingsLabels = ['New to it', 'I have read about it', 'I have used it', 'I can explain it']
 
 const targets: Array<{ id: PhaseId; title: string; body: string }> = [
   { id: '1', title: 'Ship a full-stack app', body: 'React, an API, Postgres, auth, deploy.' },
@@ -44,7 +35,13 @@ export default function Start() {
   const [answers, setAnswers] = useState<Record<string, number>>(state.placement?.answers ?? {})
   const [showResult, setShowResult] = useState(Boolean(state.placement))
   const [result, setResult] = useState<PlacementResult | null>(() =>
-    state.placement ? recommendPhase({ ratings: state.placement.ratings, answers: state.placement.answers, targetPhase: state.profile?.targetPhase ?? '1' }) : null,
+    state.placement
+      ? recommendPhase({
+          ratings: state.placement.ratings,
+          answers: state.placement.answers,
+          targetPhase: state.profile?.targetPhase ?? '1',
+        })
+      : null,
   )
   const [error, setError] = useState<string | null>(null)
   const resultRef = useRef<HTMLDivElement>(null)
@@ -57,8 +54,12 @@ export default function Start() {
   function submit() {
     const missing = placementScenarios.filter((scenario) => answers[scenario.id] === undefined)
     if (missing.length > 0) {
-      setError(`Answer ${missing.length} more scenario question${missing.length === 1 ? '' : 's'} to see your result.`)
-      document.getElementById(`scenario-${missing[0]?.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+      setError(
+        `Answer ${missing.length} more scenario question${missing.length === 1 ? '' : 's'} to see your result.`,
+      )
+      document
+        .getElementById(`scenario-${missing[0]?.id}`)
+        ?.scrollIntoView({ behavior: 'smooth', block: 'center' })
       return
     }
     setError(null)
@@ -112,7 +113,7 @@ export default function Start() {
 
         <div ref={resultRef} className="grid scroll-mt-24 gap-6 py-8 lg:grid-cols-[1.1fr_0.9fr]">
           <div className="space-y-5">
-            <div className="card p-5">
+            <div className="border-t border-ink pt-4">
               <div className="flex flex-wrap items-center gap-3">
                 <PhaseBadge phase={startPhase} showName />
                 <span className="mono rounded border border-line bg-surface-2 px-2 py-1 text-[10px] uppercase tracking-wider text-muted">
@@ -128,7 +129,7 @@ export default function Start() {
               </p>
             </div>
 
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div className="grid gap-x-6 gap-y-4 sm:grid-cols-3">
               <Metric label="Modules to go" value={String(plan.moduleCount)} />
               <Metric
                 label="Weeks at your pace"
@@ -148,16 +149,16 @@ export default function Start() {
           </div>
 
           <div className="space-y-4">
-            <div className="card overflow-hidden">
-              <div className="border-b border-line px-5 py-4">
-                <p className="eyebrow">Your first weeks</p>
+            <div className="border-t border-line">
+              <div className="border-b border-line py-4">
+                <p className="text-xs font-semibold text-ink">Your first weeks</p>
                 <p className="mt-1 text-sm text-muted">
                   At {hours} h/week. Editorial estimates, not a promise.
                 </p>
               </div>
               <ol className="divide-y divide-line">
                 {plan.weeks.slice(0, 4).map((week) => (
-                  <li key={week.index} className="px-5 py-3.5">
+                  <li key={week.index} className="py-3.5">
                     <p className="mono mb-1.5 text-[10px] uppercase tracking-wider text-faint">
                       Week {week.index} · {week.hours} h
                     </p>
@@ -233,8 +234,8 @@ export default function Start() {
         <section id="hours" className="scroll-mt-24 border-b border-line pb-8">
           <h2 className="text-xl">How much time can you give this each week?</h2>
           <p className="mt-1 text-sm text-muted">
-            Be honest. A plan built on ten hours you do not have is worse than a plan built on
-            four hours you do.
+            Be honest. A plan built on ten hours you do not have is worse than a plan built on four
+            hours you do.
           </p>
           <div className="mt-5 flex items-center gap-4">
             <input
@@ -312,7 +313,9 @@ export default function Start() {
                         type="radio"
                         name={`rating-${phase.id}`}
                         checked={ratings[phase.id] === level}
-                        onChange={() => setRatings((current) => ({ ...current, [phase.id]: level }))}
+                        onChange={() =>
+                          setRatings((current) => ({ ...current, [phase.id]: level }))
+                        }
                         className="accent-[var(--accent)]"
                       />
                       {label}
@@ -384,7 +387,10 @@ export default function Start() {
           </div>
 
           {error ? (
-            <p role="alert" className="mt-4 rounded-sm border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger">
+            <p
+              role="alert"
+              className="mt-4 rounded-sm border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger"
+            >
               {error}
             </p>
           ) : null}
@@ -407,9 +413,9 @@ export default function Start() {
 
 function Metric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="card p-4">
-      <p className="eyebrow mb-1">{label}</p>
-      <p className="mono tabular text-xl text-ink">{value}</p>
+    <div className="border-t border-line pt-3">
+      <p className="text-xs text-faint">{label}</p>
+      <p className="mono tabular mt-1 text-2xl leading-none text-ink">{value}</p>
     </div>
   )
 }
