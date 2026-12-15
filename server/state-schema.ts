@@ -1,7 +1,11 @@
 import { z } from 'zod'
 
 const isoDate = z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Use YYYY-MM-DD')
-const isoDateTime = z.string().min(10).max(40)
+const isoDateTime = z
+  .string()
+  .min(10)
+  .max(40)
+  .refine((value) => !Number.isNaN(Date.parse(value)), 'Use an ISO date or date-time')
 const phase = z.enum(['F', '1', '2', '3', 'S'])
 const moduleStatus = z.enum(['skipped', 'in_progress', 'proof_submitted', 'done'])
 

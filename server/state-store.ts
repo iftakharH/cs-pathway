@@ -98,7 +98,11 @@ export async function getState(userId: string): Promise<{
 
   const notes: ServerState['notes'] = {}
   for (const row of noteRows) {
-    const key = row.moduleId ? `module:${row.moduleId}` : row.cheatId ? `cheat:${row.cheatId}` : null
+    const key = row.moduleId
+      ? `module:${row.moduleId}`
+      : row.cheatId
+        ? `cheat:${row.cheatId}`
+        : null
     if (key) notes[key] = { body: row.body, updatedAt: row.updatedAt.toISOString() }
   }
 
@@ -122,11 +126,18 @@ export async function getState(userId: string): Promise<{
 
   const state: ServerState = {
     version: 1,
-    profile: {
-      hoursPerWeek: profileRow.hoursPerWeek,
-      targetPhase: profileRow.targetPhase as NonNullable<ServerState['profile']>['targetPhase'],
-      startedAt: profileRow.startedAt.toISOString(),
-    },
+    profile:
+      profileRow.hoursPerWeek !== null &&
+      profileRow.targetPhase !== null &&
+      profileRow.startedAt !== null
+        ? {
+            hoursPerWeek: profileRow.hoursPerWeek,
+            targetPhase: profileRow.targetPhase as NonNullable<
+              ServerState['profile']
+            >['targetPhase'],
+            startedAt: profileRow.startedAt.toISOString(),
+          }
+        : null,
     placement: (profileRow.placement as ServerState['placement']) ?? null,
     progress,
     quizzes,
@@ -174,32 +185,22 @@ export async function replaceState(userId: string, state: ServerState): Promise<
     await tx.delete(activity).where(eq(activity.userId, userId))
     await tx.delete(weeklyReview).where(eq(weeklyReview.userId, userId))
 
-    if (!state.profile) {
-      await tx.delete(profile).where(eq(profile.userId, userId))
-      return
+    // The profile row is the anchor for any saved state. Plan fields stay null
+    // when the learner has studied without building a weekly plan yet.
+    const profileValues = {
+      hoursPerWeek: state.profile?.hoursPerWeek ?? null,
+      targetPhase: state.profile?.targetPhase ?? null,
+      startedAt: state.profile ? asDate(state.profile.startedAt) : null,
+      placement: state.placement,
+      streakEnabled: state.streakEnabled,
+      updatedAt,
     }
-
     await tx
       .insert(profile)
-      .values({
-        userId,
-        hoursPerWeek: state.profile.hoursPerWeek,
-        targetPhase: state.profile.targetPhase,
-        startedAt: asDate(state.profile.startedAt),
-        placement: state.placement,
-        streakEnabled: state.streakEnabled,
-        updatedAt,
-      })
+      .values({ userId, ...profileValues })
       .onConflictDoUpdate({
         target: profile.userId,
-        set: {
-          hoursPerWeek: state.profile.hoursPerWeek,
-          targetPhase: state.profile.targetPhase,
-          startedAt: asDate(state.profile.startedAt),
-          placement: state.placement,
-          streakEnabled: state.streakEnabled,
-          updatedAt,
-        },
+        set: profileValues,
       })
 
     const progressValues = Object.entries(state.progress).map(([moduleId, value]) => ({
@@ -308,7 +309,6 @@ export async function deleteUserData(userId: string): Promise<void> {
   await db.delete(activity).where(eq(activity.userId, userId))
   await db.delete(weeklyReview).where(eq(weeklyReview.userId, userId))
 }
-
 
 export async function stateSummary(
   userId: string,

@@ -20,9 +20,11 @@ export const profile = pgTable(
       .primaryKey()
       .references(() => user.id, { onDelete: 'cascade' }),
     displayName: text('display_name').notNull().default(''),
-    hoursPerWeek: integer('hours_per_week').notNull(),
-    targetPhase: text('target_phase').notNull(),
-    startedAt: timestamp('started_at', { withTimezone: true }).notNull().defaultNow(),
+    // Nullable: the row is the account anchor for any saved state, even when the
+    // learner has not built a weekly plan yet (profile is null in the client state).
+    hoursPerWeek: integer('hours_per_week'),
+    targetPhase: text('target_phase'),
+    startedAt: timestamp('started_at', { withTimezone: true }),
     placement: jsonb('placement'),
     streakEnabled: boolean('streak_enabled').notNull().default(false),
     updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),

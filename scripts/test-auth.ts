@@ -121,7 +121,37 @@ async function main() {
       state: ServerState
     }
     assert(exportBody.account?.email === a.email, 'export did not include account A email')
-    assert(exportBody.state.notes['module:f-git']?.body === 'A private note', 'export missed A state')
+    assert(
+      exportBody.state.notes['module:f-git']?.body === 'A private note',
+      'export missed A state',
+    )
+
+    // A saved state without a plan must still persist: progress before planning is real data.
+    const noPlan = stateFor('A note without a plan')
+    const putA3 = await call(base, '/api/state', a.jar, {
+      method: 'PUT',
+      body: JSON.stringify({ state: { ...noPlan, profile: null } }),
+    })
+    assert(putA3.ok, `profile-less state write failed: ${putA3.status} ${await putA3.text()}`)
+    const getA3 = await call(base, '/api/state', a.jar)
+    const stateA3 = (await getA3.json()) as { state: ServerState; updatedAt: string | null }
+    assert(stateA3.state.profile === null, 'profile-less state returned a fabricated profile')
+    assert(
+      stateA3.state.notes['module:f-git']?.body === 'A note without a plan',
+      'state without a weekly plan was dropped',
+    )
+    assert(stateA3.updatedAt !== null, 'profile-less state has no updatedAt')
+    const summaryA = await call(base, '/api/state/summary', a.jar)
+    const summaryBody = (await summaryA.json()) as { hasData: boolean }
+    assert(summaryBody.hasData, 'summary said no data after a profile-less write')
+
+    const badDate = stateFor('bad date')
+    badDate.notes['module:f-git'] = { body: 'bad date', updatedAt: 'not-a-date' }
+    const putBad = await call(base, '/api/state', a.jar, {
+      method: 'PUT',
+      body: JSON.stringify({ state: badDate }),
+    })
+    assert(putBad.status === 400, `unparseable date should be a 400, got ${putBad.status}`)
 
     const deleteB = await call(base, '/api/account', b.jar, { method: 'DELETE' })
     assert(deleteB.ok, `delete B failed: ${deleteB.status}`)
@@ -135,7 +165,9 @@ async function main() {
     assert(deleteA.ok, 'delete A failed')
 
     console.log('auth: sign-up, sign-in, state write, export and delete pass')
-    console.log('authorization: A cannot read B, B cannot overwrite A, deleted sessions are rejected')
+    console.log(
+      'authorization: A cannot read B, B cannot overwrite A, deleted sessions are rejected',
+    )
   } finally {
     if (a) {
       await pool
