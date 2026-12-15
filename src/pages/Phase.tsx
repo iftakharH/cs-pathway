@@ -17,7 +17,6 @@ export default function Phase() {
   if (!phase) {
     return (
       <div className="container-page py-20">
-        <p className="eyebrow mb-3">Not found</p>
         <h1 className="text-3xl">That phase does not exist.</h1>
         <p className="mt-2 text-muted">The path has five phases: F, 1, 2, 3 and S.</p>
         <div className="mt-6">
@@ -45,16 +44,24 @@ export default function Phase() {
           { label: 'The path', to: '/path' },
           { label: phase.name },
         ]}
-        actions={<ButtonLink to={`/start`} variant="secondary">Check my placement</ButtonLink>}
+        actions={
+          <ButtonLink to={`/start`} variant="secondary">
+            Check my placement
+          </ButtonLink>
+        }
       />
 
       <div className="grid gap-8 py-8 lg:grid-cols-[1fr_17rem]">
         <div>
           <div className="mb-6 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-faint">
             <PhaseBadge phase={phase.id} showName />
-            <span className="mono uppercase tracking-wider">{formatHours(hours.min, hours.max)}</span>
+            <span className="mono uppercase tracking-wider">
+              {formatHours(hours.min, hours.max)}
+            </span>
             <span className="mono uppercase tracking-wider">{inPhase.length} modules</span>
-            <span className="mono uppercase tracking-wider">{phase.proofSummary.split('.')[0]}</span>
+            <span className="mono uppercase tracking-wider">
+              {phase.proofSummary.split('.')[0]}
+            </span>
           </div>
 
           <div className="mb-8 max-w-md">
@@ -84,7 +91,9 @@ export default function Phase() {
                           </h2>
                           <StatusBadge status={status} />
                         </div>
-                        <p className="mt-1.5 text-sm leading-relaxed text-muted">{module.summary}</p>
+                        <p className="mt-1.5 text-sm leading-relaxed text-muted">
+                          {module.summary}
+                        </p>
 
                         <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[11px] text-faint">
                           <span className="mono">

@@ -21,7 +21,6 @@ export default function PlaybookEntry() {
   if (!entry) {
     return (
       <div className="container-page py-20">
-        <p className="eyebrow mb-3">Not found</p>
         <h1 className="text-3xl">That playbook entry does not exist.</h1>
         <div className="mt-6">
           <ButtonLink to="/playbook">Back to the playbook</ButtonLink>
@@ -40,7 +39,11 @@ export default function PlaybookEntry() {
           { label: 'Playbook', to: '/playbook' },
           { label: entry.task },
         ]}
-        actions={<ButtonLink to="/playbook/security" variant="secondary">Security checklist</ButtonLink>}
+        actions={
+          <ButtonLink to="/playbook/security" variant="secondary">
+            Security checklist
+          </ButtonLink>
+        }
       />
 
       <div className="grid gap-8 py-8 lg:grid-cols-[minmax(0,1fr)_18rem]">
@@ -111,7 +114,10 @@ export default function PlaybookEntry() {
             <h2 className="mb-3 text-xl">Verification checklist</h2>
             <ul className="space-y-2">
               {entry.checklist.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted">
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-muted"
+                >
                   <Check size={15} className="mt-0.5 shrink-0 text-accent" aria-hidden="true" />
                   <span>
                     <InlineText text={item} />
@@ -125,8 +131,15 @@ export default function PlaybookEntry() {
             <h2 className="mb-3 text-xl">Pitfalls</h2>
             <ul className="space-y-2">
               {entry.pitfalls.map((item) => (
-                <li key={item} className="flex items-start gap-2.5 text-sm leading-relaxed text-muted">
-                  <AlertTriangle size={15} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
+                <li
+                  key={item}
+                  className="flex items-start gap-2.5 text-sm leading-relaxed text-muted"
+                >
+                  <AlertTriangle
+                    size={15}
+                    className="mt-0.5 shrink-0 text-warn"
+                    aria-hidden="true"
+                  />
                   {item}
                 </li>
               ))}
@@ -158,15 +171,20 @@ export default function PlaybookEntry() {
             <div className="card p-4">
               <p className="eyebrow mb-2">Phase</p>
               <p className="text-sm text-ink">{getPhase(entry.phase)?.name}</p>
-              <ButtonLink to={`/phase/${entry.phase}`} variant="ghost" size="sm" className="mt-2 -ml-2">
+              <ButtonLink
+                to={`/phase/${entry.phase}`}
+                variant="ghost"
+                size="sm"
+                className="mt-2 -ml-2"
+              >
                 <ArrowLeft size={12} aria-hidden="true" />
                 Back to phase
               </ButtonLink>
             </div>
           ) : null}
           <Callout tone="warn" title="Never auto-approve">
-            Read-only by default. Separate dev and production credentials. Review third-party
-            skills before installing. Tool output can carry prompt injection.
+            Read-only by default. Separate dev and production credentials. Review third-party skills
+            before installing. Tool output can carry prompt injection.
           </Callout>
         </aside>
       </div>

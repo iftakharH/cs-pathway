@@ -1,5 +1,13 @@
 import { useState } from 'react'
-import { ArrowLeft, ArrowRight, Bot, Clock3, ExternalLink, FileText, ShieldCheck } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Bot,
+  Clock3,
+  ExternalLink,
+  FileText,
+  ShieldCheck,
+} from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { PageHeader, Callout } from '@/components/ui/Section'
 import { Button, ButtonLink } from '@/components/ui/Button'
@@ -35,7 +43,6 @@ export default function ModulePage() {
   if (!module) {
     return (
       <div className="container-page py-20">
-        <p className="eyebrow mb-3">Not found</p>
         <h1 className="text-3xl">That module does not exist.</h1>
         <p className="mt-2 text-muted">Browse the path to find a module that does.</p>
         <div className="mt-6">
@@ -73,7 +80,9 @@ export default function ModulePage() {
       ...module.objectives.map((objective) => `- ${objective}`),
       '',
       '## Resources',
-      ...module.resources.map((resource) => `- ${resource.title} (${resource.publisher}): ${resource.url}`),
+      ...module.resources.map(
+        (resource) => `- ${resource.title} (${resource.publisher}): ${resource.url}`,
+      ),
       '',
       '## Quiz questions',
       ...module.quiz.map((question, index) => `${index + 1}. ${question.question}`),
@@ -308,7 +317,10 @@ export default function ModulePage() {
             />
           </section>
 
-          <nav className="flex items-center justify-between gap-4 border-t border-line pt-6" aria-label="Module navigation">
+          <nav
+            className="flex items-center justify-between gap-4 border-t border-line pt-6"
+            aria-label="Module navigation"
+          >
             {previous ? (
               <Link
                 to={`/module/${previous.id}`}
@@ -338,7 +350,9 @@ export default function ModulePage() {
             <dl className="space-y-2 text-xs">
               <div className="flex justify-between gap-2">
                 <dt className="text-faint">Estimate</dt>
-                <dd className="mono text-ink">{formatHours(module.estHours.min, module.estHours.max)}</dd>
+                <dd className="mono text-ink">
+                  {formatHours(module.estHours.min, module.estHours.max)}
+                </dd>
               </div>
               <div className="flex justify-between gap-2">
                 <dt className="text-faint">Quiz</dt>

@@ -117,7 +117,7 @@ entries:
       - Scaling before splitting leaks the validation distribution into training.
       - Randomly splitting time series lets the model see the future.
     seeAlso: [sklearn-pipeline, train-split]
-    tool: { name: scikit-learn, version: '1.9.1', verifiedOn: 2026-11-05 }
+    tool: { name: scikit-learn, version: '1.10.0', verifiedOn: 2026-12-15 }
     sourceUrl: https://scikit-learn.org/stable/common_pitfalls.html
     tags: [ml, leakage, validation, overfitting]
 
@@ -160,7 +160,7 @@ entries:
       - Fitting the scaler on all data before splitting leaks information.
       - A pipeline with a custom function is not automatically serialisable; check the version.
     seeAlso: [train-split, ml-bias-variance]
-    tool: { name: scikit-learn, version: '1.9.1', verifiedOn: 2026-11-05 }
+    tool: { name: scikit-learn, version: '1.10.0', verifiedOn: 2026-12-15 }
     sourceUrl: https://scikit-learn.org/stable/modules/compose.html
     tags: [sklearn, pipeline, preprocessing, ml]
 
@@ -226,7 +226,7 @@ entries:
       - Reusing the test set to tune turns it into a validation set.
       - A random split on grouped data puts the same user on both sides.
     seeAlso: [ml-bias-variance, sklearn-pipeline]
-    tool: { name: scikit-learn, version: '1.9.1', verifiedOn: 2026-11-05 }
+    tool: { name: scikit-learn, version: '1.10.0', verifiedOn: 2026-12-15 }
     sourceUrl: https://scikit-learn.org/stable/modules/generated/sklearn.model_selection.train_test_split.html
     tags: [sklearn, split, validation, ml]
 
@@ -401,7 +401,7 @@ entries:
       - Counting words is not counting tokens.
       - A truncation warning that is ignored silently drops the end of the document.
     seeAlso: [transformers-attention, lora-peft]
-    tool: { name: Transformers, version: '5.22.1', verifiedOn: 2026-11-05 }
+    tool: { name: Transformers, version: '5.27.1', verifiedOn: 2026-12-15 }
     sourceUrl: https://huggingface.co/docs/transformers/main_classes/tokenizer
     tags: [transformers, tokenizer, nlp, ml]
 
@@ -438,6 +438,6 @@ entries:
       - There is no universal best rank or alpha; measure on your own eval set.
       - Fine-tuning is usually the wrong first move when the problem is missing or stale knowledge; retrieval may be cheaper.
     seeAlso: [transformers-attention, hf-tokenizer, eval-golden-set]
-    tool: { name: PEFT, version: '0.21.2', verifiedOn: 2026-11-05 }
+    tool: { name: PEFT, version: '0.22.0', verifiedOn: 2026-12-15 }
     sourceUrl: https://huggingface.co/docs/peft/developer_guides/lora
     tags: [transformers, lora, fine-tuning, ml]
