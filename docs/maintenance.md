@@ -1,57 +1,79 @@
 # Maintenance
 
-A quarterly refresh, plus a weekly automated check once the repository has a remote.
+A weekly automated check, a monthly content pass and a quarterly deep refresh.
 
-## Every push (automated)
+## Every push (CI)
 
-- `npm run validate` — claims, sources, references and quiz shape.
-- `npm run lint`, `npm run typecheck`, `npm test`.
-- `npm run test:snippets` — every executable snippet with its expected output.
-- `npm run build`.
-- `npm run e2e` — guest journey, every phase, 19 routes in both themes for axe serious/critical.
-- Check `/verification` still lists every claim, source, harness row and tool stamp.
+- `npm run validate` — claims, sources, references, quiz shape and trust rules.
+- `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:snippets`.
+- `npm run build` — also writes 210 route HTML shells plus `404.html` (`scripts/build-meta.ts`).
+- `npm run e2e` — guest, account, career and agent journeys plus axe on 26 routes in both themes.
+  Account journeys run when repository secrets `DATABASE_URL` and `BETTER_AUTH_SECRET` exist;
+  otherwise they skip cleanly.
 
-## Every week (automated once GitHub Actions is enabled)
+## Every week (weekly-content-check workflow)
 
-- `npm run check:links` — re-crawl every source, resource and quiz URL. The current reachable and
-  bot-blocked counts are recorded in the README's verification table.
-- `npm run check:stale` — fails when a claim passes its `reviewAfter` date.
-- `npm run check:versions -- --strict` — fails when a non-baseline tool stamp is behind its
-  registry. Docker 29.7.2 and Transformers 5.22.1 were flagged on 19 Nov 2026.
-- The workflow opens an issue with the output. It does not edit content.
+- `npm run check:links` — re-crawl every source, resource and quiz URL.
+- `npm run check:stale` — report claims past `reviewAfter`.
+- `npm run check:versions -- --strict` — fail when a non-baseline tool stamp is behind its registry.
+- Opens one dated issue with the outcome and closes older “Content check failed” issues itself.
+  As of 22 Dec 2026 the check was clean: 0 behind; current stamps, 3 intentional baselines and
+  41-42 manual checks (pgvector registry lookup is intermittent).
+
+## Every month
+
+1. Check `/stats` for which pages people use and which need clearer copy.
+2. Read new GitHub issues and corrections; reply with the source you checked.
+3. Confirm Neon storage/compute usage stays inside the Free plan (100 CU-hours/project/month,
+   1 GB storage/project, 20 GB/account; limits checked 22 Dec 2026).
+4. Check Vercel usage (Hobby: 100 GB fast data transfer, 1M function invocations, 4 active CPU
+   hours, 10 GB origin transfer per month) and watch for any pause notice.
+5. Check that password reset still works if `BREVO_API_KEY` or `RESEND_API_KEY` is set.
 
 ## Every quarter (manual)
 
 1. Re-read each source in `content/sources.yaml`. Update `retrievedAt` only after reading.
 2. Re-check survey figures, plan limits and prices. Update the claim text and `reviewAfter`.
 3. Re-check cheatsheet tool versions. If the upstream release changed a command, update the
-   entry, the `tool.version` and `verifiedOn`.
-4. Re-run `npm run test:snippets` after any snippet change.
-5. Re-test the Vercel preview for sign-up, sign-in, state write, export and delete. Keep the API
-   as one function at `api/index.ts`: Hobby allows 12 functions and its file matcher only covers
-   one path segment. The `/api?__path=...` rewrite is intentional.
-6. Check the harness table against vendor docs for the current version. Add a row only when
+   entry, `tool.version` and `verifiedOn` (UTC date). Re-run `npm run test:snippets`; for a
+   TypeScript bump, run the repo and snippets with that compiler (`TS_TSC=/path/to/tsc`).
+4. Re-test sign-up, sign-in, password change, state write, export and delete on production or a
+   Vercel preview. Keep the API as one function at `api/index.ts` (Hobby allows 12 functions and
+   its file matcher only covers one path segment). The `/api?__path=...` rewrite is intentional.
+5. Re-check the harness table against vendor docs for the current version. Add a row only when
    the docs were read. For Antigravity, re-check the skills, MCP and rules pages together, then run
    one workspace skill and one AGENTS.md check with `agy`.
-7. Re-check the worldwide funding sources (`src-kpmg-venture-pulse`, `src-gem-2026`) and replace
+6. Re-check the worldwide funding sources (`src-kpmg-venture-pulse`, `src-gem-2026`) and replace
    the quarterly KPMG figure with the latest completed quarter. Do not add a single-country
    programme without its own official page and policy-cycle review date.
-8. Read the quarantine folder. Restore an item only with a new source record.
-9. Add a dated `changelog` entry for every change that affects what a page claims.
-10. Re-run Lighthouse mobile on the public pages and record the result in the final report.
-11. Confirm the Vercel Hobby plan is still non-commercial and the Neon Free limits still match
-    `content/claims.yaml` (N1, V1).
-12. Check `npm audit`. Production dependencies were clean on 5 Nov 2026; the dev-only
-    `typescript-eslint` chain reported 10 moderate advisories at that time.
+7. Read the quarantine folder. Restore an item only with a new source record.
+8. Add a dated changelog entry for every change that affects what a page claims.
+9. Re-run Lighthouse mobile on the five public routes and record the range in README.
+10. Confirm Vercel Hobby is still non-commercial, and that Neon Free limits still match N1.
+11. Check `npm audit`. At 22 Dec 2026 there are 4 moderate dev-only advisories in drizzle-kit's
+    esbuild chain; no runtime dependency is reported. Do not downgrade drizzle-kit to clear them.
+12. If the OG card or tagline changes, edit `scripts/og-card.html` or `src/lib/route-meta.ts` and
+    run `npm run og` / `npm run build`.
 
 ## If a source dies
 
 - A 404 on a source: mark the claim `reviewAfter` today, add a changelog entry, and replace the
   source or remove the claim from every page that uses it.
-- A 403 to bots but a working page in a browser: record it as a link-check exception in the
-  README; do not silently remove the URL.
+- A 403 to bots but a working page in a browser: record it in the README; do not silently remove
+  the URL.
+- Never delete a review date or backdate a verification; note what changed.
 
-## OAuth
+## Auth and email
 
-Google and GitHub remain disabled until the steps in `docs/oauth-setup.md` are completed. Do not
-claim a provider login without a real redirect and a session on `/account`.
+- Google and GitHub remain disabled until the steps in `docs/oauth-setup.md` are completed. Do
+  not claim a provider login without a real redirect and a session on `/account`.
+- Password reset email remains off until `EMAIL_FROM` plus `BREVO_API_KEY` or `RESEND_API_KEY`
+  is set. Setup and testing steps: `docs/email-setup.md`. Never commit keys.
+- Changing a password from `/account` always works for email/password users and revokes other
+  sessions.
+
+## Measurement
+
+- `page_view_daily` holds only UTC day, public path and count. Never add IP addresses, cookies,
+  user ids or per-visit rows. If aggregation changes, update `/privacy`, `/stats`, `AGENTS.md`
+  and the verify script in `scripts/test-auth.ts`.

@@ -1,0 +1,28 @@
+Original learning content licence
+=================================
+
+The original written content in this repository — including the YAML/Markdown data under
+/content, the page copy in /src/pages, the design and methodology text in /docs, and the
+compilation of claims and sources — is licensed under:
+
+Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+(CC BY-NC-SA 4.0)
+
+Canonical licence: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+Human-readable summary: https://creativecommons.org/licenses/by-nc-sa/4.0/
+
+Under this licence you may share and adapt the content for non-commercial purposes, provided
+you give appropriate credit to cs-pathway and Iftakhar Hossain, link to the licence, indicate
+if changes were made, and distribute your contributions under the same licence.
+
+You may not use the content for commercial purposes without written permission.
+
+What this does not cover:
+- Source code: licensed under the MIT Licence in the repository root (LICENSE).
+- Third-party names, trademarks, linked documentation and external sources, which remain the
+  property of their respective owners and are referenced for attribution and verification.
+- Short quotations from third-party sources, which remain under their original terms.
+
+The content is provided for education only, with no warranty and no guarantee of accuracy,
+employment, admission, funding or any other outcome. Always check the linked primary source
+before relying on a fact.

@@ -1,0 +1,41 @@
+name: Correction
+description: Report a wrong fact, snippet, link or version stamp.
+title: 'Correction: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking the sources. Do not include personal data, credentials or anything confidential.
+        A public source link is enough.
+  - type: input
+    id: page
+    attributes:
+      label: Page URL
+      placeholder: https://cs-pathway.vercel.app/module/f-git
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What is wrong?
+      description: Quote the exact sentence or snippet, and say what is wrong with it.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Public source URL
+      description: The official documentation, primary source or reproducible test that supports the correction.
+    validations:
+      required: true
+  - type: textarea
+    id: suggestion
+    attributes:
+      label: Suggested fix (optional)
+  - type: checkboxes
+    id: public
+    attributes:
+      label: Confirmation
+      options:
+        - label: This report uses public sources only and contains no personal data or credentials.
+          required: true

@@ -1,0 +1,76 @@
+# Activity log
+
+Running record of product work sessions. Newest first. Dates are local (UTC+6) unless a content
+stamp says UTC.
+
+## 2026-12-22 — Public launch readiness (0.8.0)
+
+Owner decisions for this session:
+
+- Audience: **2027 CS students**.
+- Domain: stay on `cs-pathway.vercel.app`.
+- Cost: free only; no paid services, no credit card.
+- Measurement: allow **first-party aggregate page counts** (no cookies, no IP storage, no
+  per-user history, no third-party scripts).
+- Licence: code MIT, original content CC BY-NC-SA 4.0.
+- Launch channels: prepare for free channels; posting still needs a final go-ahead.
+- Owner tests the local site before any push.
+
+### Completed
+
+- [x] **Auth explained and password recovery built.** Stack is Better Auth 1.7.18 + Drizzle on
+      Neon; email/password live; OAuth optional. Added signed-in password change on `/account`,
+      `/forgot-password`, `/reset-password` (also `/reset-password/:token`), and a provider-neutral
+      email sender in `server/email.ts` supporting **Brevo Free** (recommended, no domain needed)
+      and **Resend Free** (needs a domain) through plain `fetch`. Config exposes `emailReset`;
+      UI hides the link and explains when no sender is configured. Setup guide:
+      `docs/email-setup.md`.
+- [x] **Per-page SEO and sharing.** Shared metadata in `src/lib/route-meta.ts`; client head
+      updates in `src/lib/usePageMeta.ts`; post-build shell generator `scripts/build-meta.ts`
+      writes 210 HTML shells plus `404.html`; `vercel.json` uses `cleanUrls` and a reset-token
+      rewrite; `index.html` has a full OG/Twitter block; OG card `public/og.png` generated from
+      `scripts/og-card.html` via `npm run og`.
+- [x] **Privacy-friendly aggregate measurement.** Migration `0004` adds `page_view_daily`
+      (day, path, count). `POST /api/views` validates against known routes; `GET /api/stats` is
+      cached 60s; `/stats` shows totals and top pages (paths under 3 views hidden). Client tracker
+      skips automated browsers and private pages. Privacy page, AGENTS.md and maintenance docs
+      updated.
+- [x] **Career layer.** New `/career` page: proof-to-resume Markdown builder from saved proofs,
+      five interview story prompts, synced job-search checklist, evidence sidebar and a clear
+      no-outcome-promise callout. Added `.ics` calendar export to `/plan` (`src/lib/ics.ts`).
+- [x] **Licences and repo hygiene.** `LICENSE` (MIT), `content/LICENSE` (CC BY-NC-SA 4.0),
+      `CONTRIBUTING.md`, `.github/ISSUE_TEMPLATE/correction.yml` and `feedback.yml`,
+      `docs/email-setup.md`, `docs/launch.md`, this activity log.
+- [x] **Version drift cleared.** Docker Desktop updated to 4.103.0 / engine 29.10.2; the exact
+      cheatsheet multi-stage Dockerfile built and ran on `node:24-alpine` as non-root and returned
+      `docker-check-ok` (stamp 29.10.2, 21 Dec UTC). PyTorch 2.16.0 docs re-checked; stamps moved.
+      TypeScript 7.1.2 typechecked the repository and all 27 snippets (via `TS_TSC`) and stamps
+      moved. `check:versions`: 0 behind (current stamps, 3 baselines, 41-42 manual).
+- [x] **Tests.** 80 unit tests (new: route metadata, view path validation, ICS), 63 e2e (new:
+      career checklist + route metadata, 4 new axe routes, auth test now proves password change),
+      test:auth extended with `/api/config`, `/api/views` and `/api/stats`.
+- [x] **Security patch.** New advisories flagged Vite 8.3.5 (critical dev-server issue) and transitive
+      parse5 (high); updated to Vite 8.4.5 and patched parse5. Audit is back to 4 moderate dev-only
+      advisories in drizzle-kit's esbuild chain.
+- [x] **README rewritten** with screenshots, features, architecture, env vars, commands,
+      verification table, deploy steps, launch links and licences.
+- [x] **Local server running for owner testing** (Vite on 5174 because another project uses
+      5173; API on 3101). Not pushed; production remains at 0.7.0 until the owner tests and
+      approves a push.
+
+### Not verified / needs owner
+
+- Password-reset email sending has not been executed against Brevo/Resend (no provider key yet).
+- Google/GitHub OAuth sign-in still needs client IDs/secrets.
+- 0.8.0 is not deployed; Lighthouse was last measured on 0.7.0 (16 Dec 2026: 93-100 Performance,
+  100 Accessibility).
+- GitHub repository description/topics still to be set from the owner account.
+
+## Earlier sessions (summarised)
+
+- **2026-12-16** — 0.6.0: first-sign-in merge, profile-less sync fix, 2027 stamps, Lighthouse.
+- **2026-12-16** — 0.7.0: deletion tombstones, multi-device reconciliation, ruled secondary pages.
+- **2026-12-06** — 0.5.1: SPA fallback for production deep links, Neon claim re-check, advisory
+  patches, weekly issue dedupe.
+- **2026-11-19** — 0.5.0: agent index (`/for-agents`, `llms.txt`), study briefs, 2027 readiness
+  layer, visual system pass, Docker 29.7.2 build.

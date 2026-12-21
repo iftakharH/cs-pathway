@@ -12,7 +12,12 @@ Read it before touching code or content. The source spec is `cs-pathway-build-pr
   Therefore: no ads, no payments, no paid tiers, no affiliate links, no sponsorships, no client work.
 - **Neon Free is small.** Record the current limits from https://neon.com/pricing with the date
   checked before publishing any number. Design for scale-to-zero and a cold first query.
-- **No email provider in v1.** No email verification, no password reset. Say so in the UI.
+- **Email is optional and free.** Password reset can use Brevo Free or Resend Free through
+  `server/email.ts` when `EMAIL_FROM` and a provider key are set. No email verification, no
+  marketing email, no paid email service. Without a provider key the UI says reset is not
+  configured and the account page still supports changing a password.
+- **Licences.** Code is MIT (`LICENSE`); original written content is CC BY-NC-SA 4.0
+  (`content/LICENSE`). Do not add third-party copyrighted text or copied source passages.
 - **Truth rule.** If a fact cannot be linked to a source we published, it does not ship.
   Unverifiable content goes to `content/_quarantine/` with a reason.
 - **No placeholders.** No `TODO`, lorem ipsum, fake data, invented statistics, quotes, salaries,
@@ -57,18 +62,31 @@ Rules enforced by `npm run validate` (the build fails when broken):
   CLI on every upgrade before trusting its output.
 - Content: YAML/Markdown in git, validated at build. No CMS, no content in the database.
 - Search: client-side (MiniSearch or Fuse) over modules, cheatsheets, claims, glossary.
-- No analytics, no third-party scripts, no tracking cookies. Only the session cookie.
+- Measurement is first-party and aggregate only: `page_view_daily` stores UTC date, public page
+  path and a count. No cookies, IP addresses, user ids, fingerprints or per-visit rows. No
+  third-party analytics, no third-party scripts, no tracking cookies. Only the session cookie.
+  `/stats` shows totals and hides paths under 3 views in 30 days. Privacy page must match.
 - Env vars are server-only: `DATABASE_URL`, `DATABASE_URL_UNPOOLED`, `BETTER_AUTH_SECRET`,
-  `BETTER_AUTH_URL`, OAuth client IDs/secrets. `.env.example` lists names only.
+  `BETTER_AUTH_URL`, OAuth client IDs/secrets, `EMAIL_FROM`, `BREVO_API_KEY`, `RESEND_API_KEY`.
+  `.env.example` lists names only.
 - Public pages are static and must survive a cold or unavailable database.
+- SEO: every public route has a static HTML shell generated after `vite build` by
+  `scripts/build-meta.ts` (metadata lives in `src/lib/route-meta.ts`). `vercel.json` uses
+  `cleanUrls`; `dist/404.html` handles unknown paths. Client navigation updates the head through
+  `src/lib/usePageMeta.ts`. Never point every route at the home canonical.
+- The post-build step writes `dist/*.html` route shells (210+ files). `vite preview` does not
+  serve them, so local checks of static shells read the files in `dist/` directly.
 - Quality gates: ESLint, Prettier, `tsc --noEmit`, Vitest, Playwright, axe-core, `npm audit`.
 - Never accept a `userId` from the client. Every query filters on the session user.
 
 ## 4. Accounts (spec §9)
 
-- Sign-in: Google OAuth, GitHub OAuth, email + password. No email verification or reset in v1.
-- Pages: `/signin`, `/signup`, `/account` (profile, hours, target phase, providers, sessions,
-  **Export my data**, **Delete my account**).
+- Sign-in: Google OAuth, GitHub OAuth, email + password (Better Auth 1.7.18 on Neon).
+  Password reset by email when `emailConfig` is set; password change on `/account` always works
+  for email/password accounts. No email verification.
+- Pages: `/signin`, `/signup`, `/forgot-password`, `/reset-password` (also
+  `/reset-password/:token`), `/account` (profile, password, hours, target phase, providers,
+  sessions, **Export my data**, **Delete my account**).
 - Keep Better Auth CSRF/origin checks and rate limiting **enabled**. Set `trustedOrigins` to the
   production domain and local dev only. Secure cookies in production. Sessions in the database.
 - Server-backed data requires a session. Guest-local `/dashboard`, `/notes` and `/pins` remain
@@ -76,8 +94,10 @@ Rules enforced by `npm run validate` (the build fails when broken):
   guest or accept a `userId` from the client.
 - Guest mode works without login; on first sign-in offer to import guest progress without
   overwriting newer server data.
-- Privacy: only name, email/OAuth identity, and the app tables. Nothing sold or shared.
-  Account deletion removes all rows within the request.
+- Privacy: only name, email/OAuth identity, and the app tables (plus aggregate page counts with
+  no user link). Nothing sold or shared. Account deletion removes all app rows within the request.
+- Sync: `profile` row is the anchor and may have null plan fields; notes and pins carry tombstone
+  timestamps; linked browsers merge on load. Migrations are in `drizzle/`.
 
 ## 5. Definition of done (spec §13)
 
@@ -87,7 +107,8 @@ Report every command actually run. Never claim a check that was skipped; mark it
 - Playwright e2e: guest flow, signed-in flow, each phase flow.
 - Authorization tests prove no cross-user read or write on any table.
 - 0 broken links, or documented exceptions, plus a weekly link-check workflow.
-- axe-core: 0 serious/critical issues on every route.
+- axe-core: 0 serious/critical issues on every route (list in `tests/e2e/accessibility.spec.ts`).
+- `npm run test:auth` passes against Neon (profile, profile-less, tombstones, views/stats).
 - Lighthouse mobile: Performance >= 90, Accessibility >= 95 on public pages.
 - No ads, payments, affiliate links, tracking scripts or paid dependencies (prove by repo search).
 - No secrets in the repo; `.env.example` complete; CSRF/origin/rate limit confirmed enabled.
@@ -100,19 +121,28 @@ Report every command actually run. Never claim a check that was skipped; mark it
 ```
 content/              sources, claims, modules, cheatsheets, playbook, glossary, trends
 content/_quarantine/  unverifiable material, with a reason file
-scripts/              content build, validator, snippet tests, link check
+content/LICENSE       CC BY-NC-SA 4.0 for original written content
+docs/                 oauth-setup, email-setup, launch kit, maintenance, activity-log
+scripts/              content build, meta shells, OG card, validator, snippet tests, link check
+server/               Express app, Better Auth, email sender, views/stats, state store
 src/content/          Zod schemas + generated typed content (do not edit generated files)
 src/components/       design-system and shared UI
 src/pages/            one file per route, lazy-loaded
-src/lib/              store, planner, calculations, search, formatting
-tests/                Vitest unit + UI tests
+src/lib/              store, planner, route-meta, search, formatting, store
+tests/                Vitest unit + UI tests, Playwright e2e
 ```
 
 Rules for contributors:
 
 - Content edits go in `/content`; never edit `src/content/generated/*` by hand.
 - Every snippet marked `runnable: true` must pass `npm run test:snippets`.
-- New route: add it to `src/App.tsx`, `src/pages`, and the sitemap list in
-  `scripts/build-content.ts` if public.
+- New route: add it to `src/App.tsx`, `src/pages`, `STATIC_ROUTE_META` in
+  `src/lib/route-meta.ts` (with `noindex: true` for private pages), the sitemap list in
+  `scripts/build-content.ts` if public, and `tests/e2e/accessibility.spec.ts`.
+- New page that counts views: add its path to `server/view-paths.ts` and skip it in
+  `src/components/Layout.tsx` if it is private.
+- Career page `/career` is editorial guidance, not a placement promise; keep the no-outcome
+  disclaimer. Plan `.ics` export lives in `src/lib/ics.ts`.
+- Track session work in `docs/activity-log.md`.
 - Keep lines under 120 characters in Markdown. Use sentence case headings.
 - Conventional commits: `feat:`, `fix:`, `content:`, `docs:`, `test:`, `chore:`.

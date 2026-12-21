@@ -5,6 +5,35 @@ import { CONTENT_MANIFEST as manifest } from '@/content/generated/manifest'
 
 const entries = [
   {
+    date: '2026-12-22',
+    version: '0.8.0',
+    title:
+      'A launch-ready site: per-page search cards, privacy-first stats, password reset and a career page',
+    changes: [
+      'Every route now ships its own static HTML shell with title, description, canonical URL, robots and Open Graph / Twitter tags, plus a 1200x630 social card. cleanUrls and a 404 shell replace the single-page fallback.',
+      'Added first-party aggregate page counts (UTC day, public path, count only) with POST /api/views, GET /api/stats and a /stats page. No cookies, IP storage or per-user history; paths under 3 views are hidden. Privacy page updated.',
+      'Password reset by email now works when EMAIL_FROM and a free Brevo or Resend key are configured; signed-in users can change their password on /account. Forgot and reset pages explain when email reset is off.',
+      'Added /career: turn saved proofs into resume Markdown, a five-prompt interview story outline and a synced job-search checklist. Added .ics calendar export to /plan.',
+      'Added MIT code licence and CC BY-NC-SA 4.0 content licence, CONTRIBUTING.md, issue templates, docs/email-setup.md, docs/launch.md and docs/activity-log.md.',
+      'Refreshed tool stamps: Docker 29.10.2 (built and run on desktop-linux), PyTorch 2.16.0, TypeScript 7.1.2 (repository and all 27 snippets verified with TS 7.1.2).',
+      'Updated Vite to 8.4.5 and patched parse5 to clear new dev-server and parser advisories.',
+    ],
+    verified: [
+      'npm run verify passes: validation, lint, strict typecheck, 80 unit tests, 27/27 snippets and a build that writes 210 route shells plus 404.html.',
+      'npm run e2e passes 63/63 including 26 routes x light/dark axe scans (52) and 3 account journeys.',
+      'npm run test:auth passes against Neon including profile-less state, tombstones and aggregate views/stats.',
+      'npm run check:versions reports 0 behind; the rest are current, baseline or manual checks.',
+    ],
+    quarantined: [
+      'Google and GitHub OAuth remain disabled until provider credentials are configured.',
+      'Password reset email sending is not executed until a Brevo or Resend key is set.',
+    ],
+    deferred: [
+      '0.8.0 has not been pushed or deployed; the owner tests it locally first.',
+      'DSA, systems and interview-prep modules remain outside the current 31-module path.',
+    ],
+  },
+  {
     date: '2026-12-16',
     version: '0.7.0',
     title: 'Multi-device merge with deletion tombstones and a ruled secondary-page pass',
