@@ -2,12 +2,15 @@ import { betterAuth } from 'better-auth'
 import { drizzleAdapter } from 'better-auth/adapters/drizzle'
 import { db } from './db.js'
 import { authSchema } from './auth-schema.js'
-import { authSecret, authUrl, isProduction, oauth, trustedOrigins } from './env.js'
+import { authSecret, authUrl, emailConfig, isProduction, oauth, trustedOrigins } from './env.js'
+import { sendPasswordResetEmail } from './email.js'
 
 const socialProviders = {
   ...(oauth.google ? { google: oauth.google } : {}),
   ...(oauth.github ? { github: oauth.github } : {}),
 }
+
+const baseUrl = authUrl.replace(/\/$/, '')
 
 export const auth = betterAuth({
   appName: 'cs-pathway',
@@ -22,6 +25,32 @@ export const auth = betterAuth({
     minPasswordLength: 10,
     maxPasswordLength: 128,
     requireEmailVerification: false,
+    resetPasswordTokenExpiresIn: 60 * 60,
+    revokeSessionsOnPasswordReset: true,
+    ...(emailConfig
+      ? {
+          sendResetPassword: async ({
+            user,
+            token,
+          }: {
+            user: { email: string; name?: string | null }
+            url: string
+            token: string
+          }) => {
+            const resetUrl = `${baseUrl}/reset-password?token=${encodeURIComponent(token)}`
+            try {
+              await sendPasswordResetEmail({
+                to: user.email,
+                name: user.name ?? '',
+                url: resetUrl,
+              })
+            } catch (error) {
+              // Keep the public response generic; log the provider failure for the operator.
+              console.error('Password reset email failed', error)
+            }
+          },
+        }
+      : {}),
   },
   socialProviders,
   trustedOrigins,

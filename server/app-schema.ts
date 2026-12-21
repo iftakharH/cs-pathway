@@ -176,6 +176,20 @@ export const weeklyReview = pgTable('weekly_review', {
   updatedAt: timestamp('updated_at', { withTimezone: true }).notNull().defaultNow(),
 })
 
+/**
+ * First-party aggregate page counts. One row per UTC day and public path.
+ * No IP addresses, cookies, user ids or per-visit rows are stored.
+ */
+export const pageViewDaily = pgTable(
+  'page_view_daily',
+  {
+    day: date('day', { mode: 'string' }).notNull(),
+    path: text('path').notNull(),
+    count: integer('count').notNull().default(0),
+  },
+  (table) => [primaryKey({ columns: [table.day, table.path] })],
+)
+
 export const appSchema = {
   profile,
   moduleProgress,
@@ -187,4 +201,5 @@ export const appSchema = {
   toolState,
   activity,
   weeklyReview,
+  pageViewDaily,
 }

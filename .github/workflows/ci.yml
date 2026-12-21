@@ -30,3 +30,8 @@ jobs:
       - run: npm run test:snippets
       - run: npx playwright install --with-deps chromium
       - run: npm run e2e
+        env:
+          # Optional repository secrets. Without them the account journeys skip cleanly.
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          BETTER_AUTH_SECRET: ${{ secrets.BETTER_AUTH_SECRET }}
+          BETTER_AUTH_URL: http://127.0.0.1:4173

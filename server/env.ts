@@ -15,6 +15,8 @@ export const trustedOrigins = (() => {
     'http://127.0.0.1:5173',
     'http://localhost:4173',
     'http://127.0.0.1:4173',
+    'http://localhost:5174',
+    'http://127.0.0.1:5174',
   ])
   if (process.env.VERCEL_URL) origins.add(`https://${process.env.VERCEL_URL}`)
   if (process.env.VERCEL_PROJECT_PRODUCTION_URL) {
@@ -47,3 +49,42 @@ export const oauth = {
       ? { clientId: process.env.GITHUB_CLIENT_ID, clientSecret: process.env.GITHUB_CLIENT_SECRET }
       : null,
 }
+
+type EmailConfig =
+  | { provider: 'brevo'; apiKey: string; fromName: string; fromEmail: string }
+  | { provider: 'resend'; apiKey: string; fromName: string; fromEmail: string }
+
+function parseFrom(raw: string): { name: string; email: string } | null {
+  const trimmed = raw.trim()
+  const match = trimmed.match(/^(.+?)\s*<([^>]+)>$/)
+  const email = (match?.[2] ?? trimmed).trim()
+  if (!email || !email.includes('@')) return null
+  const name = (match?.[1] ?? 'cs-pathway').trim().replace(/^"|"$/g, '')
+  return { name: name || 'cs-pathway', email }
+}
+
+/**
+ * Password-reset email is optional. Set EMAIL_FROM plus either BREVO_API_KEY or RESEND_API_KEY.
+ * Brevo works with a verified sender address; Resend needs a verified domain.
+ */
+export const emailConfig: EmailConfig | null = (() => {
+  const from = parseFrom(process.env.EMAIL_FROM ?? '')
+  if (!from) return null
+  if (process.env.BREVO_API_KEY) {
+    return {
+      provider: 'brevo',
+      apiKey: process.env.BREVO_API_KEY,
+      fromName: from.name,
+      fromEmail: from.email,
+    }
+  }
+  if (process.env.RESEND_API_KEY) {
+    return {
+      provider: 'resend',
+      apiKey: process.env.RESEND_API_KEY,
+      fromName: from.name,
+      fromEmail: from.email,
+    }
+  }
+  return null
+})()

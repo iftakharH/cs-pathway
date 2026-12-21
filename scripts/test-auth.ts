@@ -81,6 +81,39 @@ async function main() {
     const health = await call(base, '/api/health', { value: '' })
     assert(health.ok, 'health check failed')
 
+    const config = await call(base, '/api/config', { value: '' })
+    const configBody = (await config.json()) as { emailReset?: boolean }
+    assert(typeof configBody.emailReset === 'boolean', 'config did not report emailReset')
+
+    const statsBefore = await call(base, '/api/stats', { value: '' })
+    assert(statsBefore.ok, 'stats endpoint failed')
+    const beforeBody = (await statsBefore.json()) as { last30Days: number; top: unknown }
+    const invalidView = await call(
+      base,
+      '/api/views',
+      { value: '' },
+      {
+        method: 'POST',
+        body: JSON.stringify({ path: '/module/not-real' }),
+      },
+    )
+    assert(invalidView.status === 204, 'invalid view path should return 204')
+    const validView = await call(
+      base,
+      '/api/views',
+      { value: '' },
+      {
+        method: 'POST',
+        body: JSON.stringify({ path: '/about' }),
+      },
+    )
+    assert(validView.status === 204, 'valid view should return 204')
+    await new Promise((resolve) => setTimeout(resolve, 300))
+    const statsAfter = await call(base, '/api/stats', { value: '' })
+    const afterBody = (await statsAfter.json()) as { last30Days: number; top: unknown }
+    assert(Array.isArray(afterBody.top), 'stats top list missing')
+    assert(afterBody.last30Days === beforeBody.last30Days + 1, 'view write did not increment stats')
+
     a = await signUp(base, `test-a-${suffix}@example.com`, password, 'Account A')
     b = await signUp(base, `test-b-${suffix}@example.com`, password, 'Account B')
 

@@ -7,7 +7,7 @@ import type { CheatEntry, Snippet } from '../src/content/schema'
 
 const TMP_DIR = join(process.cwd(), '.tmp-snippets')
 const TSX = join(process.cwd(), 'node_modules', 'tsx', 'dist', 'cli.mjs')
-const TSC = join(process.cwd(), 'node_modules', 'typescript', 'bin', 'tsc')
+const TSC = process.env.TS_TSC ?? join(process.cwd(), 'node_modules', 'typescript', 'bin', 'tsc')
 
 type RunResult = { code: number; stdout: string; stderr: string; timedOut: boolean }
 

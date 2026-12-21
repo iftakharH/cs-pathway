@@ -4,13 +4,26 @@ import { fromNodeHeaders, toNodeHandler } from 'better-auth/node'
 import { auth } from './auth.js'
 import { db } from './db.js'
 import { user } from './auth-schema.js'
-import { oauth, trustedOrigins } from './env.js'
+import { emailConfig, oauth, trustedOrigins } from './env.js'
 import { getState, replaceState, stateSummary } from './state-store.js'
+import { getPageStats, recordView } from './views.js'
+import { normaliseViewPath } from './view-paths.js'
 import { assertStateCaps, StateLimitError, stateSchema } from './state-schema.js'
 import { CONTENT_MANIFEST } from '../src/content/generated/manifest.js'
 
 const moduleIds: Set<string> = new Set(CONTENT_MANIFEST.moduleIds)
 const cheatIds: Set<string> = new Set(CONTENT_MANIFEST.cheatIds)
+
+// In-memory, per-instance throttle for page-view writes. The IP is used for a few seconds
+// and never stored or logged.
+const recentViews = new Map<string, number>()
+function allowView(key: string, now: number): boolean {
+  if (recentViews.size > 5000) recentViews.clear()
+  const last = recentViews.get(key)
+  if (last !== undefined && now - last < 2000) return false
+  recentViews.set(key, now)
+  return true
+}
 
 function json(res: Response, status: number, body: unknown) {
   res.status(status).json(body)
@@ -123,10 +136,40 @@ export function createApp() {
   })
 
   app.get('/api/config', (_req, res) => {
-    json(res, 200, { google: Boolean(oauth.google), github: Boolean(oauth.github) })
+    json(res, 200, {
+      google: Boolean(oauth.google),
+      github: Boolean(oauth.github),
+      emailReset: Boolean(emailConfig),
+    })
   })
 
   app.use(express.json({ limit: '256kb' }))
+
+  app.post('/api/views', async (req, res) => {
+    const path = normaliseViewPath(req.body?.path)
+    if (path) {
+      const ip = typeof req.headers['x-real-ip'] === 'string' ? req.headers['x-real-ip'] : 'unknown'
+      if (allowView(`${ip}|${path}`, Date.now())) {
+        try {
+          await recordView(path)
+        } catch (error) {
+          // Measurement never blocks the page or the response.
+          console.error('Could not record a page view', error)
+        }
+      }
+    }
+    res.status(204).end()
+  })
+
+  app.get('/api/stats', async (_req, res, next) => {
+    try {
+      const stats = await getPageStats()
+      res.set('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300')
+      json(res, 200, stats)
+    } catch (error) {
+      next(error)
+    }
+  })
 
   app.get('/api/state', requireUser, async (_req, res, next) => {
     try {
