@@ -272,7 +272,7 @@ entries:
       - Forgetting `zero_grad` accumulates gradients across batches.
       - Evaluating without `eval()` gives a different and usually worse number.
     seeAlso: [pytorch-shapes, pytorch-save-load]
-    tool: { name: PyTorch, version: '2.15.0', verifiedOn: 2026-11-05 }
+    tool: { name: PyTorch, version: '2.16.0', verifiedOn: 2026-12-21 }
     sourceUrl: https://pytorch.org/tutorials/beginner/basics/optimization_tutorial.html
     tags: [pytorch, training, loop, ml]
 
@@ -304,7 +304,7 @@ entries:
       - A missing batch dimension makes a (3, 224, 224) image look like 3 samples.
       - "`view` requires contiguous memory; `reshape` copies when needed."
     seeAlso: [pytorch-training-loop, ml-linear-algebra]
-    tool: { name: PyTorch, version: '2.15.0', verifiedOn: 2026-11-05 }
+    tool: { name: PyTorch, version: '2.16.0', verifiedOn: 2026-12-21 }
     sourceUrl: https://pytorch.org/docs/stable/notes/broadcasting.html
     tags: [pytorch, tensors, shapes, debugging]
 
@@ -334,7 +334,7 @@ entries:
       - Loading a full pickled model executes code from the file; do not load untrusted checkpoints.
       - A changed layer name makes `load_state_dict` fail or silently miss keys.
     seeAlso: [pytorch-training-loop]
-    tool: { name: PyTorch, version: '2.15.0', verifiedOn: 2026-11-05 }
+    tool: { name: PyTorch, version: '2.16.0', verifiedOn: 2026-12-21 }
     sourceUrl: https://pytorch.org/tutorials/beginner/saving_loading_models.html
     tags: [pytorch, saving, serving, ml]
 
