@@ -7,11 +7,13 @@ import { Field, TextInput } from '@/components/ui/Field'
 import { authClient } from '@/lib/auth-client'
 import { refreshSession, useSession } from '@/lib/session'
 import { safeNext } from '@/lib/auth-ui'
+import { useAuthConfig } from '@/lib/useAuthConfig'
 
 export default function SignIn() {
   const session = useSession()
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  const config = useAuthConfig()
   const next = safeNext(params.get('next'))
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
@@ -64,6 +66,16 @@ export default function SignIn() {
             onChange={(event) => setPassword(event.target.value)}
           />
         </Field>
+        {config?.emailReset ? (
+          <p className="text-right">
+            <Link
+              to="/forgot-password"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-accent"
+            >
+              Forgot password?
+            </Link>
+          </p>
+        ) : null}
         {error ? (
           <p role="alert" className="text-sm font-medium text-danger">
             {error}
@@ -83,7 +95,10 @@ export default function SignIn() {
         <Link to={`/signup?next=${encodeURIComponent(next)}`} className="font-medium text-accent">
           Create one
         </Link>
-        . Password reset is not available in v1; use a password manager.
+        .{' '}
+        {config?.emailReset
+          ? 'If you forget your password, request a reset link by email.'
+          : 'Password reset by email is not configured on this deployment; use a password manager.'}
       </p>
     </div>
   )

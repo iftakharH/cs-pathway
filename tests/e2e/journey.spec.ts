@@ -77,7 +77,11 @@ test('cheatsheet search narrows the library and opens an entry', async ({ page }
   await expect(page.getByText('Choose rebase or merge').first()).toBeVisible()
   await page.getByRole('link', { name: 'Choose rebase or merge' }).first().click()
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Choose rebase or merge')
-  await expect(page.getByText('Executed by the snippet test suite on every push.').or(page.getByText('Checked against the official docs, not executed.'))).toBeVisible()
+  await expect(
+    page
+      .getByText('Executed by the snippet test suite on every push.')
+      .or(page.getByText('Checked against the official docs, not executed.')),
+  ).toBeVisible()
 })
 
 test('harness matrix filters and exposes file paths', async ({ page }) => {
@@ -155,7 +159,10 @@ test('startup tools calculate and persist', async ({ page }) => {
   await expect(page.getByText('Loses track of invoices')).toBeVisible()
 })
 
-test('agent page exposes the machine index and a copyable study brief', async ({ page, context }) => {
+test('agent page exposes the machine index and a copyable study brief', async ({
+  page,
+  context,
+}) => {
   await context.grantPermissions(['clipboard-read', 'clipboard-write'])
   await page.goto('/for-agents')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Use an agent')
@@ -167,4 +174,19 @@ test('agent page exposes the machine index and a copyable study brief', async ({
   const brief = await page.evaluate(() => navigator.clipboard.readText())
   expect(brief).toContain('Quiz me one question at a time')
   expect(brief).toContain('git-scm.com/book')
+})
+
+test('career checklist persists and route metadata updates on navigation', async ({ page }) => {
+  await page.goto('/module/f-git')
+  await expect(page).toHaveTitle(/Git: changes you can undo/)
+  const canonical = page.locator('link[rel="canonical"]')
+  await expect(canonical).toHaveAttribute('href', 'https://cs-pathway.vercel.app/module/f-git')
+
+  await page.goto('/career')
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Turn proof into a career')
+  const firstItem = page.getByRole('checkbox').first()
+  await firstItem.check()
+  await page.reload()
+  await expect(page.getByRole('checkbox').first()).toBeChecked()
+  await expect(page).toHaveTitle(/Career/)
 })

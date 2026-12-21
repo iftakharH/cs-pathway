@@ -50,14 +50,43 @@ const router = createBrowserRouter([
       },
       { path: 'pins', lazy: async () => ({ Component: (await import('@/pages/Pins')).default }) },
       { path: 'notes', lazy: async () => ({ Component: (await import('@/pages/Notes')).default }) },
-      { path: 'review', lazy: async () => ({ Component: (await import('@/pages/Review')).default }) },
+      {
+        path: 'review',
+        lazy: async () => ({ Component: (await import('@/pages/Review')).default }),
+      },
       {
         path: 'for-agents',
         lazy: async () => ({ Component: (await import('@/pages/ForAgents')).default }),
       },
-      { path: 'signin', lazy: async () => ({ Component: (await import('@/pages/SignIn')).default }) },
-      { path: 'signup', lazy: async () => ({ Component: (await import('@/pages/SignUp')).default }) },
-      { path: 'account', lazy: async () => ({ Component: (await import('@/pages/Account')).default }) },
+      {
+        path: 'career',
+        lazy: async () => ({ Component: (await import('@/pages/Career')).default }),
+      },
+      { path: 'stats', lazy: async () => ({ Component: (await import('@/pages/Stats')).default }) },
+      {
+        path: 'signin',
+        lazy: async () => ({ Component: (await import('@/pages/SignIn')).default }),
+      },
+      {
+        path: 'signup',
+        lazy: async () => ({ Component: (await import('@/pages/SignUp')).default }),
+      },
+      {
+        path: 'forgot-password',
+        lazy: async () => ({ Component: (await import('@/pages/ForgotPassword')).default }),
+      },
+      {
+        path: 'reset-password',
+        lazy: async () => ({ Component: (await import('@/pages/ResetPassword')).default }),
+      },
+      {
+        path: 'reset-password/:token',
+        lazy: async () => ({ Component: (await import('@/pages/ResetPassword')).default }),
+      },
+      {
+        path: 'account',
+        lazy: async () => ({ Component: (await import('@/pages/Account')).default }),
+      },
       {
         path: 'glossary',
         lazy: async () => ({ Component: (await import('@/pages/Glossary')).default }),
@@ -78,8 +107,14 @@ const router = createBrowserRouter([
         path: 'harnesses',
         lazy: async () => ({ Component: (await import('@/pages/Harnesses')).default }),
       },
-      { path: 'trends', lazy: async () => ({ Component: (await import('@/pages/Trends')).default }) },
-      { path: 'claims', lazy: async () => ({ Component: (await import('@/pages/Claims')).default }) },
+      {
+        path: 'trends',
+        lazy: async () => ({ Component: (await import('@/pages/Trends')).default }),
+      },
+      {
+        path: 'claims',
+        lazy: async () => ({ Component: (await import('@/pages/Claims')).default }),
+      },
       {
         path: 'sources',
         lazy: async () => ({ Component: (await import('@/pages/Sources')).default }),

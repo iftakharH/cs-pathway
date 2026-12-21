@@ -70,6 +70,15 @@ colour alone. Selection and caret use the accent.
 - **Agent brief:** every module and cheatsheet can copy a Markdown brief for an AI agent. The brief
   includes the source, version and date, and tells the agent not to invent facts.
 - **Dashboard:** a ledger of four stats, then ruled sections. The next proof is the focal block.
+- **Career (`/career`):** ruled sections numbered 1-3 (proof-to-resume blocks, five interview story
+  prompts, saved job-search checklist). Proof output uses a left accent rule; no outcome promise.
+- **Stats (`/stats`):** four ruled aggregate counters, then a ranked ruled list of pages. The lede
+  explains the privacy design before any number. Hide paths under 3 views.
+- **Auth and reset pages:** narrow 2xl container, ruled form rows, plain-language errors, one
+  primary action. Show only configured options; never imply an email was sent when no sender exists.
+- **Head and sharing:** every route gets its own title, description, canonical URL and OG/Twitter
+  tags from `src/lib/route-meta.ts`. One 1200x630 OG card (`public/og.png`) uses the same paper,
+  Fraunces headline and emerald rule. Private routes are `noindex, nofollow`.
 
 ## Motion
 
@@ -84,6 +93,7 @@ colour alone. Selection and caret use the accent.
 - Errors name the problem and the recovery.
 - Never promise an outcome, a job, a salary or funding.
 - A forecast is labelled a forecast. A stale claim says “Needs re-check”.
+- Career copy says what to do, not what it will win. No placement, salary or interview promises.
 
 ## Browser surfaces
 

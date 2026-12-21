@@ -85,6 +85,7 @@ function main() {
     },
     moduleIds: content.modules.map((module) => module.id),
     cheatIds: content.cheatsheets.map((entry) => entry.id),
+    playbookIds: content.playbook.map((entry) => entry.id),
     claimIds: content.claims.map((claim) => claim.id),
     sourceIds: content.sources.map((source) => source.id),
     topicSlugs: [...new Set(content.cheatsheets.map((entry) => slugify(entry.topic)))],
@@ -120,6 +121,8 @@ function main() {
     '/methodology',
     '/verification',
     '/for-agents',
+    '/career',
+    '/stats',
     '/changelog',
     '/corrections',
     '/about',
@@ -128,7 +131,9 @@ function main() {
     ...content.modules.map((module) => `/module/${module.id}`),
     ...content.cheatsheets.map((entry) => `/cheatsheet/${entry.id}`),
     ...manifest.topicSlugs.map((slug) => `/cheatsheets/${slug}`),
-    ...content.playbook.filter((entry) => entry.id !== 'security').map((entry) => `/playbook/${entry.id}`),
+    ...content.playbook
+      .filter((entry) => entry.id !== 'security')
+      .map((entry) => `/playbook/${entry.id}`),
   ]
   const sitemap = [
     '<?xml version="1.0" encoding="UTF-8"?>',
@@ -150,15 +155,16 @@ function main() {
     `- [The path](${base}/path): five phases, ${manifest.counts.modules} modules and a proof at the end of every phase.`,
     `- [Verification](${base}/verification): every claim, source, harness row and tool stamp with dates.`,
     `- [Methodology](${base}/methodology): how evidence is graded and when it is re-checked.`,
+    `- [Career](${base}/career): turn proof projects into resume lines, interview stories and a job-search checklist.`,
     `- [For agents](${base}/for-agents): prompts and rules for using this library with an AI agent.`,
+    `- [Stats](${base}/stats): first-party aggregate page views, with no cookies or personal data.`,
     `- [Full index](${base}/llms-full.txt): every module and cheatsheet with descriptions.`,
     '',
   ]
   const llmsPhases = [
     '## Phases',
     ...content.phases.map(
-      (phase) =>
-        `- [${phase.id} - ${phase.name}](${base}/phase/${phase.id}): ${phase.description}`,
+      (phase) => `- [${phase.id} - ${phase.name}](${base}/phase/${phase.id}): ${phase.description}`,
     ),
     '',
   ]

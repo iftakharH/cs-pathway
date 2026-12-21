@@ -8,11 +8,23 @@ import { phases, getPhase } from '@/lib/phases'
 import { formatHours } from '@/lib/format'
 import { phaseCompletion } from '@/lib/planner'
 import { useGuestState } from '@/lib/store'
+import { phaseRouteMeta } from '@/lib/route-meta'
+import { usePageMeta } from '@/lib/usePageMeta'
 
 export default function Phase() {
   const { id } = useParams()
   const phase = getPhase(id ?? '')
   const state = useGuestState()
+  usePageMeta(
+    phase
+      ? phaseRouteMeta(phase)
+      : {
+          path: `/phase/${id ?? ''}`,
+          title: 'Phase not found ? cs-pathway',
+          description: 'That phase does not exist. The path has five phases: F, 1, 2, 3 and S.',
+          noindex: true,
+        },
+  )
 
   if (!phase) {
     return (

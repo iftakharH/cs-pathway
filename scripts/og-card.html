@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Fraunces';
+        src: url('../public/fonts/fraunces-latin-opsz-normal.woff2') format('woff2');
+        font-weight: 100 900;
+        font-display: block;
+      }
+      @font-face {
+        font-family: 'Instrument Sans';
+        src: url('../public/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');
+        font-weight: 400 700;
+        font-display: block;
+      }
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      body {
+        background: #f5f4ef;
+        color: #14181a;
+        font-family: 'Instrument Sans', sans-serif;
+        padding: 60px 68px 54px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+      }
+      .top { display: flex; justify-content: space-between; align-items: baseline; }
+      .brand { font-family: 'Fraunces', serif; font-size: 34px; letter-spacing: -0.02em; }
+      .brand span { color: #0e6552; }
+      .kicker { font-family: ui-monospace, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #56615c; }
+      h1 {
+        font-family: 'Fraunces', serif;
+        font-weight: 500;
+        font-size: 88px;
+        line-height: 0.98;
+        letter-spacing: -0.035em;
+        max-width: 1020px;
+      }
+      .mid { margin-top: 6px; }
+      .rule { width: 64px; height: 4px; background: #0e6552; margin-bottom: 24px; }
+      .lede { font-size: 24px; line-height: 1.4; color: #3d4843; max-width: 780px; }
+      .bottom { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #cfcfc2; padding-top: 22px; }
+      .stats { font-family: ui-monospace, monospace; font-size: 15px; color: #14181a; letter-spacing: 0.01em; }
+      .stats b { color: #0e6552; font-weight: 600; }
+      .url { font-family: ui-monospace, monospace; font-size: 15px; color: #56615c; }
+      .phases { position: absolute; right: 68px; top: 132px; display: flex; gap: 8px; }
+      .phase { width: 40px; height: 40px; border: 1px solid #cfcfc2; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 18px; color: #56615c; background: #fffefa; }
+      .phase.on { background: #14181a; color: #f5f4ef; border-color: #14181a; }
+    </style>
+  </head>
+  <body>
+    <div class="top">
+      <p class="brand">cs<span>/</span>pathway</p>
+      <p class="kicker">For 2027 CS students</p>
+    </div>
+    <div class="phases">
+      <span class="phase on">F</span><span class="phase">1</span><span class="phase">2</span><span class="phase">3</span><span class="phase">S</span>
+    </div>
+    <div class="mid">
+      <div class="rule"></div>
+      <h1>Stop collecting tutorials.<br />Start proving you can build.</h1>
+      <p class="lede" style="margin-top: 24px;">
+        A source-verified roadmap, tracker and cheatsheet library. Five phases, a proof project at
+        every step, and a source behind every claim.
+      </p>
+    </div>
+    <div class="bottom">
+      <p class="stats"><b>31</b> modules &nbsp;·&nbsp; <b>109</b> cheatsheets &nbsp;·&nbsp; <b>155</b> sourced questions</p>
+      <p class="url">cs-pathway.vercel.app</p>
+    </div>
+  </body>
+</html>

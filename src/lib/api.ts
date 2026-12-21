@@ -44,7 +44,13 @@ export function pushServerState(state: GuestState): Promise<{ ok: boolean; updat
   })
 }
 
-export function fetchAuthConfig(): Promise<{ google: boolean; github: boolean }> {
+export type AuthConfig = {
+  google: boolean
+  github: boolean
+  emailReset: boolean
+}
+
+export function fetchAuthConfig(): Promise<AuthConfig> {
   return request('/api/config')
 }
 

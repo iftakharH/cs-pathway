@@ -8,6 +8,7 @@ import { moduleSummaries } from '@/lib/catalog'
 import { phases, getPhase } from '@/lib/phases'
 import { todayIso } from '@/lib/dates'
 import { buildPlan, checkDeadline } from '@/lib/planner'
+import { buildPlanIcs } from '@/lib/ics'
 import { setProfile, useGuestState } from '@/lib/store'
 import { addDays, formatDate, plural } from '@/lib/format'
 import type { PhaseId } from '@/content/schema'
@@ -44,6 +45,16 @@ export default function Plan() {
     window.setTimeout(() => setSaved(false), 2000)
   }
 
+  function exportCalendar() {
+    const blob = new Blob([buildPlanIcs(plan)], { type: 'text/calendar;charset=utf-8' })
+    const url = URL.createObjectURL(blob)
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = 'cs-pathway-plan.ics'
+    anchor.click()
+    URL.revokeObjectURL(url)
+  }
+
   return (
     <div className="container-page">
       <PageHeader
@@ -56,6 +67,12 @@ export default function Plan() {
         ]}
         actions={
           <>
+            {!plan.empty ? (
+              <Button variant="secondary" size="sm" onClick={exportCalendar} className="no-print">
+                <CalendarDays size={14} aria-hidden="true" />
+                Calendar (.ics)
+              </Button>
+            ) : null}
             <Button
               variant="secondary"
               size="sm"

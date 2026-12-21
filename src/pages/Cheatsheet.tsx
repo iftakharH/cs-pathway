@@ -10,12 +10,24 @@ import { NoteEditor } from '@/components/NoteEditor'
 import { getCheat, slugify } from '@/lib/content'
 import { formatDate } from '@/lib/format'
 import { InlineText } from '@/components/InlineText'
+import { cheatsheetRouteMeta } from '@/lib/route-meta'
+import { usePageMeta } from '@/lib/usePageMeta'
 
 export default function Cheatsheet() {
   const { id } = useParams()
   const entry = getCheat(id)
   const [linkCopied, setLinkCopied] = useState(false)
   const [briefCopied, setBriefCopied] = useState(false)
+  usePageMeta(
+    entry
+      ? cheatsheetRouteMeta(entry)
+      : {
+          path: `/cheatsheet/${id ?? ''}`,
+          title: 'Cheatsheet not found ? cs-pathway',
+          description: 'That cheatsheet entry does not exist. Browse the library to find one that does.',
+          noindex: true,
+        },
+  )
 
   if (!entry) {
     return (

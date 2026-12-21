@@ -1,4 +1,4 @@
-import { Suspense, lazy, useEffect, useState } from 'react'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   BookOpen,
@@ -16,6 +16,7 @@ import { useSession } from '@/lib/session'
 import { ThemeToggle } from '@/components/ThemeToggle'
 import { site } from '@/lib/site'
 import { cx } from '@/lib/format'
+import { applyRouteMeta, staticMetaFor } from '@/lib/usePageMeta'
 
 const SearchDialog = lazy(() => import('@/components/SearchDialog'))
 
@@ -45,6 +46,44 @@ function ScrollToTop() {
   const { pathname } = useLocation()
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior })
+  }, [pathname])
+  return null
+}
+
+function RouteHead() {
+  const { pathname } = useLocation()
+  useEffect(() => {
+    // Dynamic pages (module, cheatsheet, phase, playbook) apply their own metadata.
+    const meta = staticMetaFor(pathname)
+    if (meta) applyRouteMeta(meta)
+  }, [pathname])
+  return null
+}
+
+const PRIVATE_PREFIXES = [
+  '/api',
+  '/account',
+  '/signin',
+  '/signup',
+  '/forgot-password',
+  '/reset-password',
+]
+
+function ViewTracker() {
+  const { pathname } = useLocation()
+  const lastSent = useRef('')
+  useEffect(() => {
+    if (typeof navigator !== 'undefined' && navigator.webdriver) return
+    if (PRIVATE_PREFIXES.some((prefix) => pathname.startsWith(prefix))) return
+    if (lastSent.current === pathname) return
+    lastSent.current = pathname
+    fetch('/api/views', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ path: pathname }),
+      keepalive: true,
+    }).catch(() => undefined)
   }, [pathname])
   return null
 }
@@ -111,11 +150,7 @@ function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
           </button>
           <ThemeToggle />
           <div className="ml-1 hidden md:block">
-            <ButtonLink
-              to={session.data ? '/account' : '/signin'}
-              variant="secondary"
-              size="sm"
-            >
+            <ButtonLink to={session.data ? '/account' : '/signin'} variant="secondary" size="sm">
               {session.data ? 'Account' : 'Sign in'}
             </ButtonLink>
           </div>
@@ -187,6 +222,7 @@ function Footer() {
               { label: 'Startup phase', to: '/startup' },
               { label: 'Startup tools', to: '/tools' },
               { label: 'Review due', to: '/review' },
+              { label: 'Career', to: '/career' },
               { label: 'For agents', to: '/for-agents' },
               { label: 'Playbook', to: '/playbook' },
               { label: 'Glossary', to: '/glossary' },
@@ -202,6 +238,7 @@ function Footer() {
               { label: '2027 trends', to: '/trends' },
               { label: 'Changelog', to: '/changelog' },
               { label: 'Corrections', to: '/corrections' },
+              { label: 'Site stats', to: '/stats' },
             ]}
           />
           <FooterColumn
@@ -318,6 +355,8 @@ export function Layout() {
         Skip to content
       </a>
       <ScrollToTop />
+      <RouteHead />
+      <ViewTracker />
       <Header onOpenSearch={() => setSearchOpen(true)} />
       <SyncBridge />
       <main id="main" className="flex-1 pb-24 md:pb-0">

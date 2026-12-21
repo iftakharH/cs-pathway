@@ -6,6 +6,7 @@ const email = `e2e-auth-${Date.now()}@example.com`
 const mergeEmail = `e2e-merge-${Date.now()}@example.com`
 const syncEmail = `e2e-sync-${Date.now()}@example.com`
 const password = 'correct-horse-battery-staple'
+const newPassword = 'new-correct-horse-battery-staple'
 
 type RemoteState = {
   profile: unknown
@@ -83,12 +84,21 @@ test.describe('accounts', () => {
       timeout: 25_000,
     })
 
+    // Change the password while signed in, then prove the new one works.
+    await page.locator('#account-current-password').fill(password)
+    await page.locator('#account-new-password').fill(newPassword)
+    await page.locator('#account-confirm-password').fill(newPassword)
+    await page.getByRole('button', { name: 'Change password' }).click()
+    await expect(page.getByText('Password changed. Other sessions were signed out.')).toBeVisible({
+      timeout: 25_000,
+    })
+
     await page.getByRole('button', { name: 'Sign out', exact: true }).click()
     await expect(page).toHaveURL('http://127.0.0.1:4173/')
 
     await page.goto('/signin')
     await page.locator('#signin-email').fill(email)
-    await page.locator('#signin-password').fill(password)
+    await page.locator('#signin-password').fill(newPassword)
     await page.getByRole('button', { name: 'Sign in', exact: true }).click()
     await expect(page).toHaveURL(/\/dashboard/)
 

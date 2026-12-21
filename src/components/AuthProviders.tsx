@@ -1,27 +1,13 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import { GitBranch, Globe } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
 import { authClient } from '@/lib/auth-client'
-import { fetchAuthConfig } from '@/lib/api'
+import { useAuthConfig } from '@/lib/useAuthConfig'
 
 export function AuthProviders({ next }: { next: string }) {
-  const [config, setConfig] = useState<{ google: boolean; github: boolean } | null>(null)
+  const config = useAuthConfig()
   const [busy, setBusy] = useState<string | null>(null)
   const [error, setError] = useState('')
-
-  useEffect(() => {
-    let active = true
-    fetchAuthConfig()
-      .then((value) => {
-        if (active) setConfig(value)
-      })
-      .catch(() => {
-        if (active) setConfig({ google: false, github: false })
-      })
-    return () => {
-      active = false
-    }
-  }, [])
 
   async function start(provider: 'google' | 'github') {
     setBusy(provider)
@@ -35,16 +21,15 @@ export function AuthProviders({ next }: { next: string }) {
 
   if (!config) return null
 
-  const enabled = [
-    config.google ? 'google' : null,
-    config.github ? 'github' : null,
-  ].filter((value): value is 'google' | 'github' => Boolean(value))
+  const enabled = [config.google ? 'google' : null, config.github ? 'github' : null].filter(
+    (value): value is 'google' | 'github' => Boolean(value),
+  )
 
   if (enabled.length === 0) {
     return (
       <p className="border-t border-line pt-4 text-xs leading-relaxed text-faint">
         Google and GitHub sign-in are not configured on this deployment. Email and password works
-        without them. Password reset is not available in v1.
+        without them.
       </p>
     )
   }

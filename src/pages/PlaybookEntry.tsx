@@ -7,6 +7,8 @@ import { PLAYBOOK } from '@/content/generated/playbook'
 import { getPhase } from '@/lib/phases'
 import { formatDate } from '@/lib/format'
 import { InlineText } from '@/components/InlineText'
+import { playbookRouteMeta } from '@/lib/route-meta'
+import { usePageMeta } from '@/lib/usePageMeta'
 
 const riskStyles = {
   low: 'border-line bg-surface-2 text-muted',
@@ -17,6 +19,16 @@ const riskStyles = {
 export default function PlaybookEntry() {
   const { id } = useParams()
   const entry = PLAYBOOK.find((item) => item.id === id)
+  usePageMeta(
+    entry
+      ? playbookRouteMeta(entry)
+      : {
+          path: `/playbook/${id ?? ''}`,
+          title: 'Playbook entry not found ? cs-pathway',
+          description: 'That playbook entry does not exist.',
+          noindex: true,
+        },
+  )
 
   if (!entry) {
     return (

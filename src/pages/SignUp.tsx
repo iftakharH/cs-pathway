@@ -7,11 +7,13 @@ import { Field, TextInput } from '@/components/ui/Field'
 import { authClient } from '@/lib/auth-client'
 import { refreshSession, useSession } from '@/lib/session'
 import { safeNext } from '@/lib/auth-ui'
+import { useAuthConfig } from '@/lib/useAuthConfig'
 
 export default function SignUp() {
   const session = useSession()
   const navigate = useNavigate()
   const [params] = useSearchParams()
+  const config = useAuthConfig()
   const next = safeNext(params.get('next'))
   const [name, setName] = useState('')
   const [email, setEmail] = useState('')
@@ -51,10 +53,15 @@ export default function SignUp() {
       <div className="mt-6 border-y border-line py-5 text-sm leading-relaxed text-muted">
         <p className="font-medium text-ink">Before you sign up</p>
         <ul className="mt-2 space-y-1.5">
-          <li>— There is no email verification in v1.</li>
-          <li>— There is no password reset in v1. Use a password manager.</li>
           <li>— Your name, email and the records you create are stored in the database.</li>
           <li>— You can export or delete everything from the account page.</li>
+          <li>— There is no email verification step.</li>
+          <li>
+            —{' '}
+            {config?.emailReset
+              ? 'Password reset by email is available from the sign-in page.'
+              : 'Password reset by email is not configured here; use a password manager.'}
+          </li>
         </ul>
       </div>
 

@@ -29,9 +29,14 @@ export default function Account() {
   const [name, setName] = useState('')
   const [hours, setHours] = useState(state.profile?.hoursPerWeek ?? 10)
   const [phase, setPhase] = useState<PhaseId>(state.profile?.targetPhase ?? 'F')
+  const [currentPassword, setCurrentPassword] = useState('')
+  const [newPassword, setNewPassword] = useState('')
+  const [confirmPassword, setConfirmPassword] = useState('')
   const [accounts, setAccounts] = useState<AccountRow[]>([])
   const [sessions, setSessions] = useState<SessionRow[]>([])
-  const [summary, setSummary] = useState<{ hasData: boolean; updatedAt: string | null } | null>(null)
+  const [summary, setSummary] = useState<{ hasData: boolean; updatedAt: string | null } | null>(
+    null,
+  )
   const [message, setMessage] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState('')
@@ -49,7 +54,9 @@ export default function Account() {
     authClient.listSessions().then((result) => {
       if (result.data) setSessions(result.data as SessionRow[])
     })
-    fetchStateSummary().then(setSummary).catch(() => setSummary(null))
+    fetchStateSummary()
+      .then(setSummary)
+      .catch(() => setSummary(null))
   }, [user])
 
   if (session.isPending) {
@@ -86,6 +93,35 @@ export default function Account() {
     setProfile(hours, phase)
     setMessage('Plan settings saved in this browser and queued for sync.')
   }
+
+  async function changePassword(event: React.FormEvent) {
+    event.preventDefault()
+    if (newPassword !== confirmPassword) {
+      setError('The two new passwords do not match.')
+      return
+    }
+    setBusy('password')
+    setError('')
+    setMessage('')
+    const result = await authClient.changePassword({
+      currentPassword,
+      newPassword,
+      revokeOtherSessions: true,
+    })
+    if (result.error) {
+      setError(result.error.message ?? 'Could not change the password.')
+      setBusy('')
+      return
+    }
+    setCurrentPassword('')
+    setNewPassword('')
+    setConfirmPassword('')
+    setMessage('Password changed. Other sessions were signed out.')
+    setBusy('')
+  }
+
+  const hasPasswordAccount =
+    accounts.length === 0 || accounts.some((item) => item.providerId === 'credential')
 
   async function upload() {
     setBusy('upload')
@@ -196,12 +232,18 @@ export default function Account() {
       />
 
       {message ? (
-        <p role="status" className="mt-4 border-l-2 border-accent bg-accent-soft/60 p-3 text-sm text-ink">
+        <p
+          role="status"
+          className="mt-4 border-l-2 border-accent bg-accent-soft/60 p-3 text-sm text-ink"
+        >
           {message}
         </p>
       ) : null}
       {error ? (
-        <p role="alert" className="mt-4 border-l-2 border-warn bg-warn-soft/60 p-3 text-sm text-ink">
+        <p
+          role="alert"
+          className="mt-4 border-l-2 border-warn bg-warn-soft/60 p-3 text-sm text-ink"
+        >
           {error}
         </p>
       ) : null}
@@ -253,10 +295,69 @@ export default function Account() {
       </section>
 
       <section className="border-t border-line py-6">
+        <h2 className="text-xl">Password</h2>
+        {hasPasswordAccount ? (
+          <form onSubmit={changePassword} className="mt-4">
+            <div className="grid gap-4 sm:grid-cols-3">
+              <Field label="Current password" htmlFor="account-current-password">
+                <TextInput
+                  id="account-current-password"
+                  type="password"
+                  autoComplete="current-password"
+                  required
+                  maxLength={128}
+                  value={currentPassword}
+                  onChange={(event) => setCurrentPassword(event.target.value)}
+                />
+              </Field>
+              <Field label="New password" htmlFor="account-new-password">
+                <TextInput
+                  id="account-new-password"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                  minLength={10}
+                  maxLength={128}
+                  value={newPassword}
+                  onChange={(event) => setNewPassword(event.target.value)}
+                />
+              </Field>
+              <Field label="Confirm new password" htmlFor="account-confirm-password">
+                <TextInput
+                  id="account-confirm-password"
+                  type="password"
+                  autoComplete="new-password"
+                  required
+                  minLength={10}
+                  maxLength={128}
+                  value={confirmPassword}
+                  onChange={(event) => setConfirmPassword(event.target.value)}
+                />
+              </Field>
+            </div>
+            <div className="mt-4 flex flex-wrap items-center gap-3">
+              <Button type="submit" variant="secondary" disabled={busy === 'password'}>
+                {busy === 'password' ? 'Changing?' : 'Change password'}
+              </Button>
+              <p className="text-xs text-muted">
+                Changing your password signs out your other sessions. It does not send an email.
+              </p>
+            </div>
+          </form>
+        ) : (
+          <p className="mt-2 text-sm leading-relaxed text-muted">
+            This account signs in with an OAuth provider. There is no password to change.
+          </p>
+        )}
+      </section>
+
+      <section className="border-t border-line py-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="text-xl">Saved data</h2>
           <span className="mono text-[10px] text-faint">
-            {summary?.updatedAt ? `synced ${formatDate(summary.updatedAt.slice(0, 10))}` : 'not synced yet'}
+            {summary?.updatedAt
+              ? `synced ${formatDate(summary.updatedAt.slice(0, 10))}`
+              : 'not synced yet'}
           </span>
         </div>
         <p className="mt-2 text-sm leading-relaxed text-muted">
@@ -292,7 +393,7 @@ export default function Account() {
             : 'Email and password'}
         </p>
         <p className="mt-1 text-xs text-faint">
-          Google and GitHub appear here after they are configured and linked.
+          Google and GitHub appear here when configured for this deployment.
         </p>
       </section>
 
@@ -303,9 +404,16 @@ export default function Account() {
         </p>
         <ul className="mt-3 border-t border-line">
           {sessions.map((item) => (
-            <li key={item.id} className="flex flex-wrap justify-between gap-2 border-b border-line py-2 text-xs">
-              <span className="min-w-0 flex-1 truncate text-muted">{item.userAgent ?? 'Unknown device'}</span>
-              <span className="mono text-faint">{formatDate(new Date(item.createdAt).toISOString().slice(0, 10))}</span>
+            <li
+              key={item.id}
+              className="flex flex-wrap justify-between gap-2 border-b border-line py-2 text-xs"
+            >
+              <span className="min-w-0 flex-1 truncate text-muted">
+                {item.userAgent ?? 'Unknown device'}
+              </span>
+              <span className="mono text-faint">
+                {formatDate(new Date(item.createdAt).toISOString().slice(0, 10))}
+              </span>
             </li>
           ))}
         </ul>

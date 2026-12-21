@@ -30,6 +30,8 @@ import { formatDate, formatHours } from '@/lib/format'
 import { setModuleStatus, useGuestState } from '@/lib/store'
 import { InlineText } from '@/components/InlineText'
 import { useActiveSection } from '@/lib/useActiveSection'
+import { moduleRouteMeta } from '@/lib/route-meta'
+import { usePageMeta } from '@/lib/usePageMeta'
 
 const SECTION_IDS = ['objectives', 'why', 'resources', 'sheets', 'quiz', 'proof', 'notes'] as const
 
@@ -39,6 +41,16 @@ export default function ModulePage() {
   const state = useGuestState()
   const activeSection = useActiveSection(SECTION_IDS)
   const [briefCopied, setBriefCopied] = useState(false)
+  usePageMeta(
+    module
+      ? moduleRouteMeta(module)
+      : {
+          path: `/module/${id ?? ''}`,
+          title: 'Module not found ? cs-pathway',
+          description: 'That module does not exist. Browse the 2027 path to find one that does.',
+          noindex: true,
+        },
+  )
 
   if (!module) {
     return (
