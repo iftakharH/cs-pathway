@@ -14,7 +14,10 @@ stamp says UTC.
   up, reset and the account password change; covered by a unit test.
 - Input and button states polished: hover borders, colour transitions, disabled styling.
 - Docs: DESIGN.md colour table updated; og.png regenerated; screenshots refreshed.
-- 0.9.0 committed locally; production still 0.8.0 until the next approved push.
+- 0.9.0 pushed with owner approval (through 20ab067; CI run 51178465703 green) and deployed.
+- Verified production after deploy: `/api/config` unchanged, module shell serves its own title and
+  canonical, theme colours live, `/og.png` and `/stats` return 200. Lighthouse mobile on production:
+  home 99, module 100, Accessibility 100. Follow-up docs commit `3d72c0b` chain recorded the deploy.
 
 ## 2026-12-23 — Email reset connected and verified
 

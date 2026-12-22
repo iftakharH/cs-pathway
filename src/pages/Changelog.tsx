@@ -18,12 +18,10 @@ const entries = [
       'npm run verify passes (validation, lint, strict typecheck, 81 unit tests, 27/27 snippets, build writing 210 route shells).',
       'npm run e2e passes 63/63 including axe in light and dark; the toggle is covered by a unit test.',
       'Visual check at 1440 and 390 in light and dark on home, module, sign-in, career and plan.',
+      'Production 0.9.0 deployed and verified: per-route shells, updated theme colours and og.png live; Lighthouse home 99 and module 100 (Accessibility 100).',
     ],
     quarantined: [
       'Google and GitHub OAuth remain disabled until provider credentials are configured.',
-    ],
-    deferred: [
-      'Production deploy of 0.9.0 waits for the owner; production still runs 0.8.0 until the next push.',
     ],
   },
   {
