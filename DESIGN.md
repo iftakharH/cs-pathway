@@ -31,19 +31,21 @@ authored motion: the phase explorer panel wipe. Everything else changes state qu
 
 | Token         | Light     | Dark      |
 | ------------- | --------- | --------- |
-| `--bg`        | `#f5f4ef` | `#0c100f` |
-| `--surface`   | `#fffefa` | `#141917` |
-| `--surface-2` | `#edede4` | `#1b221f` |
-| `--ink`       | `#14181a` | `#e9ede8` |
-| `--muted`     | `#56615c` | `#a2aca6` |
-| `--faint`     | `#5f6963` | `#98a39d` |
-| `--line`      | `#dcdcd1` | `#29312d` |
-| `--accent`    | `#0e6552` | `#5cccad` |
+| `--bg`        | `#f7f6f1` | `#0b0f0e` |
+| `--surface`   | `#fffefb` | `#151a19` |
+| `--surface-2` | `#eeede5` | `#1c2320` |
+| `--ink`       | `#14181a` | `#edf1ef` |
+| `--muted`     | `#4d5954` | `#a9b3ad` |
+| `--faint`     | `#5b6560` | `#99a59e` |
+| `--line`      | `#e1e0d8` | `#2b332f` |
+| `--accent`    | `#0d5f4c` | `#5ed0b1` |
 | `--warn`      | `#8a4b00` | `#e3a75a` |
 | `--danger`    | `#9b2c2c` | `#f08a8a` |
 
-Body and placeholder text stay at 4.5:1 or better. Evidence labels use text plus an icon, never
-colour alone. Selection and caret use the accent.
+Body and placeholder text stay at 4.5:1 or better (muted ink measured 6.8:1 on light paper and
+8.9:1 in dark). Evidence labels use text plus an icon, never colour alone. Selection and caret use
+the accent. Inputs get a hover border and a visible focus ring; every password field has a
+show/hide toggle (`PasswordInput`).
 
 ## Layout
 
