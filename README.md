@@ -20,18 +20,18 @@ Session log: [`docs/activity-log.md`](docs/activity-log.md)
 
 ## What is in the build
 
-| Area                | Count                                   |
-| ------------------- | --------------------------------------- |
-| Phases              | 5 (F, 1, 2, 3, S)                       |
-| Modules             | 31                                      |
-| Quiz questions      | 155, each with a source page            |
-| Cheatsheets         | 109                                     |
-| Executable snippets | 27                                      |
-| Claims              | 14                                      |
-| Sources             | 12 (all primary)                        |
-| Harnesses verified  | 7                                       |
-| Playbook entries    | 4                                       |
-| Startup tools       | 8                                       |
+| Area                | Count                                    |
+| ------------------- | ---------------------------------------- |
+| Phases              | 5 (F, 1, 2, 3, S)                        |
+| Modules             | 31                                       |
+| Quiz questions      | 155, each with a source page             |
+| Cheatsheets         | 109                                      |
+| Executable snippets | 27                                       |
+| Claims              | 14                                       |
+| Sources             | 12 (all primary)                         |
+| Harnesses verified  | 7                                        |
+| Playbook entries    | 4                                        |
+| Startup tools       | 8                                        |
 | Database tables     | 15 (4 auth + 10 app + 1 aggregate views) |
 
 ## Features
@@ -132,8 +132,8 @@ uses the pooled URL.
 
 ## Screenshots
 
-| Module with proof workflow                 | Weekly plan and calendar export          |
-| ------------------------------------------ | ---------------------------------------- |
+| Module with proof workflow                  | Weekly plan and calendar export         |
+| ------------------------------------------- | --------------------------------------- |
 | ![Module page](docs/screenshots/module.png) | ![Plan page](docs/screenshots/plan.png) |
 
 ## Architecture
@@ -187,43 +187,44 @@ public/               fonts, favicon, og.png, robots.txt, generated sitemap/llms
 
 ## Commands
 
-| Command                   | What it does                                                              |
-| ------------------------- | ------------------------------------------------------------------------- |
-| `npm run dev`             | Build content, start API on 3101 and Vite web app                         |
-| `npm run content`         | Validate YAML and generate typed content + sitemap + llms.txt files       |
-| `npm run validate`        | Full content and trust rules; fails on unsourced claims or banned copy    |
-| `npm run lint`            | ESLint including React hooks rules                                        |
-| `npm run typecheck`       | `tsc --noEmit`, strict                                                    |
-| `npm test`                | Vitest unit and UI tests                                                  |
-| `npm run test:snippets`   | Execute every runnable snippet and compare expected output                |
-| `npm run build`           | Validate, generate, typecheck, `vite build`, then write meta HTML shells   |
-| `npm run og`              | Re-render `public/og.png` from `scripts/og-card.html` (needs Chromium)     |
-| `npm run verify`          | validate + lint + typecheck + test + snippets + build                     |
-| `npm run e2e`             | Playwright: guest, account, phase, agent, career journeys + axe scans     |
-| `npm run test:auth`       | Account, authorization, tombstone and views/stats tests against Neon      |
-| `npm run check:links`     | Fetch every source, resource and quiz URL                                 |
-| `npm run check:stale`     | Fail when a claim is past `reviewAfter`                                   |
-| `npm run check:versions`  | Compare tool stamps with registries                                       |
-| `npm run db:generate`     | Generate a Drizzle migration from schema changes                          |
-| `npm run db:migrate`      | Apply migrations to the unpooled database URL                             |
+| Command                  | What it does                                                             |
+| ------------------------ | ------------------------------------------------------------------------ |
+| `npm run dev`            | Build content, start API on 3101 and Vite web app                        |
+| `npm run content`        | Validate YAML and generate typed content + sitemap + llms.txt files      |
+| `npm run validate`       | Full content and trust rules; fails on unsourced claims or banned copy   |
+| `npm run lint`           | ESLint including React hooks rules                                       |
+| `npm run typecheck`      | `tsc --noEmit`, strict                                                   |
+| `npm test`               | Vitest unit and UI tests                                                 |
+| `npm run test:snippets`  | Execute every runnable snippet and compare expected output               |
+| `npm run build`          | Validate, generate, typecheck, `vite build`, then write meta HTML shells |
+| `npm run og`             | Re-render `public/og.png` from `scripts/og-card.html` (needs Chromium)   |
+| `npm run verify`         | validate + lint + typecheck + test + snippets + build                    |
+| `npm run e2e`            | Playwright: guest, account, phase, agent, career journeys + axe scans    |
+| `npm run test:auth`      | Account, authorization, tombstone and views/stats tests against Neon     |
+| `npm run test:reset`     | Email-reset flow: request link, consume token, sign in with new password |
+| `npm run check:links`    | Fetch every source, resource and quiz URL                                |
+| `npm run check:stale`    | Fail when a claim is past `reviewAfter`                                  |
+| `npm run check:versions` | Compare tool stamps with registries                                      |
+| `npm run db:generate`    | Generate a Drizzle migration from schema changes                         |
+| `npm run db:migrate`     | Apply migrations to the unpooled database URL                            |
 
 ## Environment variables
 
 Names only; values never belong in git. See `.env.example`.
 
-| Name                     | Required | Purpose                                                        |
-| ------------------------ | -------- | -------------------------------------------------------------- |
-| `DATABASE_URL`           | Yes      | Neon pooled connection string used by the API                  |
-| `DATABASE_URL_UNPOOLED`  | Migrate  | Direct connection for `drizzle-kit migrate`                    |
-| `BETTER_AUTH_SECRET`     | Yes      | Random string, at least 32 characters                          |
-| `BETTER_AUTH_URL`        | Yes      | Public origin, e.g. `https://cs-pathway.vercel.app`            |
-| `GOOGLE_CLIENT_ID`       | Optional | Google OAuth client id (shows button when both set)            |
-| `GOOGLE_CLIENT_SECRET`   | Optional | Google OAuth client secret                                     |
-| `GITHUB_CLIENT_ID`       | Optional | GitHub OAuth client id                                        |
-| `GITHUB_CLIENT_SECRET`   | Optional | GitHub OAuth client secret                                    |
-| `EMAIL_FROM`             | Optional | `cs-pathway <you@example.com>` for password reset              |
-| `BREVO_API_KEY`          | Optional | Brevo transactional key (recommended while on vercel.app)     |
-| `RESEND_API_KEY`         | Optional | Resend key (requires a verified sending domain)                |
+| Name                    | Required | Purpose                                                   |
+| ----------------------- | -------- | --------------------------------------------------------- |
+| `DATABASE_URL`          | Yes      | Neon pooled connection string used by the API             |
+| `DATABASE_URL_UNPOOLED` | Migrate  | Direct connection for `drizzle-kit migrate`               |
+| `BETTER_AUTH_SECRET`    | Yes      | Random string, at least 32 characters                     |
+| `BETTER_AUTH_URL`       | Yes      | Public origin, e.g. `https://cs-pathway.vercel.app`       |
+| `GOOGLE_CLIENT_ID`      | Optional | Google OAuth client id (shows button when both set)       |
+| `GOOGLE_CLIENT_SECRET`  | Optional | Google OAuth client secret                                |
+| `GITHUB_CLIENT_ID`      | Optional | GitHub OAuth client id                                    |
+| `GITHUB_CLIENT_SECRET`  | Optional | GitHub OAuth client secret                                |
+| `EMAIL_FROM`            | Optional | `cs-pathway <you@example.com>` for password reset         |
+| `BREVO_API_KEY`         | Optional | Brevo transactional key (recommended while on vercel.app) |
+| `RESEND_API_KEY`        | Optional | Resend key (requires a verified sending domain)           |
 
 OAuth setup: [`docs/oauth-setup.md`](docs/oauth-setup.md). Email reset:
 [`docs/email-setup.md`](docs/email-setup.md).
@@ -283,35 +284,36 @@ Free-tier limits checked on 22 Dec 2026 (re-check before quoting):
 
 ## Verification (22 Dec 2026 — 0.8.0 local build, not yet pushed)
 
-| Check                     | Result                                                                                       |
-| ------------------------- | -------------------------------------------------------------------------------------------- |
-| `npm run validate`        | 31 modules, 109 cheatsheets, 155 questions, 14 claims, 12 sources, 7 harnesses                |
-| `npm run lint`            | Pass, 0 warnings                                                                             |
-| `npm run typecheck`       | Pass, strict (also passes with TypeScript 7.1.2)                                             |
-| `npm test`                | 80 tests pass                                                                                |
-| `npm run test:snippets`   | 27/27 pass locally; also 27/27 with TypeScript 7.1.2 via `TS_TSC`                            |
-| `npm run build`           | Pass; writes 210 route HTML shells + `404.html`; initial JS 116 KB gzip                      |
-| `npm run e2e`             | 63/63 pass: 3 account journeys, 8 guest/agent journeys, 52 axe scans (26 routes x 2 themes)  |
-| axe-core                  | 0 serious/critical on 26 routes in light and dark                                            |
-| `npm run test:auth`       | Pass against Neon: profile/profile-less writes, tombstones, views/stats, isolation, delete  |
-| `npm run check:links`     | 200/200 reachable on 22 Dec 2026                                                             |
-| `npm run check:stale`     | No claims past review on 22 Dec 2026                                                         |
-| `npm run check:versions`  | 0 behind; 14-15 current, 3 baselines, 41-42 manual (pgvector lookup is intermittent)         |
-| `npm run test:auth` stats | `POST /api/views` increments `/about`; invalid paths return 204 without a write              |
-| Docker                    | 29.10.2 built and ran the cheatsheet multi-stage Dockerfile against a minimal Node app, non-root, returned `docker-check-ok` |
+| Check                     | Result                                                                                                                                                                          |
+| ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run validate`        | 31 modules, 109 cheatsheets, 155 questions, 14 claims, 12 sources, 7 harnesses                                                                                                  |
+| `npm run lint`            | Pass, 0 warnings                                                                                                                                                                |
+| `npm run typecheck`       | Pass, strict (also passes with TypeScript 7.1.2)                                                                                                                                |
+| `npm test`                | 80 tests pass                                                                                                                                                                   |
+| `npm run test:snippets`   | 27/27 pass locally; also 27/27 with TypeScript 7.1.2 via `TS_TSC`                                                                                                               |
+| `npm run build`           | Pass; writes 210 route HTML shells + `404.html`; initial JS 116 KB gzip                                                                                                         |
+| `npm run e2e`             | 63/63 pass: 3 account journeys, 8 guest/agent journeys, 52 axe scans (26 routes x 2 themes)                                                                                     |
+| axe-core                  | 0 serious/critical on 26 routes in light and dark                                                                                                                               |
+| `npm run test:auth`       | Pass against Neon: profile/profile-less writes, tombstones, views/stats, isolation, delete                                                                                      |
+| `npm run test:reset`      | Pass 23 Dec 2026: Brevo accepted the reset email, token stored, new password worked, old password rejected, test account deleted                                                |
+| `npm run check:links`     | 200/200 reachable on 22 Dec 2026                                                                                                                                                |
+| `npm run check:stale`     | No claims past review on 22 Dec 2026                                                                                                                                            |
+| `npm run check:versions`  | 0 behind; 14-15 current, 3 baselines, 41-42 manual (pgvector lookup is intermittent)                                                                                            |
+| `npm run test:auth` stats | `POST /api/views` increments `/about`; invalid paths return 204 without a write                                                                                                 |
+| Docker                    | 29.10.2 built and ran the cheatsheet multi-stage Dockerfile against a minimal Node app, non-root, returned `docker-check-ok`                                                    |
 | Lighthouse mobile         | Last measured 16 Dec 2026 on 0.7.0 production: 93-100 Performance, 100 Accessibility on home, module, harnesses, sign-in, verification. Not re-measured for 0.8.0 before deploy |
-| `npm audit`               | 4 moderate dev-only advisories in drizzle-kit’s esbuild chain; no runtime dependency reported |
+| `npm audit`               | 4 moderate dev-only advisories in drizzle-kit’s esbuild chain; no runtime dependency reported                                                                                   |
 
-Not verified yet: password-reset email delivery (no provider key configured), Google/GitHub
-OAuth sign-in (no client credentials), 0.8.0 production deployment and Lighthouse (owner tests
-locally first), and TypeScript 7.1.2 run as the repo dev compiler (stays 6.0.3 for
-`typescript-eslint` compatibility).
+Not verified yet: inbox receipt of the reset email in another mail client (Brevo accepted the
+send and the full reset flow passed locally), Google/GitHub OAuth sign-in (no client credentials),
+0.8.0 production deployment and Lighthouse (owner tests locally first), and TypeScript 7.1.2 as
+the dev compiler (stays 6.0.3 for `typescript-eslint` compatibility).
 
 ## Launch and next steps
 
 - Launch kit with positioning, channels, draft posts and beta loop: [`docs/launch.md`](docs/launch.md).
-- Known gaps and next work: DSA/systems/interview-prep modules, OAuth credentials, an email key
-  for reset, and re-running Lighthouse after the 0.8.0 deploy.
+- Known gaps and next work: DSA/systems/interview-prep modules, OAuth credentials, and
+  re-running Lighthouse after the 0.8.0 deploy.
 - Session-by-session work log: [`docs/activity-log.md`](docs/activity-log.md).
 
 ## Contributing

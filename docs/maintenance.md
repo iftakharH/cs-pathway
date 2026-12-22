@@ -28,7 +28,7 @@ A weekly automated check, a monthly content pass and a quarterly deep refresh.
    1 GB storage/project, 20 GB/account; limits checked 22 Dec 2026).
 4. Check Vercel usage (Hobby: 100 GB fast data transfer, 1M function invocations, 4 active CPU
    hours, 10 GB origin transfer per month) and watch for any pause notice.
-5. Check that password reset still works if `BREVO_API_KEY` or `RESEND_API_KEY` is set.
+5. Run `npm run test:reset` (needs the local API and email provider key) to check password reset.
 
 ## Every quarter (manual)
 

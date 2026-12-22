@@ -20,7 +20,7 @@ What it is **not**: not a job guarantee, not a degree replacement, not a full CS
 | Public content works without an account | Done |
 | Email/password accounts, sync, export, delete, merge | Done |
 | Signed-in password change | Done |
-| Password reset by email | Implemented; needs a Brevo key (`docs/email-setup.md`) |
+| Password reset by email | Configured with Brevo (key in Vercel env only); flow verified locally with `npm run test:reset`; active after 0.8.0 deploys |
 | Google/GitHub OAuth | Optional; needs client IDs (`docs/oauth-setup.md`) |
 | Per-route title, description, canonical, OG/Twitter tags | Done (`scripts/build-meta.ts`) |
 | 1200x630 OG image | Done (`public/og.png`, regenerated with `npm run og`) |

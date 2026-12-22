@@ -3,6 +3,26 @@
 Running record of product work sessions. Newest first. Dates are local (UTC+6) unless a content
 stamp says UTC.
 
+## 2026-12-23 — Email reset connected and verified
+
+- Brevo API key received from the owner; stored only in `.env.local` and as hidden Vercel env vars
+  (`EMAIL_FROM`, `BREVO_API_KEY`) for Production and Preview. Never printed in logs or committed.
+- Brevo account probe (API): verified sender active, free plan, 300 emails/day send limit.
+- Added `scripts/test-reset.ts` (`npm run test:reset`): creates a throwaway account through the
+  local API, requests a reset, reads the single-use token from the verification table, resets the
+  password, proves the old password fails, and deletes the account. Passed 23 Dec 2026; Brevo
+  accepted the email (no send failure in API logs). Test mail goes to a plus-alias of the verified
+  sender.
+- Verified the UI states on the local site: `/signin` shows "Forgot password?", `/forgot-password`
+  shows the form (no longer "not configured"), and `/reset-password?token=bogus` shows the
+  invalid-or-expired message.
+- Port 5173 became free; local `.env.local` `BETTER_AUTH_URL` points to `http://localhost:5173`
+  again and both dev servers are running there for owner testing (API on 3101).
+- Note for the owner: the Brevo key was pasted in chat. Rotate it in Brevo if that transcript is
+  ever shared with anyone else; update `.env.local` and Vercel afterwards.
+- GitHub repo description/topics could not be edited from here (`gh repo edit` returned 403 with the
+  current token). Set them manually in repository settings; suggested topics are in `docs/launch.md`.
+
 ## 2026-12-22 — Public launch readiness (0.8.0)
 
 Owner decisions for this session:

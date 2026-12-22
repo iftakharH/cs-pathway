@@ -109,6 +109,8 @@ Report every command actually run. Never claim a check that was skipped; mark it
 - 0 broken links, or documented exceptions, plus a weekly link-check workflow.
 - axe-core: 0 serious/critical issues on every route (list in `tests/e2e/accessibility.spec.ts`).
 - `npm run test:auth` passes against Neon (profile, profile-less, tombstones, views/stats).
+- When email is configured, `npm run test:reset` verifies the reset flow (one real email, cleans up).
+  It needs the local API on 3101; pass `RESET_TEST_EMAIL` to override the plus-alias recipient.
 - Lighthouse mobile: Performance >= 90, Accessibility >= 95 on public pages.
 - No ads, payments, affiliate links, tracking scripts or paid dependencies (prove by repo search).
 - No secrets in the repo; `.env.example` complete; CSRF/origin/rate limit confirmed enabled.

@@ -51,6 +51,18 @@ limit in the Brevo dashboard before a large launch.
 Set `EMAIL_FROM` and `RESEND_API_KEY` and leave `BREVO_API_KEY` unset. Add the domain in
 Resend and configure its DNS records (SPF, DKIM, DMARC) before sending to real users.
 
+## Current deployment status (23 Dec 2026)
+
+- Brevo Free is connected: verified sender active, free plan showing **300 emails/day**.
+- `EMAIL_FROM` and `BREVO_API_KEY` are stored as hidden env vars in Vercel for Production and
+  Preview, and in the untracked local `.env.local`. No key is in git.
+- The full flow was verified locally on 23 Dec 2026 with `npm run test:reset`: sign-up, request
+  reset, Brevo accepted the email, reset token stored, new password works, old password rejected,
+  test account deleted. Inbox delivery to a third mail client is not independently checked.
+- `npm run test:reset` sends one real test email and cleans up its account. Use
+  `RESET_TEST_EMAIL` to choose the recipient; by default it uses a plus-alias of the `EMAIL_FROM`
+  address. Do not run it in CI.
+
 ## What sends, and what does not
 
 - Only password-reset email is sent. There is no verification email, no newsletter, no
