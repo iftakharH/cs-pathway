@@ -20,6 +20,9 @@ const entries = [
       'Visual check at 1440 and 390 in light and dark on home, module, sign-in, career and plan.',
       'Production 0.9.0 deployed and verified: per-route shells, updated theme colours and og.png live; Lighthouse home 99 and module 100 (Accessibility 100).',
     ],
+    deferred: [
+      'Inbox receipt of a reset email in a third mail client is not independently verified.',
+    ],
     quarantined: [
       'Google and GitHub OAuth remain disabled until provider credentials are configured.',
     ],
