@@ -3,6 +3,19 @@
 Running record of product work sessions. Newest first. Dates are local (UTC+6) unless a content
 stamp says UTC.
 
+## 2026-12-23 — Design polish: palette refresh and password visibility
+
+- Colour system refined in both themes: cleaner warm paper (#f7f6f1 / #0b0f0e), deeper muted ink
+  (#4d5954 light, #a9b3ad dark) for long reading, lighter rules, a deeper emerald in light mode
+  (#0d5f4c) and a brighter mint in dark (#5ed0b1). Browser theme colours and the OG card updated.
+- Every text pair re-measured with a WCAG script: muted ink 6.8:1 on light paper, 8.9:1 in dark;
+  all ink/muted/faint/accent pairs pass AA on bg and surface.
+- Added `PasswordInput` (show/hide toggle, accessible pressed state) and used it on sign in, sign
+  up, reset and the account password change; covered by a unit test.
+- Input and button states polished: hover borders, colour transitions, disabled styling.
+- Docs: DESIGN.md colour table updated; og.png regenerated; screenshots refreshed.
+- 0.9.0 committed locally; production still 0.8.0 until the next approved push.
+
 ## 2026-12-23 — Email reset connected and verified
 
 - Brevo API key received from the owner; stored only in `.env.local` and as hidden Vercel env vars

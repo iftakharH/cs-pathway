@@ -5,6 +5,28 @@ import { CONTENT_MANIFEST as manifest } from '@/content/generated/manifest'
 
 const entries = [
   {
+    date: '2026-12-23',
+    version: '0.9.0',
+    title: 'A calmer, higher-contrast palette and a show/hide password toggle',
+    changes: [
+      'Refreshed the colour system in both themes: cleaner warm paper, deeper muted ink for long reading, lighter rules, a slightly deeper emerald in light mode and a brighter mint in dark mode. Browser theme colours and the OG card were regenerated to match.',
+      'Added a show/hide password toggle to every password field: sign in, sign up, reset password and the account password change. It is a labelled button with an accessible pressed state.',
+      'Polished input and button states: hover borders, colour transitions and explicit disabled styling.',
+    ],
+    verified: [
+      'Contrast checked in both themes for ink, muted, faint and accent pairs on bg and surface: every text pair passes AA (muted ink 6.8:1 on light, 8.9:1 in dark).',
+      'npm run verify passes (validation, lint, strict typecheck, 81 unit tests, 27/27 snippets, build writing 210 route shells).',
+      'npm run e2e passes 63/63 including axe in light and dark; the toggle is covered by a unit test.',
+      'Visual check at 1440 and 390 in light and dark on home, module, sign-in, career and plan.',
+    ],
+    quarantined: [
+      'Google and GitHub OAuth remain disabled until provider credentials are configured.',
+    ],
+    deferred: [
+      'Production deploy of 0.9.0 waits for the owner; production still runs 0.8.0 until the next push.',
+    ],
+  },
+  {
     date: '2026-12-22',
     version: '0.8.0',
     title:
