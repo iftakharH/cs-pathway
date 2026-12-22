@@ -1,0 +1,405 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-22T23:19:12Z",
+  "title": "Design System: cs-pathway",
+  "extensions": {
+    "colorMeta": {
+      "bg": {
+        "role": "neutral",
+        "displayName": "Panel Black",
+        "canonical": "#050505",
+        "tonalRamp": [
+          "#242424",
+          "#3d3d3d",
+          "#575757",
+          "#737373",
+          "#8f8f8f",
+          "#adadad",
+          "#cccccc",
+          "#ebebeb"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "Panel Surface",
+        "canonical": "#0d0d0c",
+        "tonalRamp": [
+          "#252522",
+          "#40403b",
+          "#5a5a53",
+          "#77776e",
+          "#93938a",
+          "#b0b0ab",
+          "#cececa",
+          "#ebebea"
+        ]
+      },
+      "surface-2": {
+        "role": "neutral",
+        "displayName": "Panel Raised",
+        "canonical": "#151513",
+        "tonalRamp": [
+          "#252522",
+          "#40403a",
+          "#5b5b52",
+          "#78786d",
+          "#949489",
+          "#b1b1aa",
+          "#cececa",
+          "#ebebea"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Chalk White",
+        "canonical": "#f4f1ea",
+        "tonalRamp": [
+          "#2f2819",
+          "#50452a",
+          "#72623c",
+          "#97814f",
+          "#b29d6c",
+          "#c2b699",
+          "#d9d1bf",
+          "#eeece7"
+        ]
+      },
+      "muted": {
+        "role": "neutral",
+        "displayName": "Lilac Grey",
+        "canonical": "#b7b1c4",
+        "tonalRamp": [
+          "#221f29",
+          "#3a3546",
+          "#524b63",
+          "#6d6383",
+          "#897f9e",
+          "#aaa4b6",
+          "#cac6d2",
+          "#eae9ec"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint Violet",
+        "canonical": "#938da6",
+        "tonalRamp": [
+          "#211f28",
+          "#393645",
+          "#514c61",
+          "#6b6581",
+          "#88819d",
+          "#a9a5b5",
+          "#c9c7d1",
+          "#eae9ec"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#232322",
+        "tonalRamp": [
+          "#242423",
+          "#3e3e3c",
+          "#585855",
+          "#747471",
+          "#90908d",
+          "#aeaeac",
+          "#cdcdcb",
+          "#ebebea"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#3b3b39",
+        "tonalRamp": [
+          "#242423",
+          "#3e3e3c",
+          "#585855",
+          "#757571",
+          "#91918d",
+          "#afafac",
+          "#cdcdcb",
+          "#ebebea"
+        ]
+      },
+      "gold": {
+        "role": "primary",
+        "displayName": "Action Gold",
+        "canonical": "#f0d080",
+        "tonalRamp": [
+          "#403008",
+          "#6d520d",
+          "#9b7412",
+          "#cd9a18",
+          "#e7b536",
+          "#e1c37a",
+          "#ecdaac",
+          "#f3eee2"
+        ]
+      },
+      "lilac": {
+        "role": "secondary",
+        "displayName": "Elbow Lilac",
+        "canonical": "#c9b8f0",
+        "tonalRamp": [
+          "#1b0c3b",
+          "#2e1565",
+          "#411e8f",
+          "#5528bd",
+          "#7246d8",
+          "#9d83d8",
+          "#c2b1e7",
+          "#e8e3f2"
+        ]
+      },
+      "peach": {
+        "role": "secondary",
+        "displayName": "Shell Peach",
+        "canonical": "#f0b8a0",
+        "tonalRamp": [
+          "#3e190a",
+          "#6a2b11",
+          "#963d18",
+          "#c6511f",
+          "#e06e3d",
+          "#dd9a7e",
+          "#eac0ae",
+          "#f3e7e2"
+        ]
+      },
+      "periwinkle": {
+        "role": "secondary",
+        "displayName": "Rail Periwinkle",
+        "canonical": "#b8c8f0",
+        "tonalRamp": [
+          "#0c1a3b",
+          "#152c65",
+          "#1e3f8f",
+          "#2853bd",
+          "#466fd8",
+          "#839bd8",
+          "#b1c1e7",
+          "#e3e7f2"
+        ]
+      },
+      "accent-soft": {
+        "role": "primary",
+        "displayName": "Deep Gold",
+        "canonical": "#241f12",
+        "tonalRamp": [
+          "#302918",
+          "#524629",
+          "#74643a",
+          "#99844d",
+          "#b49f69",
+          "#c3b798",
+          "#dad2be",
+          "#eeece7"
+        ]
+      },
+      "danger": {
+        "role": "quaternary",
+        "displayName": "Signal Coral",
+        "canonical": "#ff8f7e",
+        "tonalRamp": [
+          "#470900",
+          "#7a1000",
+          "#ad1700",
+          "#e61e00",
+          "#ff3c1f",
+          "#ef7d6c",
+          "#f5aea3",
+          "#f6e2df"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home hero headline only, split white and gold."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles and section headings, uppercase condensed."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card and panel headings."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Paragraphs and reading copy, sentence case."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Buttons, nav pills, eyebrows, readouts."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code, data readouts and timestamps only."
+      }
+    },
+    "shadows": [],
+    "motion": [
+      {
+        "name": "flat-swap",
+        "value": "none (instant)",
+        "purpose": "Every control state change: fill and text swap with zero easing, per the world grammar."
+      },
+      {
+        "name": "skeleton-shimmer",
+        "value": "shimmer 1.4s linear infinite",
+        "purpose": "Loading placeholders only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Gold pill for the one primary action; instant flat swap on hover and press.",
+      "html": "<button class=\"ds-btn-primary\">FIND MY STARTING POINT ?</button>",
+      "css": ".ds-btn-primary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.1em;line-height:1;white-space:nowrap;cursor:pointer;min-height:3.25rem;padding:0 1.5rem;font-size:1rem;background:#f0d080;color:#050505;border:0;}.ds-btn-primary:hover{background:#ffdd96;}.ds-btn-primary:active{background:#fff0c9;}.ds-btn-primary:focus-visible{outline:2px solid #f0d080;outline-offset:2px;}.ds-btn-primary:disabled{opacity:.5;cursor:not-allowed;}"
+    },
+    {
+      "name": "Secondary button",
+      "kind": "button",
+      "refersTo": "button-secondary",
+      "description": "Outlined pill for the second action beside a primary.",
+      "html": "<button class=\"ds-btn-secondary\">BROWSE CHEATSHEETS</button>",
+      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;border-radius:999px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;text-transform:uppercase;letter-spacing:.1em;line-height:1;white-space:nowrap;cursor:pointer;min-height:2.75rem;padding:0 1.25rem;font-size:.875rem;background:transparent;color:#f4f1ea;border:1px solid #3b3b39;}.ds-btn-secondary:hover{border-color:#c9b8f0;color:#c9b8f0;}.ds-btn-secondary:active{background:#151513;}.ds-btn-secondary:focus-visible{outline:2px solid #f0d080;outline-offset:2px;}"
+    },
+    {
+      "name": "Nav pill (active and idle)",
+      "kind": "nav",
+      "refersTo": "nav-pill-active",
+      "description": "Header route segments: active route is gold with black text, others outlined with lilac text.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-nav-idle\">PATH</a><a class=\"ds-nav-active\">CHEATSHEETS</a><a class=\"ds-nav-idle\">STARTUP</a></nav>",
+      "css": ".ds-nav{display:flex;gap:.375rem;flex-wrap:wrap;}.ds-nav-active,.ds-nav-idle{display:inline-flex;align-items:center;min-height:2.5rem;padding:0 1rem;border-radius:999px;font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:.875rem;letter-spacing:.12em;text-transform:uppercase;line-height:1;text-decoration:none;}.ds-nav-active{background:#f0d080;color:#050505;}.ds-nav-idle{border:1px solid #232322;color:#c9b8f0;}.ds-nav-idle:hover{border-color:#c9b8f0;color:#f4f1ea;}.ds-nav-active:focus-visible,.ds-nav-idle:focus-visible{outline:2px solid #f0d080;outline-offset:2px;}"
+    },
+    {
+      "name": "Phase pill (the signature explorer)",
+      "kind": "custom",
+      "refersTo": "phase-pill-active",
+      "description": "Vertical list of five pills; the selected one is gold with a black capsule letter; pressing a pill answers in place.",
+      "html": "<div class=\"ds-phases\"><button class=\"ds-phase-active\"><span class=\"ds-phase-badge\">F</span><span class=\"ds-phase-name\">FOUNDATIONS</span><span class=\"ds-phase-count\">6 MODULES</span></button><button class=\"ds-phase-peach\"><span class=\"ds-phase-badge\">1</span><span class=\"ds-phase-name\">FULL-STACK</span><span class=\"ds-phase-count\">6 MODULES</span></button><button class=\"ds-phase-peri\"><span class=\"ds-phase-badge\">2</span><span class=\"ds-phase-name\">AI ENGINEER</span><span class=\"ds-phase-count\">5 MODULES</span></button></div>",
+      "css": ".ds-phases{display:flex;flex-direction:column;gap:.5rem;max-width:420px;}.ds-phases button{display:flex;width:100%;align-items:center;gap:.75rem;border-radius:999px;padding:.375rem 1rem .375rem .375rem;border:0;text-align:left;cursor:pointer;font-family:'Barlow Condensed','Arial Narrow',sans-serif;}.ds-phase-active{background:#f0d080;color:#050505;}.ds-phase-peach{background:#f0b8a0;color:#050505;}.ds-phase-peri{background:#b8c8f0;color:#050505;}.ds-phases button:hover{outline:2px solid #f4f1ea;outline-offset:2px;}.ds-phase-badge{display:inline-flex;height:1.75rem;min-width:2rem;align-items:center;justify-content:center;border-radius:999px;background:#050505;color:#f4f1ea;font-weight:700;font-size:15px;}.ds-phase-name{flex:1;font-weight:600;font-size:1rem;letter-spacing:.04em;text-transform:uppercase;}.ds-phase-count{font-size:.75rem;font-weight:600;letter-spacing:.08em;opacity:.8;}.ds-phases button:focus-visible{outline:2px solid #f0d080;outline-offset:2px;}"
+    },
+    {
+      "name": "Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Hairline-bordered black panel (1.5rem radius) that groups a section or the phase explorer.",
+      "html": "<div class=\"ds-panel\"><p class=\"ds-readout\">THE FIVE PHASES</p><h3 class=\"ds-panel-title\">FOUNDATIONS</h3><p class=\"ds-panel-copy\">Six modules from first commit to a proof you can show.</p></div>",
+      "css": ".ds-panel{background:#0d0d0c;border:1px solid #232322;border-radius:1.5rem;padding:1rem;color:#f4f1ea;max-width:420px;}.ds-readout{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:#f0d080;margin:0 0 .5rem;}.ds-panel-title{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:700;font-size:1.5rem;line-height:1.05;text-transform:uppercase;margin:0 0 .5rem;}.ds-panel-copy{font-family:'Barlow',system-ui,sans-serif;font-size:.875rem;line-height:1.6;color:#b7b1c4;margin:0;}"
+    },
+    {
+      "name": "Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Surface-filled field with a 1rem radius, hairline border and gold focus ring.",
+      "html": "<label class=\"ds-field\">Email<input class=\"ds-input\" type=\"email\" placeholder=\"you@example.com\" /></label>",
+      "css": ".ds-field{display:flex;flex-direction:column;gap:.375rem;font-family:'Barlow',system-ui,sans-serif;font-size:.875rem;font-weight:500;color:#f4f1ea;max-width:360px;}.ds-input{min-height:2.75rem;border-radius:1rem;border:1px solid #232322;background:#0d0d0c;color:#f4f1ea;padding:0 .75rem;font-size:.9375rem;outline:none;}.ds-input::placeholder{color:#938da6;}.ds-input:hover{border-color:#3b3b39;}.ds-input:focus{border-color:#f0d080;box-shadow:0 0 0 1px #f0d080;}"
+    },
+    {
+      "name": "Readout strip",
+      "kind": "custom",
+      "refersTo": "panel",
+      "description": "Condensed uppercase readout of real counts: gold numbers, muted separators.",
+      "html": "<p class=\"ds-readout-strip\"><b>31</b> MODULES ? <b>109</b> CHEATSHEETS ? <b>155</b> SOURCED QUESTIONS</p>",
+      "css": ".ds-readout-strip{font-family:'Barlow Condensed','Arial Narrow',sans-serif;font-weight:600;font-size:.8125rem;letter-spacing:.14em;text-transform:uppercase;color:#938da6;margin:0;}.ds-readout-strip b{color:#f0d080;font-weight:600;}"
+    },
+    {
+      "name": "Source chip",
+      "kind": "chip",
+      "refersTo": "panel",
+      "description": "Small outlined pill that opens the claim and its sources; gold on hover.",
+      "html": "<button class=\"ds-source-chip\">? C5</button>",
+      "css": ".ds-source-chip{display:inline-flex;align-items:center;gap:.25rem;border-radius:999px;border:1px solid #232322;background:#0d0d0c;padding:.125rem .5rem;font-family:ui-monospace,'SF Mono',monospace;font-size:11px;color:#b7b1c4;cursor:pointer;}.ds-source-chip:hover{border-color:#f0d080;color:#f0d080;}.ds-source-chip:focus-visible{outline:2px solid #f0d080;outline-offset:2px;}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Elbow Console",
+    "overview": "The site is a black instrument panel that answers when you press it. Its structure comes from a pill-cornered wall console: a pure black ground, a thick lilac elbow sweeping the top-left corner as the only layout frame, flat pastel blocks for every control, and condensed uppercase lettering that names each block. Nothing is painted as texture or shaded to pretend depth ? the whole surface is flat colour, and state changes are instant colour swaps. The console is a structure, never fiction: no jargon and no invented codes ? every label says what the learner needs to know or do, and every number is a real product count. Reading stays central: body copy is Barlow at 16px+ on #050505, muted ink holds 8:1 contrast, and long headings set in condensed uppercase never touch running prose.",
+    "keyCharacteristics": [
+      "Pure black ground with hairline #232322 panels; depth comes from tone, never shadow.",
+      "Flat pastel blocks ? gold, lilac, peach, periwinkle ? carry structure, not decoration.",
+      "One giant elbowed corner frame on the home hero (a slim left-edge band on mobile).",
+      "Condensed uppercase display and labels; sentence-case Barlow body; monospace for data only.",
+      "Interactive by construction: phase pills, nav pills and chips are buttons that change state in place.",
+      "Single committed world: no theme switch, no light mode, no third-party scripts."
+    ],
+    "rules": [
+      {
+        "name": "The Flat Pastel Rule",
+        "body": "Colour is applied as flat fills on black. No gradients, no glow, no shadows, no colour-only state: a control's state is its fill and its text, swapped instantly.",
+        "section": "colors"
+      },
+      {
+        "name": "The Four Banks Rule",
+        "body": "Gold is reserved for the active segment and the primary action; lilac, peach and periwinkle carry structure and grouping. Never put white text on a pastel fill ? pastel blocks take black ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Plain Labels Rule",
+        "body": "The console look never licenses console words. No invented codes, no \"system\", \"channel\" or \"routine\" vocabulary, no fake readouts ? only real labels a learner needs and real numbers from the content manifest.",
+        "section": "colors"
+      },
+      {
+        "name": "The Condensed Shout Rule",
+        "body": "Headings, nav and buttons are condensed uppercase; body copy and paragraphs are always sentence case in Barlow. Never set running text in uppercase condensed.",
+        "section": "typography"
+      },
+      {
+        "name": "The Real Numbers Rule",
+        "body": "Monospace and tabular numerals are used only for code, data readouts and dates ? never as a costume for \"technical\" decoration.",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat-By-Default Rule",
+        "body": "Nothing floats, blurs or glows. If a thing needs to stand out, it changes fill or weight ? never a shadow or backdrop blur.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep the ground pure black (#050505) and let flat pastel fills carry every control.",
+      "Do put black text on pastel fills; put gold on black for links, active states and counts.",
+      "Do keep every number real and every label plain ? no console fiction, no invented codes.",
+      "Do use the pill radius for anything pressable and 1.5rem panels for grouping.",
+      "Do keep state changes instant flat swaps; no easing, no entrance animation on controls.",
+      "Do keep body copy in Barlow sentence case at 16px+ with muted ink at 8:1 contrast.",
+      "Do use the elbow as the one frame on the hero (left band on mobile); never add more frames.",
+      "Do keep condensed uppercase for headings, nav, buttons and labels only."
+    ],
+    "donts": [
+      "Don't add gradients, glows, shadows, glass or backdrop blur ? the world is flat.",
+      "Don't use white text on lilac, peach, periwinkle or gold fills (contrast fails).",
+      "Don't put a kicker or eyebrow label above a heading; the heading carries its own weight.",
+      "Don't use gold for large fills: gold is the active segment or primary action only.",
+      "Don't set paragraphs in Barlow Condensed or all caps.",
+      "Don't bring back a light theme; the world is one committed dark surface (print stays white).",
+      "Don't invent technical-sounding labels, codes or \"system\" words to dress the console."
+    ]
+  }
+}

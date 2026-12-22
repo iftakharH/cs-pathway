@@ -22,3 +22,7 @@ public/llms-full.txt
 .vercel
 .env*
 !.env.example
+
+.impeccable/mocks
+.impeccable/questions
+.impeccable/review

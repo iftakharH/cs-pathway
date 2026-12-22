@@ -6,6 +6,33 @@ import { CONTENT_MANIFEST as manifest } from '@/content/generated/manifest'
 const entries = [
   {
     date: '2026-12-23',
+    version: '0.10.0',
+    title: 'The Elbow Console: a full visual rebuild from the owner-picked design direction',
+    changes: [
+      'Replaced the visual world end to end: pure black ground, hairline panels, a thick lilac elbow framing the home, flat pastel banks (gold, lilac, peach, periwinkle), pill buttons, pill nav segments and capsule badges.',
+      'New self-hosted type: Barlow Condensed for display, labels and buttons; Barlow for body reading; system monospace for code and data only. Removed Fraunces, Instrument Sans and the light/dark theme switch ? one committed dark world with print kept white.',
+      "Rebuilt the home as an operated console: five phase pills that answer in place with the selected phase's real modules, hours, gate, proof and links; the bottom readout states the real counts inside the 1440x900 first viewport.",
+      'Restyled every shared primitive (buttons, badges, chips, panels, inputs, header, footer, mobile nav) and all interior pages through the token system; OG card and favicon redrawn; README screenshots refreshed.',
+      'Design docs: PRODUCT.md records the owner design bar (award-calibre craft, reading first, no jargon, 2027 freshness); DESIGN.md rewritten in the official DESIGN.md format with the .impeccable/design.json sidecar.',
+    ],
+    verified: [
+      'npm run verify passes: validation, lint, strict typecheck, 81 unit tests, 27/27 snippets, build writing 210 route shells.',
+      'npm run e2e passes 63/63: 52 axe scans (26 routes ? 2 schemes, 0 serious/critical), 3 account journeys and 8 journey tests.',
+      'Interactive check: phase pill click and arrow keys swap the detail panel and readout; the active pill is gold (#f0d080) with aria-selected true.',
+      'Visual review at 1440x900 (matches the locked sketch), 1280, 1024 and 390: no horizontal overflow; the first viewport includes the readout row.',
+      'Impeccable detector on changed files reports no findings; OG card regenerated (1200x630). check:stale and check:versions pass (0 behind).',
+    ],
+    quarantined: [
+      'Google and GitHub OAuth remain disabled until provider credentials are configured.',
+      'Image generation for comps remains unavailable (AI Gateway requires a card); the direction round ran code-led with live HTML sketches.',
+    ],
+    deferred: [
+      'DSA, systems and interview-prep modules remain outside the current 31-module path.',
+      'Production deploy of 0.10.0 waits for the owner go-ahead.',
+    ],
+  },
+  {
+    date: '2026-12-23',
     version: '0.9.0',
     title: 'A calmer, higher-contrast palette and a show/hide password toggle',
     changes: [

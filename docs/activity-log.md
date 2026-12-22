@@ -3,6 +3,47 @@
 Running record of product work sessions. Newest first. Dates are local (UTC+6) unless a content
 stamp says UTC.
 
+## 2026-12-23 - 0.10.0: The Elbow Console visual world (design rebuild)
+
+- Ran the Impeccable redesign flow: PRODUCT.md written, direction roll opened as a live decision
+  page, re-rolled three times on owner feedback (too static, too retro, too poster-like, too
+  timid; award-calibre, reading first, no beige). Image generation was unavailable (AI Gateway
+  requires a card), so every round ran code-led with live HTML sketches and prompt sidecars.
+- Owner locked **The Elbow Console** (`pop-culture-shelf-elbow-panel-console`, bolder hand,
+  seed:c062541a3272ab39): flat pastel pills on pure black, thick lilac elbow as the frame,
+  condensed uppercase display, pill controls, instant flat colour swaps. Direction contract
+  recorded in the surface brief; `.impeccable/config.json` buildPath set to code.
+- Rebuilt the design system in `src/styles.css`: Elbow Console tokens (bg #050505, surface
+  #0d0d0c, ink #f4f1ea, gold #f0d080, lilac #c9b8f0, peach #f0b8a0, peri #b8c8f0), Barlow
+  Condensed + Barlow self-hosted in `public/fonts` (OFL texts added, Fraunces and Instrument
+  Sans removed), single committed dark world (theme toggle and theme-init removed; print stays
+  white; `--radius-sm` remapped to 1rem, panels 1.5rem, pills 999px).
+- Rebuilt the home first viewport to match the locked sketch: lilac elbow sweep, uppercase two-
+  colour headline, gold pill CTA + lilac underlined link, and a "The five phases" panel of five
+  pastel pills (black capsule letter, name, module count; active gold) that answer in place with
+  the selected phase's real readout, description, gate, proof, first three modules and links.
+  Bottom readout row with real counts sits inside 1440x900. No console jargon anywhere.
+- Restyled all shared primitives and shell: Button (pill variants, instant swaps), Badge
+  (pastel evidence pills, capsule phase badge), Section (progress bar), SourceChip, Field
+  (PasswordInput toggle kept), PhaseExplorer, Layout (pill nav with gold active segment, solid
+  black header, mobile nav, footer) and all interior pages through the tokens.
+- Home rebuilt in the world: pillars panels, cheatsheet preview panel, trust panel, trends rows,
+  lilac startup bank panel, final CTA. Favicon and `scripts/og-card.html` redrawn; `npm run og`
+  regenerated `public/og.png` (1200x630). README screenshots refreshed.
+- Docs: DESIGN.md rewritten to the DESIGN.md spec format (frontmatter tokens + canonical
+  sections) with `.impeccable/design.json` sidecar (8 components, colour ramps, narrative);
+  PRODUCT.md records the owner design bar (no jargon, 2027 freshness, reading first); Changelog
+  page and package.json bumped to 0.10.0.
+- Freshness check for the 2027 launch: `npm run check:stale` reports no claims past review date
+  as of 2026-12-23; `npm run check:versions` reports 14 current, 0 behind.
+- Verified: `npm run verify` passes (validate, lint, typecheck, 81 unit tests, 27/27 snippets,
+  build with 210 route shells); `npm run e2e` 63/63 (52 axe scans 0 serious/critical, 3 auth
+  journeys, 8 journey tests); phase pill click + keyboard verified; screenshots inspected at
+  1440, 1280, 1024 and 390; `impeccable detect` on changed files returned no findings.
+- Finish review and DESIGN.md pass were run inline using the degraded reviewer/documenter
+  references (no shipped reviewer agent in this harness); disclosed in the report.
+- Not deployed: production remains on 0.9.0 until the owner approves a push and deploy.
+
 ## 2026-12-23 — Design polish: palette refresh and password visibility
 
 - Colour system refined in both themes: cleaner warm paper (#f7f6f1 / #0b0f0e), deeper muted ink
