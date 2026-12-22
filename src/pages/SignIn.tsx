@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
 import { AuthProviders } from '@/components/AuthProviders'
-import { Field, TextInput } from '@/components/ui/Field'
+import { Field, PasswordInput, TextInput } from '@/components/ui/Field'
 import { authClient } from '@/lib/auth-client'
 import { refreshSession, useSession } from '@/lib/session'
 import { safeNext } from '@/lib/auth-ui'
@@ -56,9 +56,8 @@ export default function SignIn() {
           />
         </Field>
         <Field label="Password" htmlFor="signin-password">
-          <TextInput
+          <PasswordInput
             id="signin-password"
-            type="password"
             autoComplete="current-password"
             required
             minLength={10}

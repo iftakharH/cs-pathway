@@ -3,7 +3,7 @@ import { Navigate, useNavigate } from 'react-router-dom'
 import { Download, LogOut, Trash2, Upload } from 'lucide-react'
 import { PageHeader, Callout } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
-import { Field, SelectInput, TextInput } from '@/components/ui/Field'
+import { Field, PasswordInput, SelectInput, TextInput } from '@/components/ui/Field'
 import { authClient } from '@/lib/auth-client'
 import { refreshSession, useSession } from '@/lib/session'
 import {
@@ -300,9 +300,8 @@ export default function Account() {
           <form onSubmit={changePassword} className="mt-4">
             <div className="grid gap-4 sm:grid-cols-3">
               <Field label="Current password" htmlFor="account-current-password">
-                <TextInput
+                <PasswordInput
                   id="account-current-password"
-                  type="password"
                   autoComplete="current-password"
                   required
                   maxLength={128}
@@ -311,9 +310,8 @@ export default function Account() {
                 />
               </Field>
               <Field label="New password" htmlFor="account-new-password">
-                <TextInput
+                <PasswordInput
                   id="account-new-password"
-                  type="password"
                   autoComplete="new-password"
                   required
                   minLength={10}
@@ -323,9 +321,8 @@ export default function Account() {
                 />
               </Field>
               <Field label="Confirm new password" htmlFor="account-confirm-password">
-                <TextInput
+                <PasswordInput
                   id="account-confirm-password"
-                  type="password"
                   autoComplete="new-password"
                   required
                   minLength={10}

@@ -1,9 +1,17 @@
-import type { InputHTMLAttributes, ReactNode, SelectHTMLAttributes, TextareaHTMLAttributes } from 'react'
+import { useState } from 'react'
+import type {
+  InputHTMLAttributes,
+  ReactNode,
+  SelectHTMLAttributes,
+  TextareaHTMLAttributes,
+} from 'react'
+import { Eye, EyeOff } from 'lucide-react'
 import { cx } from '@/lib/format'
 
 export const inputClass =
   'min-h-11 w-full rounded-sm border border-line bg-surface px-3 text-[0.9375rem] text-ink ' +
-  'placeholder:text-faint focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent'
+  'placeholder:text-faint transition-colors hover:border-line-strong ' +
+  'focus:border-accent focus:outline-none focus:ring-1 focus:ring-accent disabled:opacity-60'
 
 export function Field({
   label,
@@ -42,6 +50,31 @@ export function Field({
 
 export function TextInput(props: InputHTMLAttributes<HTMLInputElement>) {
   return <input {...props} className={cx(inputClass, props.className)} />
+}
+
+/** Text input with a show/hide toggle. Keeps the value masked until the user asks. */
+export function PasswordInput(props: InputHTMLAttributes<HTMLInputElement>) {
+  const [visible, setVisible] = useState(false)
+  const { className, ...rest } = props
+  return (
+    <div className="relative">
+      <input
+        {...rest}
+        type={visible ? 'text' : 'password'}
+        className={cx(inputClass, 'pr-11', className)}
+      />
+      <button
+        type="button"
+        onClick={() => setVisible((value) => !value)}
+        aria-pressed={visible}
+        aria-label={visible ? 'Hide password' : 'Show password'}
+        title={visible ? 'Hide password' : 'Show password'}
+        className="absolute inset-y-0 right-0 inline-flex h-11 w-11 items-center justify-center rounded-sm text-muted transition-colors hover:text-ink"
+      >
+        {visible ? <EyeOff size={16} aria-hidden="true" /> : <Eye size={16} aria-hidden="true" />}
+      </button>
+    </div>
+  )
 }
 
 export function SelectInput(props: SelectHTMLAttributes<HTMLSelectElement>) {

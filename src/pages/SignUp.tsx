@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/ui/Section'
 import { Button } from '@/components/ui/Button'
 import { AuthProviders } from '@/components/AuthProviders'
-import { Field, TextInput } from '@/components/ui/Field'
+import { Field, PasswordInput, TextInput } from '@/components/ui/Field'
 import { authClient } from '@/lib/auth-client'
 import { refreshSession, useSession } from '@/lib/session'
 import { safeNext } from '@/lib/auth-ui'
@@ -91,9 +91,8 @@ export default function SignUp() {
           htmlFor="signup-password"
           hint="At least 10 characters. A passphrase is easier to remember than a short password."
         >
-          <TextInput
+          <PasswordInput
             id="signup-password"
-            type="password"
             autoComplete="new-password"
             required
             minLength={10}
@@ -103,9 +102,8 @@ export default function SignUp() {
           />
         </Field>
         <Field label="Confirm password" htmlFor="signup-confirm">
-          <TextInput
+          <PasswordInput
             id="signup-confirm"
-            type="password"
             autoComplete="new-password"
             required
             minLength={10}

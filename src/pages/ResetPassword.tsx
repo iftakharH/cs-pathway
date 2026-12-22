@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
 import { PageHeader } from '@/components/ui/Section'
 import { Button, ButtonLink } from '@/components/ui/Button'
-import { Field, TextInput } from '@/components/ui/Field'
+import { Field, PasswordInput } from '@/components/ui/Field'
 import { authClient } from '@/lib/auth-client'
 
 export default function ResetPassword() {
@@ -74,9 +74,8 @@ export default function ResetPassword() {
             htmlFor="reset-password"
             hint="At least 10 characters. A passphrase is easier to remember than a short password."
           >
-            <TextInput
+            <PasswordInput
               id="reset-password"
-              type="password"
               autoComplete="new-password"
               required
               minLength={10}
@@ -86,9 +85,8 @@ export default function ResetPassword() {
             />
           </Field>
           <Field label="Confirm new password" htmlFor="reset-confirm">
-            <TextInput
+            <PasswordInput
               id="reset-confirm"
-              type="password"
               autoComplete="new-password"
               required
               minLength={10}

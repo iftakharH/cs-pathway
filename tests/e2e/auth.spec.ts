@@ -209,6 +209,8 @@ test.describe('accounts', () => {
   test('multi-device sync merges changes and propagates deletions with tombstones', async ({
     page,
   }) => {
+    // The full merge/delete loop regularly takes close to a minute on the owner machine.
+    test.setTimeout(150_000)
     await page.goto('/signup')
     await page.locator('#signup-name').fill('E2E Sync')
     await page.locator('#signup-email').fill(syncEmail)
