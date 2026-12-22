@@ -22,7 +22,8 @@ const entries = [
       'npm run verify passes: validation, lint, strict typecheck, 80 unit tests, 27/27 snippets and a build that writes 210 route shells plus 404.html.',
       'npm run e2e passes 63/63 including 26 routes x light/dark axe scans (52) and 3 account journeys.',
       'npm run test:auth passes against Neon including profile-less state, tombstones and aggregate views/stats.',
-      'npm run test:reset passes against the local API with Brevo: the email was accepted, the token reset the password and the old password stopped working.',
+      'npm run test:reset passes against both the local API and production with Brevo: the email was accepted, the token reset the password and the old password stopped working.',
+      'Production 0.8.0 serves per-route HTML shells with unique titles and canonicals; Lighthouse mobile on production scored 96-100 Performance and 100 Accessibility on the five audited routes.',
       'npm run check:versions reports 0 behind; the rest are current, baseline or manual checks.',
     ],
     quarantined: [
@@ -30,7 +31,6 @@ const entries = [
       'Inbox receipt of a reset email in a third mail client is not independently verified.',
     ],
     deferred: [
-      '0.8.0 has not been pushed or deployed; the owner tests it locally first.',
       'DSA, systems and interview-prep modules remain outside the current 31-module path.',
     ],
   },

@@ -22,6 +22,16 @@ stamp says UTC.
   ever shared with anyone else; update `.env.local` and Vercel afterwards.
 - GitHub repo description/topics could not be edited from here (`gh repo edit` returned 403 with the
   current token). Set them manually in repository settings; suggested topics are in `docs/launch.md`.
+- Pushed 0.8.0 to `main` (through `6e2f278`) with owner approval. CI run 51159712446 passed; Vercel
+  deployed production. Verified production: `/api/config` reports `emailReset: true`, `/module/f-git`
+  and `/career` serve their own title and canonical shells, `/forgot-password` is `noindex`,
+  `/og.png` and `/sitemap.xml` return 200.
+- `npm run test:reset` against production passed (RESET_TEST_API_URL=https://cs-pathway.vercel.app):
+  Brevo accepted the reset email, the new password worked and the old one was rejected; the throwaway
+  account was deleted.
+- Lighthouse mobile on production 0.8.0: home 99, module 100, harnesses 100, sign-in 96,
+  verification 99-100 (one initial verification run scored 89 under load; retested twice).
+  Accessibility 100 on all five.
 
 ## 2026-12-22 — Public launch readiness (0.8.0)
 

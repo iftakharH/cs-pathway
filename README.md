@@ -282,7 +282,7 @@ Free-tier limits checked on 22 Dec 2026 (re-check before quoting):
   storage/project (20 GB/account), 5 GB public network transfer/project, 10 branches, scale to
   zero after 5 minutes. If compute is suspended, public pages still load; sync shows an error.
 
-## Verification (22 Dec 2026 — 0.8.0 local build, not yet pushed)
+## Verification (23 Dec 2026 — 0.8.0, deployed)
 
 | Check                     | Result                                                                                                                                                                          |
 | ------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -295,25 +295,26 @@ Free-tier limits checked on 22 Dec 2026 (re-check before quoting):
 | `npm run e2e`             | 63/63 pass: 3 account journeys, 8 guest/agent journeys, 52 axe scans (26 routes x 2 themes)                                                                                     |
 | axe-core                  | 0 serious/critical on 26 routes in light and dark                                                                                                                               |
 | `npm run test:auth`       | Pass against Neon: profile/profile-less writes, tombstones, views/stats, isolation, delete                                                                                      |
-| `npm run test:reset`      | Pass 23 Dec 2026: Brevo accepted the reset email, token stored, new password worked, old password rejected, test account deleted                                                |
+| `npm run test:reset`      | Pass on local API and production (23 Dec 2026): Brevo accepted the reset email, token stored, new password worked, old password rejected, test account deleted |
+| Production 0.8.0          | Per-route HTML shells served at clean URLs with own title/canonical; private pages `noindex`; `/api/config` reports `emailReset: true`; `/og.png` and `/sitemap.xml` live |
 | `npm run check:links`     | 200/200 reachable on 22 Dec 2026                                                                                                                                                |
 | `npm run check:stale`     | No claims past review on 22 Dec 2026                                                                                                                                            |
 | `npm run check:versions`  | 0 behind; 14-15 current, 3 baselines, 41-42 manual (pgvector lookup is intermittent)                                                                                            |
 | `npm run test:auth` stats | `POST /api/views` increments `/about`; invalid paths return 204 without a write                                                                                                 |
 | Docker                    | 29.10.2 built and ran the cheatsheet multi-stage Dockerfile against a minimal Node app, non-root, returned `docker-check-ok`                                                    |
-| Lighthouse mobile         | Last measured 16 Dec 2026 on 0.7.0 production: 93-100 Performance, 100 Accessibility on home, module, harnesses, sign-in, verification. Not re-measured for 0.8.0 before deploy |
+| Lighthouse mobile         | 23 Dec 2026 (0.8.0 production): Performance 96-100 and Accessibility 100 on home, module, harnesses, sign-in and verification (verification first scored 89 under load, retries 99 and 100) |
 | `npm audit`               | 4 moderate dev-only advisories in drizzle-kit’s esbuild chain; no runtime dependency reported                                                                                   |
 
-Not verified yet: inbox receipt of the reset email in another mail client (Brevo accepted the
-send and the full reset flow passed locally), Google/GitHub OAuth sign-in (no client credentials),
-0.8.0 production deployment and Lighthouse (owner tests locally first), and TypeScript 7.1.2 as
-the dev compiler (stays 6.0.3 for `typescript-eslint` compatibility).
+Not verified yet: inbox receipt of the reset email in a third-party mail client (Brevo accepted
+local and production sends and the full reset flow passed on both), Google/GitHub OAuth sign-in
+(no client credentials), and TypeScript 7.1.2 as the repo dev compiler (stays 6.0.3 for
+`typescript-eslint` compatibility).
 
 ## Launch and next steps
 
 - Launch kit with positioning, channels, draft posts and beta loop: [`docs/launch.md`](docs/launch.md).
-- Known gaps and next work: DSA/systems/interview-prep modules, OAuth credentials, and
-  re-running Lighthouse after the 0.8.0 deploy.
+- Known gaps and next work: DSA/systems/interview-prep modules, OAuth credentials, and the
+  GitHub repository description/topics (set manually; the current token cannot edit them).
 - Session-by-session work log: [`docs/activity-log.md`](docs/activity-log.md).
 
 ## Contributing
