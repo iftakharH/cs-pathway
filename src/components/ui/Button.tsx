@@ -6,20 +6,22 @@ type Variant = 'primary' | 'secondary' | 'ghost' | 'danger'
 type Size = 'sm' | 'md' | 'lg'
 
 const base =
-  'inline-flex items-center justify-center gap-2 rounded-sm font-medium transition-colors ' +
+  'inline-flex items-center justify-center gap-2 rounded-full font-display font-semibold uppercase leading-none tracking-[0.1em] ' +
   'disabled:cursor-not-allowed disabled:opacity-50 whitespace-nowrap'
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-accent text-accent-ink hover:opacity-90 active:opacity-80',
-  secondary: 'border border-line bg-surface text-ink hover:border-line-strong hover:bg-surface-2',
+  // Flat colour swaps, no easing: the press turns the block brighter at once.
+  primary: 'bg-gold text-black hover:bg-[#ffdd96] active:bg-[#fff0c9]',
+  secondary:
+    'border border-line-strong bg-transparent text-ink hover:border-lilac hover:text-lilac active:bg-surface-2',
   ghost: 'text-ink hover:bg-surface-2',
-  danger: 'bg-danger text-white hover:opacity-90',
+  danger: 'bg-danger text-black hover:bg-[#ffb0a3]',
 }
 
 const sizes: Record<Size, string> = {
-  sm: 'min-h-11 px-3 text-sm',
-  md: 'min-h-12 px-5 text-[0.9375rem]',
-  lg: 'min-h-14 px-7 text-base',
+  sm: 'min-h-11 px-4 text-[0.8125rem]',
+  md: 'min-h-11 px-5 text-sm',
+  lg: 'min-h-13 px-6 text-base',
 }
 
 export function Button({

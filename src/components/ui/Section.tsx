@@ -59,7 +59,9 @@ export function PageHeader({
       <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div className="min-w-0">
           <h1 className="max-w-3xl text-3xl leading-[1.1] sm:text-4xl md:text-5xl">{title}</h1>
-          {lede ? <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">{lede}</p> : null}
+          {lede ? (
+            <p className="mt-4 max-w-2xl text-base leading-relaxed text-muted">{lede}</p>
+          ) : null}
         </div>
         {actions ? <div className="flex flex-wrap gap-2 no-print">{actions}</div> : null}
       </div>
@@ -84,7 +86,9 @@ export function ProgressBar({
       {showLabel ? (
         <div className="mb-1.5 flex items-baseline justify-between gap-3">
           <span className="text-xs font-medium text-muted">{label}</span>
-          {showPercent ? <span className="mono tabular text-[11px] text-faint">{percent}%</span> : null}
+          {showPercent ? (
+            <span className="mono tabular text-[11px] text-faint">{percent}%</span>
+          ) : null}
         </div>
       ) : null}
       <div
@@ -95,10 +99,7 @@ export function ProgressBar({
         aria-valuemax={100}
         aria-label={label}
       >
-        <div
-          className="h-full rounded-full bg-accent transition-[width] duration-500"
-          style={{ width: `${percent}%` }}
-        />
+        <div className="h-full rounded-full bg-gold" style={{ width: `${percent}%` }} />
       </div>
     </div>
   )

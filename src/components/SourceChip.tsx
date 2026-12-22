@@ -17,7 +17,7 @@ export function SourceChip({ claimId, label }: { claimId: string; label?: string
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex items-center gap-1 rounded border border-line bg-surface px-1.5 py-0.5 align-baseline text-[11px] font-medium text-muted hover:border-accent hover:text-accent"
+        className="inline-flex items-center gap-1 rounded-full border border-line bg-surface px-2 py-0.5 align-baseline text-[11px] font-medium text-muted hover:border-gold hover:text-gold"
         aria-label={`Open ${count} source${count === 1 ? '' : 's'} for claim ${claim.id}`}
       >
         <BookOpen size={11} aria-hidden="true" />

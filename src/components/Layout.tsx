@@ -13,7 +13,6 @@ import {
 import { ButtonLink } from '@/components/ui/Button'
 import { SyncBridge } from '@/components/SyncBridge'
 import { useSession } from '@/lib/session'
-import { ThemeToggle } from '@/components/ThemeToggle'
 import { site } from '@/lib/site'
 import { cx } from '@/lib/format'
 import { applyRouteMeta, staticMetaFor } from '@/lib/usePageMeta'
@@ -88,34 +87,35 @@ function ViewTracker() {
   return null
 }
 
+const navPill =
+  'inline-flex min-h-10 items-center rounded-full px-4 font-display text-sm font-semibold uppercase leading-none tracking-[0.12em]'
+
 function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { pathname } = useLocation()
   const session = useSession()
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
-      <div className="container-page flex h-16 items-center justify-between gap-3">
+    <header className="no-print sticky top-0 z-40 border-b border-line bg-bg">
+      <div className="mx-auto flex h-16 w-full max-w-[110rem] items-center justify-between gap-3 px-5 md:px-11">
         <Link
           to="/"
-          className="shrink-0 text-[1.35rem] tracking-tight"
+          className="shrink-0 font-display text-[1.75rem] font-bold leading-none tracking-[0.02em]"
           aria-label="cs-pathway home"
         >
-          <span className="serif">cs</span>
-          <span className="text-accent">/</span>
-          <span className="serif">pathway</span>
+          cs<span className="text-gold">/</span>pathway
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1.5 lg:flex">
           {primaryNav.map((item) => (
             <NavLink
               key={item.to}
               to={item.to}
               className={({ isActive }) =>
                 cx(
-                  'relative rounded-none px-3 py-2 text-sm font-medium transition-colors',
+                  navPill,
                   isActive
-                    ? 'text-ink after:absolute after:inset-x-3 after:-bottom-[1px] after:h-px after:bg-accent'
-                    : 'text-muted hover:text-ink',
+                    ? 'bg-gold text-black'
+                    : 'border border-line text-lilac hover:border-lilac hover:text-ink',
                 )
               }
             >
@@ -125,30 +125,29 @@ function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
           <NavLink
             to="/methodology"
             className={cx(
-              'relative rounded-none px-3 py-2 text-sm font-medium transition-colors',
+              navPill,
               isTrustRoute(pathname)
-                ? 'text-ink after:absolute after:inset-x-3 after:-bottom-[1px] after:h-px after:bg-accent'
-                : 'text-muted hover:text-ink',
+                ? 'bg-gold text-black'
+                : 'border border-line text-lilac hover:border-lilac hover:text-ink',
             )}
           >
             Trust
           </NavLink>
         </nav>
 
-        <div className="flex items-center gap-0.5">
+        <div className="flex items-center gap-1.5">
           <button
             type="button"
             onClick={onOpenSearch}
-            className="inline-flex h-11 items-center gap-2 rounded-sm px-2.5 text-sm text-muted hover:bg-surface-2 hover:text-ink sm:px-3"
+            className="inline-flex h-10 items-center gap-2 rounded-full border border-line px-3.5 text-sm text-muted hover:border-lilac hover:text-ink"
             aria-label="Search"
           >
-            <Search size={17} aria-hidden="true" />
+            <Search size={16} aria-hidden="true" />
             <span className="hidden sm:inline">Search</span>
-            <kbd className="mono hidden rounded border border-line bg-surface px-1.5 py-0.5 text-[10px] text-faint sm:inline">
+            <kbd className="mono hidden border-l border-line pl-2 text-[10px] text-faint sm:inline">
               /
             </kbd>
           </button>
-          <ThemeToggle />
           <div className="ml-1 hidden md:block">
             <ButtonLink to={session.data ? '/account' : '/signin'} variant="secondary" size="sm">
               {session.data ? 'Account' : 'Sign in'}
@@ -171,7 +170,7 @@ function MobileNav() {
   return (
     <nav
       aria-label="Primary mobile"
-      className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-md md:hidden"
+      className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <ul className="grid grid-cols-5">
         {items.map((item) => (
@@ -180,8 +179,8 @@ function MobileNav() {
               to={item.to}
               className={({ isActive }) =>
                 cx(
-                  'flex min-h-14 flex-col items-center justify-center gap-1 text-[10px] font-medium',
-                  isActive ? 'text-accent' : 'text-muted',
+                  'flex min-h-14 flex-col items-center justify-center gap-1 font-display text-[11px] font-semibold uppercase tracking-[0.12em]',
+                  isActive ? 'text-gold' : 'text-muted',
                 )
               }
             >
@@ -201,13 +200,11 @@ function Footer() {
       <div className="container-page">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
-            <p className="text-xl">
-              <span className="serif">cs</span>
-              <span className="text-accent">/</span>
-              <span className="serif">pathway</span>
+            <p className="font-display text-2xl font-bold leading-none tracking-[0.02em]">
+              cs<span className="text-gold">/</span>pathway
             </p>
             <p className="mt-3 max-w-xs text-sm leading-relaxed text-muted">{site.tagline}</p>
-            <p className="mono mt-4 text-[10px] uppercase leading-relaxed tracking-wider text-faint">
+            <p className="readout mt-4 text-[11px] text-faint">
               Non-commercial · no ads
               <br />
               No tracking scripts · no paid tiers
@@ -295,7 +292,9 @@ function FooterColumn({
 }) {
   return (
     <div>
-      <h2 className="mb-3 text-xs font-semibold text-ink">{title}</h2>
+      <h2 className="mb-3 font-display text-sm font-semibold tracking-[0.16em] text-gold">
+        {title}
+      </h2>
       <ul className="space-y-2">
         {links.map((link) => (
           <li key={link.to}>

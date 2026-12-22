@@ -4,71 +4,183 @@
     <meta charset="utf-8" />
     <style>
       @font-face {
-        font-family: 'Fraunces';
-        src: url('../public/fonts/fraunces-latin-opsz-normal.woff2') format('woff2');
-        font-weight: 100 900;
+        font-family: 'Barlow Condensed';
+        src: url('../public/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
+        font-weight: 700;
         font-display: block;
       }
       @font-face {
-        font-family: 'Instrument Sans';
-        src: url('../public/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2');
-        font-weight: 400 700;
+        font-family: 'Barlow Condensed';
+        src: url('../public/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+        font-weight: 600;
         font-display: block;
       }
-      * { box-sizing: border-box; margin: 0; padding: 0; }
-      html, body { width: 1200px; height: 630px; overflow: hidden; }
+      @font-face {
+        font-family: 'Barlow';
+        src: url('../public/fonts/barlow-latin-400-normal.woff2') format('woff2');
+        font-weight: 400;
+        font-display: block;
+      }
+      @font-face {
+        font-family: 'Barlow';
+        src: url('../public/fonts/barlow-latin-600-normal.woff2') format('woff2');
+        font-weight: 600;
+        font-display: block;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html,
       body {
-        background: #f7f6f1;
-        color: #14181a;
-        font-family: 'Instrument Sans', sans-serif;
-        padding: 60px 68px 54px;
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+      }
+      body {
+        background: #050505;
+        color: #f4f1ea;
+        font-family: 'Barlow', sans-serif;
+        padding: 44px 68px 40px;
         display: flex;
         flex-direction: column;
         justify-content: space-between;
         position: relative;
       }
-      .top { display: flex; justify-content: space-between; align-items: baseline; }
-      .brand { font-family: 'Fraunces', serif; font-size: 34px; letter-spacing: -0.02em; }
-      .brand span { color: #0e6552; }
-      .kicker { font-family: ui-monospace, monospace; font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase; color: #4d5954; }
-      h1 {
-        font-family: 'Fraunces', serif;
-        font-weight: 500;
-        font-size: 88px;
-        line-height: 0.98;
-        letter-spacing: -0.035em;
-        max-width: 1020px;
+      .elbow {
+        position: absolute;
+        left: -70px;
+        top: -70px;
+        width: 420px;
+        height: 900px;
+        border: 120px solid #c9b8f0;
+        border-radius: 170px;
+        border-right-color: transparent;
+        border-bottom-color: transparent;
       }
-      .mid { margin-top: 6px; }
-      .rule { width: 64px; height: 4px; background: #0e6552; margin-bottom: 24px; }
-      .lede { font-size: 24px; line-height: 1.4; color: #3d4843; max-width: 780px; }
-      .bottom { display: flex; justify-content: space-between; align-items: flex-end; border-top: 1px solid #d4d3c9; padding-top: 22px; }
-      .stats { font-family: ui-monospace, monospace; font-size: 15px; color: #14181a; letter-spacing: 0.01em; }
-      .stats b { color: #0e6552; font-weight: 600; }
-      .url { font-family: ui-monospace, monospace; font-size: 15px; color: #4d5954; }
-      .phases { position: absolute; right: 68px; top: 132px; display: flex; gap: 8px; }
-      .phase { width: 40px; height: 40px; border: 1px solid #d4d3c9; display: flex; align-items: center; justify-content: center; font-family: 'Fraunces', serif; font-size: 18px; color: #4d5954; background: #fffefb; }
-      .phase.on { background: #14181a; color: #f5f4ef; border-color: #14181a; }
+      .top,
+      .mid,
+      .bottom {
+        position: relative;
+        z-index: 1;
+      }
+      .top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-left: 224px;
+      }
+      .brand {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-size: 34px;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      .brand span {
+        color: #f0d080;
+      }
+      .kicker {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 600;
+        font-size: 15px;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: #b7b1c4;
+      }
+      .mid {
+        padding-left: 224px;
+      }
+      h1 {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-size: 68px;
+        line-height: 0.95;
+        letter-spacing: 0.005em;
+        text-transform: uppercase;
+        max-width: 780px;
+      }
+      h1 em {
+        font-style: normal;
+        color: #f0d080;
+      }
+      .lede {
+        margin-top: 16px;
+        font-size: 20px;
+        line-height: 1.42;
+        color: #b7b1c4;
+        max-width: 660px;
+      }
+      .bottom {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        border-top: 1px solid #232322;
+        padding-top: 20px;
+      }
+      .stats {
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 600;
+        font-size: 17px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        color: #938da6;
+      }
+      .stats b {
+        color: #f0d080;
+        font-weight: 600;
+      }
+      .url {
+        font-family: ui-monospace, monospace;
+        font-size: 15px;
+        color: #b7b1c4;
+      }
+      .phases {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        gap: 8px;
+        align-items: center;
+        padding-left: 224px;
+        margin-top: 16px;
+      }
+      .phase {
+        border-radius: 999px;
+        padding: 6px 16px 5px;
+        font-family: 'Barlow Condensed', sans-serif;
+        font-weight: 700;
+        font-size: 15px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: #050505;
+      }
     </style>
   </head>
   <body>
+    <div class="elbow"></div>
     <div class="top">
       <p class="brand">cs<span>/</span>pathway</p>
       <p class="kicker">For 2027 CS students</p>
     </div>
-    <div class="phases">
-      <span class="phase on">F</span><span class="phase">1</span><span class="phase">2</span><span class="phase">3</span><span class="phase">S</span>
-    </div>
     <div class="mid">
-      <div class="rule"></div>
-      <h1>Stop collecting tutorials.<br />Start proving you can build.</h1>
-      <p class="lede" style="margin-top: 24px;">
+      <h1>Stop collecting tutorials.<br /><em>Start proving you can build.</em></h1>
+      <p class="lede">
         A source-verified roadmap, tracker and cheatsheet library. Five phases, a proof project at
         every step, and a source behind every claim.
       </p>
+      <div class="phases">
+        <span class="phase" style="background: #f0d080">F</span>
+        <span class="phase" style="background: #f0b8a0">1</span>
+        <span class="phase" style="background: #c9b8f0">2</span>
+        <span class="phase" style="background: #b8c8f0">3</span>
+        <span class="phase" style="background: #151513; color: #b7b1c4; border: 1px solid #3b3b39"
+          >S</span
+        >
+      </div>
     </div>
     <div class="bottom">
-      <p class="stats"><b>31</b> modules &nbsp;·&nbsp; <b>109</b> cheatsheets &nbsp;·&nbsp; <b>155</b> sourced questions</p>
+      <p class="stats"><b>31</b> modules · <b>109</b> cheatsheets · <b>155</b> sourced questions</p>
       <p class="url">cs-pathway.vercel.app</p>
     </div>
   </body>

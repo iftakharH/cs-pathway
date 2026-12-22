@@ -1,23 +1,93 @@
 @import 'tailwindcss';
 
+/* Display + labels: Barlow Condensed (SIL OFL, self-hosted in /public/fonts). */
 @font-face {
-  font-family: 'Fraunces Variable';
+  font-family: 'Barlow Condensed';
   font-style: normal;
   font-display: swap;
-  font-weight: 100 900;
-  src: url('/fonts/fraunces-latin-opsz-normal.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-weight: 500;
+  src: url('/fonts/barlow-condensed-latin-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @font-face {
-  font-family: 'Instrument Sans Variable';
+  font-family: 'Barlow Condensed';
   font-style: normal;
   font-display: swap;
-  font-weight: 400 700;
-  src: url('/fonts/instrument-sans-latin-wght-normal.woff2') format('woff2-variations');
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304,
-    U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-weight: 600;
+  src: url('/fonts/barlow-condensed-latin-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/barlow-condensed-latin-700-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Barlow Condensed';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 800;
+  src: url('/fonts/barlow-condensed-latin-800-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Body: Barlow (SIL OFL, self-hosted in /public/fonts). */
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url('/fonts/barlow-latin-400-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url('/fonts/barlow-latin-500-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 600;
+  src: url('/fonts/barlow-latin-600-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Barlow';
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url('/fonts/barlow-latin-700-normal.woff2') format('woff2');
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329,
+    U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 
 @theme inline {
@@ -36,96 +106,71 @@
   --color-warn-soft: var(--warn-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
-  --radius-card: 0.25rem;
+  --color-lilac: var(--lilac);
+  --color-peach: var(--peach);
+  --color-gold: var(--gold);
+  --color-peri: var(--peri);
+  --radius-sm: 1rem;
+  --radius-card: 1.5rem;
   --font-sans:
-    'Instrument Sans Variable', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto,
-    'Helvetica Neue', Arial, 'Noto Sans', sans-serif;
-  --font-serif:
-    'Fraunces Variable', ui-serif, Georgia, 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua',
-    'Times New Roman', serif;
+    'Barlow', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    'Noto Sans', sans-serif;
+  --font-display:
+    'Barlow Condensed', 'Arial Narrow', ui-sans-serif, system-ui, 'Helvetica Neue', Arial,
+    sans-serif;
+  --font-serif: 'Barlow Condensed', 'Arial Narrow', ui-sans-serif, Arial, sans-serif;
   --font-mono:
     ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, 'Liberation Mono',
     monospace;
 }
 
+/*
+ * The Elbow Console: pure black ground, hairline panels, flat pastel blocks.
+ * One committed world, dark by construction — no theme switch.
+ */
 :root {
-  --bg: #f7f6f1;
-  --surface: #fffefb;
-  --surface-2: #eeede5;
-  --ink: #14181a;
-  --muted: #4d5954;
-  --faint: #5b6560;
-  --line: #e1e0d8;
-  --line-strong: #c7c8bb;
-  --accent: #0d5f4c;
-  --accent-soft: #e3f0ea;
-  --accent-ink: #ffffff;
-  --warn: #8a4b00;
-  --warn-soft: #f7ead6;
-  --danger: #9b2c2c;
-  --danger-soft: #f7e4e2;
-  --selection: #cfe8df;
-}
-
-[data-theme='dark'] {
-  --bg: #0b0f0e;
-  --surface: #151a19;
-  --surface-2: #1c2320;
-  --ink: #edf1ef;
-  --muted: #a9b3ad;
-  --faint: #99a59e;
-  --line: #2b332f;
-  --line-strong: #414c46;
-  --accent: #5ed0b1;
-  --accent-soft: #173229;
-  --accent-ink: #05201a;
-  --warn: #e3a75a;
-  --warn-soft: #2e2417;
-  --danger: #f08a8a;
-  --danger-soft: #331b1b;
-  --selection: #1e4b3e;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme='light']) {
-    --bg: #0b0f0e;
-    --surface: #151a19;
-    --surface-2: #1c2320;
-    --ink: #edf1ef;
-    --muted: #a9b3ad;
-    --faint: #99a59e;
-    --line: #2b332f;
-    --line-strong: #414c46;
-    --accent: #5ed0b1;
-    --accent-soft: #173229;
-    --accent-ink: #05201a;
-    --warn: #e3a75a;
-    --warn-soft: #2e2417;
-    --danger: #f08a8a;
-    --danger-soft: #331b1b;
-    --selection: #1e4b3e;
-  }
+  color-scheme: dark;
+  --bg: #050505;
+  --surface: #0d0d0c;
+  --surface-2: #151513;
+  --ink: #f4f1ea;
+  --muted: #b7b1c4;
+  --faint: #938da6;
+  --line: #232322;
+  --line-strong: #3b3b39;
+  --accent: #f0d080;
+  --accent-soft: #241f12;
+  --accent-ink: #050505;
+  --warn: #f0b8a0;
+  --warn-soft: #2a1c15;
+  --danger: #ff8f7e;
+  --danger-soft: #321713;
+  --selection: #f0d080;
+  --lilac: #c9b8f0;
+  --peach: #f0b8a0;
+  --gold: #f0d080;
+  --peri: #b8c8f0;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    background-color: var(--bg);
   }
 
   body {
     background-color: var(--bg);
     color: var(--ink);
     font-family: var(--font-sans);
-    font-feature-settings: 'ss01' on, 'cv05' on;
     line-height: 1.6;
     text-rendering: optimizeLegibility;
-    caret-color: var(--accent);
+    caret-color: var(--gold);
   }
 
   ::selection {
-    background: var(--accent);
-    color: var(--accent-ink);
+    background: var(--gold);
+    color: #050505;
   }
 
   * {
@@ -149,20 +194,20 @@
   }
 
   :focus-visible {
-    outline: 2px solid var(--accent);
+    outline: 2px solid var(--gold);
     outline-offset: 2px;
-    border-radius: 2px;
+    border-radius: 6px;
   }
 
   h1,
   h2,
   h3,
   h4 {
-    font-family: var(--font-serif);
-    font-weight: 500;
-    font-optical-sizing: auto;
-    letter-spacing: -0.015em;
-    line-height: 1.15;
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.012em;
+    line-height: 1.04;
     text-wrap: balance;
   }
 
@@ -201,7 +246,7 @@
 @layer components {
   .container-page {
     width: 100%;
-    max-width: 76rem;
+    max-width: 78rem;
     margin-inline: auto;
     padding-inline: 1.25rem;
   }
@@ -213,11 +258,12 @@
   }
 
   .eyebrow {
-    font-family: var(--font-sans);
-    font-size: 0.75rem;
-    line-height: 1.25;
-    letter-spacing: 0;
-    text-transform: none;
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    line-height: 1.3;
     color: var(--muted);
   }
 
@@ -229,11 +275,17 @@
   .card {
     background: var(--surface);
     border: 1px solid var(--line);
-    border-radius: 0.25rem;
+    border-radius: var(--radius-card);
+  }
+
+  .console-panel {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-card);
   }
 
   .serif {
-    font-family: var(--font-serif);
+    font-family: var(--font-display);
   }
 
   .mono {
@@ -244,13 +296,17 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .hero-grid {
-    background-image:
-      linear-gradient(to right, var(--line) 1px, transparent 1px),
-      linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-    background-size: 44px 44px;
-    mask-image: radial-gradient(ellipse 80% 70% at 70% 0%, black 10%, transparent 75%);
-    opacity: 0.55;
+  .readout {
+    font-family: var(--font-display);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    line-height: 1.4;
+  }
+
+  .pill {
+    border-radius: 999px;
   }
 
   .link-underline {
@@ -258,11 +314,11 @@
     text-decoration-thickness: 1px;
     text-underline-offset: 3px;
     text-decoration-color: var(--line-strong);
-    transition: text-decoration-color 150ms ease;
   }
 
   .link-underline:hover {
-    text-decoration-color: var(--accent);
+    text-decoration-color: var(--gold);
+    color: var(--gold);
   }
 
   .prose-csp p {
@@ -278,9 +334,6 @@
   .prose-csp h3 {
     margin-block: 1.5em 0.5em;
     font-size: 1.125rem;
-    font-family: var(--font-sans);
-    font-weight: 600;
-    letter-spacing: 0;
   }
 
   .prose-csp ul {
@@ -293,34 +346,99 @@
   .prose-csp li {
     margin-block: 0.35em;
   }
-}
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
+  /* ---- The Elbow Console: home console furniture ------------------------ */
 
-@keyframes panel-wipe {
-  from {
-    opacity: 0;
-    clip-path: inset(0 0 100% 0);
-    transform: translateY(6px);
+  .home-hero {
+    position: relative;
+    overflow: hidden;
   }
-  to {
-    opacity: 1;
-    clip-path: inset(0 0 0 0);
-    transform: translateY(0);
-  }
-}
 
-.phase-panel {
-  animation: panel-wipe 420ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  /* The thick lilac elbow sweeping the top-left; its outer edge runs off-canvas. */
+  .hero-elbow {
+    position: absolute;
+    left: -28px;
+    top: -28px;
+    width: 260px;
+    height: 1400px;
+    border: 44px solid var(--lilac);
+    border-radius: 100px;
+    border-right-color: transparent;
+    border-bottom-color: transparent;
+    pointer-events: none;
+  }
+
+  @media (min-width: 1024px) {
+    .hero-elbow {
+      left: -90px;
+      top: -90px;
+      width: 560px;
+      height: 1080px;
+      border-width: 170px;
+      border-radius: 220px;
+    }
+  }
+
+  .home-console {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    gap: 2rem;
+    width: 100%;
+    max-width: 104rem;
+    margin-inline: auto;
+    padding: 2.25rem 1.25rem 1.75rem 1.75rem;
+  }
+
+  @media (min-width: 1024px) {
+    .home-console {
+      padding: 1.25rem 2.75rem 0.75rem 24rem;
+    }
+  }
+
+  @media (min-width: 1280px) {
+    .home-console {
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 1.75rem;
+      align-items: start;
+      padding: 1.25rem 2.75rem 0.75rem clamp(24rem, 30vw, 27rem);
+    }
+  }
+
+  .home-readout {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    width: 100%;
+    max-width: 104rem;
+    margin-inline: auto;
+    padding: 0 1.25rem 1.75rem;
+  }
+
+  @media (min-width: 640px) {
+    .home-readout {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+    }
+  }
+
+  @media (min-width: 1024px) {
+    .home-readout {
+      padding: 0 2.75rem 1rem;
+    }
+  }
+
+  .phase-pill {
+    transition: none;
+  }
+
+  .phase-pill:active {
+    background: var(--gold);
+    color: #050505;
+  }
 }
 
 @keyframes shimmer {
@@ -332,15 +450,16 @@
   }
 }
 
-.animate-rise {
-  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
-}
-
 .skeleton {
-  background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface) 50%, var(--surface-2) 75%);
+  background: linear-gradient(
+    90deg,
+    var(--surface-2) 25%,
+    var(--surface) 50%,
+    var(--surface-2) 75%
+  );
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
-  border-radius: 0.375rem;
+  border-radius: 0.75rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -368,12 +487,6 @@
     --line-strong: #999999;
     --accent: #000000;
     --accent-soft: #ffffff;
-  }
-
-  [data-theme='dark'] {
-    --bg: #ffffff;
-    --surface: #ffffff;
-    --ink: #000000;
   }
 
   body {
