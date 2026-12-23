@@ -41,6 +41,14 @@ stamp says UTC.
   build 217 route shells); `npx playwright test` 78/78 (66 axe scans across 33 routes ? 2
   schemes, 0 serious/critical; 3 account journeys; 9 journey tests including the AI coding
   flow). Local dev server running at http://localhost:5173/ai-coding for owner testing.
+- Responsive pass after owner review: hub pills now wrap their full titles on phones (hours
+  hidden below sm, still in the readout line); hub two-column layout starts at xl so the
+  1024-1279 range is one column; Six-file builder field grid and Harness picker definition grid
+  use explicit grid-cols-1 (no implicit-track blowout at 320px); builder and planner action
+  buttons wrap; header pills get whitespace-nowrap with tighter lg padding/gaps; the mobile
+  bottom nav now stays visible through the tablet range (768-1023) instead of hiding at 768,
+  with main/footer padding moved to lg. Sweep at 320-1920 on 25 routes: 0 overflows, 0 clipped
+  elements; npm run verify and npx playwright test 78/78 still pass.
 - Not deployed: production remains on 0.9.0 until the owner tests locally and approves push/deploy.
 
 ## 2026-12-23 - 0.10.0: The Elbow Console visual world (design rebuild)

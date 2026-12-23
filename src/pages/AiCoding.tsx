@@ -58,7 +58,7 @@ export default function AiCoding() {
         }
       />
 
-      <div className="grid gap-6 py-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
+      <div className="grid gap-6 py-8 xl:grid-cols-[1.05fr_0.95fr] xl:items-start">
         {active ? (
           <section aria-label="The six modules" className="console-panel min-w-0 p-3 sm:p-4">
             <p className="eyebrow text-gold">The six modules</p>
@@ -82,14 +82,14 @@ export default function AiCoding() {
                       {module.order}
                     </span>
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate font-display text-base font-semibold uppercase leading-none tracking-[0.04em]">
+                      <span className="block font-display text-base font-semibold uppercase leading-[1.05] tracking-[0.04em]">
                         {module.title}
                       </span>
                       <span className="mt-1 block font-display text-xs font-semibold uppercase leading-none tracking-[0.08em] opacity-75">
                         {LAB_META[module.lab].name}
                       </span>
                     </span>
-                    <span className="shrink-0 font-display text-xs font-semibold uppercase leading-none tracking-[0.08em] opacity-80">
+                    <span className="hidden shrink-0 font-display text-xs font-semibold uppercase leading-none tracking-[0.08em] opacity-80 sm:inline">
                       {formatHours(module.estHours.min, module.estHours.max)}
                     </span>
                   </button>

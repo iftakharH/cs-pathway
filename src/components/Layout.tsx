@@ -89,7 +89,7 @@ function ViewTracker() {
 }
 
 const navPill =
-  'inline-flex min-h-10 items-center rounded-full px-4 font-display text-sm font-semibold uppercase leading-none tracking-[0.12em]'
+  'inline-flex min-h-10 items-center whitespace-nowrap rounded-full px-3 font-display text-sm font-semibold uppercase leading-none tracking-[0.12em] xl:px-4'
 
 function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
   const { pathname } = useLocation()
@@ -97,7 +97,7 @@ function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
 
   return (
     <header className="no-print sticky top-0 z-40 border-b border-line bg-bg">
-      <div className="mx-auto flex h-16 w-full max-w-[110rem] items-center justify-between gap-3 px-5 md:px-11">
+      <div className="mx-auto flex h-16 w-full max-w-[110rem] items-center justify-between gap-3 px-5 lg:gap-2 lg:px-6 xl:gap-3 xl:px-11">
         <Link
           to="/"
           className="shrink-0 font-display text-[1.75rem] font-bold leading-none tracking-[0.02em]"
@@ -106,7 +106,7 @@ function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
           cs<span className="text-gold">/</span>pathway
         </Link>
 
-        <nav aria-label="Primary" className="hidden items-center gap-1.5 lg:flex">
+        <nav aria-label="Primary" className="hidden items-center gap-1 lg:flex xl:gap-1.5">
           {primaryNav.map((item) => (
             <NavLink
               key={item.to}
@@ -171,7 +171,7 @@ function MobileNav() {
   return (
     <nav
       aria-label="Primary mobile"
-      className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
       <ul className="grid grid-cols-5">
         {items.map((item) => (
@@ -197,7 +197,7 @@ function MobileNav() {
 
 function Footer() {
   return (
-    <footer className="no-print mt-20 border-t border-line pb-24 pt-12 md:pb-12">
+    <footer className="no-print mt-20 border-t border-line pb-24 pt-12 lg:pb-12">
       <div className="container-page">
         <div className="grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div>
@@ -360,7 +360,7 @@ export function Layout() {
       <ViewTracker />
       <Header onOpenSearch={() => setSearchOpen(true)} />
       <SyncBridge />
-      <main id="main" className="flex-1 pb-24 md:pb-0">
+      <main id="main" className="flex-1 pb-24 lg:pb-0">
         <Suspense fallback={<PageFallback />}>
           <div key={pathname}>
             <Outlet />

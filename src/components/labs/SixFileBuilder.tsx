@@ -84,7 +84,7 @@ export function SixFileBuilder() {
         </Button>
       </div>
 
-      <div className="mt-4 grid gap-3 sm:grid-cols-2">
+      <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
         <Field label="Project name" htmlFor="harness-name">
           <TextInput
             id="harness-name"
@@ -202,7 +202,7 @@ export function SixFileBuilder() {
             <p className="min-w-0 text-xs text-lilac">
               <span className="mono text-ink">{active.path}</span> — {active.question}
             </p>
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               <Button variant="secondary" size="sm" onClick={onCopy}>
                 {copied === active.id ? (
                   <Check size={14} aria-hidden="true" />

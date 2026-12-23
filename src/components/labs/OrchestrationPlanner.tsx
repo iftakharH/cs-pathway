@@ -138,7 +138,7 @@ export function OrchestrationPlanner() {
               </button>
             ))}
           </div>
-          <div className="flex items-center gap-1.5">
+          <div className="flex flex-wrap items-center gap-1.5">
             <Button variant="secondary" size="sm" onClick={onCopy}>
               {copied === tab ? (
                 <Check size={14} aria-hidden="true" />

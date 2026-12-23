@@ -76,13 +76,19 @@ export function HarnessPicker() {
               <p className="font-display text-xl font-bold leading-none">{harness.name}</p>
               <p className="readout text-[11px] text-faint">{harness.vendor}</p>
             </div>
-            <dl className="mt-3 grid gap-1.5 text-xs sm:grid-cols-[7rem_1fr]">
+            <dl className="mt-3 grid grid-cols-1 gap-1.5 text-xs sm:grid-cols-[7rem_1fr]">
               <dt className="text-faint">Agents file</dt>
-              <dd className="mono break-words text-ink">{harness.agentsFile ?? 'see docs'}</dd>
+              <dd className="mono min-w-0 break-words text-ink">
+                {harness.agentsFile ?? 'see docs'}
+              </dd>
               <dt className="text-faint">Skills path</dt>
-              <dd className="mono break-words text-ink">{harness.skillsPath ?? 'see docs'}</dd>
+              <dd className="mono min-w-0 break-words text-ink">
+                {harness.skillsPath ?? 'see docs'}
+              </dd>
               <dt className="text-faint">MCP config</dt>
-              <dd className="mono break-words text-ink">{harness.mcpConfig ?? 'see docs'}</dd>
+              <dd className="mono min-w-0 break-words text-ink">
+                {harness.mcpConfig ?? 'see docs'}
+              </dd>
             </dl>
             {harness.limitations?.[0] ? (
               <p className="mt-3 text-xs leading-relaxed text-peach">
