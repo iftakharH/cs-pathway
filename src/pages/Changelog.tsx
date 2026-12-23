@@ -21,13 +21,14 @@ const entries = [
       'Loop stepper, six-file builder, harness picker, orchestration planner and diff triage inspected at 1440 and 390; no horizontal overflow. Impeccable detector reports advisories only (literal utility font sizes).',
       'New claim E2 is editorial with a primary source record (Signum harness scaffold, retrieved 2026-12-23); check:stale reports no stale claims; check:versions reports 0 behind.',
       'Responsive pass: width sweep 320-1920 across 25 routes with interactive lab states; no horizontal overflow or clipped text; bottom nav now covers the tablet range; hub pills wrap instead of truncating.',
+      'Deployed to production and verified: /ai-coding and the six module shells serve their own titles and canonicals, the sitemap lists the hub and modules, llms.txt names the track, the new fonts and OG card are live, and the builder runs in the deployed app with no console errors.',
     ],
     quarantined: [
       'Google and GitHub OAuth remain disabled until provider credentials are configured.',
     ],
     deferred: [
       'DSA, systems and interview-prep modules remain outside the current 31-module path.',
-      'Production deploy of 0.11.0 waits for the owner go-ahead after local testing.',
+      'Production deploy of 0.11.0 is live from 23 Dec 2026 UTC; later changes to the track will ship in a follow-up release.',
     ],
   },
   {

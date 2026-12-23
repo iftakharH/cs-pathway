@@ -58,7 +58,18 @@ stamp says UTC.
   turned into literal "?" in Home.tsx, Changelog.tsx, activity log, DESIGN.md and PRODUCT.md.
   Re-verified: npm run verify passes; npx playwright test 77/78 with the 2-minute Neon
   multi-device account test timing out once and passing on rerun.
-- Not deployed: production remains on 0.9.0 until the owner tests locally and approves push/deploy.
+- 0.11.0 (with the Elbow Console 0.10.0 commits ahead of it) pushed with owner approval
+  (`c34895c`, then `d4a3373`) and deployed through the Vercel GitHub integration. The first
+  production build failed on the UTC runner: claim E2 carried `verifiedAt: 2026-12-24` (local
+  UTC+6 date), which the validator rejects as in the future; re-stamped E2, `src-signum-harness`
+  and the 21 resource checks to 2026-12-23 UTC in `d4a3373` and the next deployment went Ready
+  (`cs-pathway-hslhzmqeo`).
+- Verified production: `/ai-coding` and module shells serve their own titles and canonicals,
+  sitemap lists `/ai-coding` plus 6 module URLs, `llms.txt` names the track, `og.png` 200 (55 KB),
+  Barlow fonts 200, `/api/config` unchanged (`{"google":false,"github":false,"emailReset":true}`),
+  `/changelog` 200. Browser smoke on production: home shows the Elbow Console headline and Barlow
+  loads; hub → Open module 2 → Load example project generates the six files with frontmatter and
+  tabs switch (RELIABILITY.md shows Critical user journeys); no console or page errors.
 
 ## 2026-12-23 - 0.10.0: The Elbow Console visual world (design rebuild)
 
