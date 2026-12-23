@@ -101,5 +101,5 @@ sources:
     publisher: Signum (heurema)
     url: https://github.com/heurema/signum/tree/v4.21.10
     tier: primary
-    retrievedAt: 2026-12-24
+    retrievedAt: 2026-12-23
     note: Scaffold script and templates that render AGENTS.md, ARCHITECTURE.md and docs/PLANS.md, RELIABILITY.md, SECURITY.md, QUALITY_SCORE.md with shared frontmatter and TODO prompts.

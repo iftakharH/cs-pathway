@@ -156,6 +156,6 @@ claims:
     confidence: medium
     sourceIds: [src-signum-harness]
     scope: Methodology guidance on project context files for coding agents
-    verifiedAt: 2026-12-24
-    reviewAfter: 2027-03-24
+    verifiedAt: 2026-12-23
+    reviewAfter: 2027-03-23
     topics: [agents, context]

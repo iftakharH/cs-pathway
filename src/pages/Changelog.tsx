@@ -19,7 +19,7 @@ const entries = [
       'npm run verify passes: validation, lint, strict typecheck, 95 unit tests, 27/27 snippets, build writing 217 route shells.',
       'npm run e2e passes 78/78: 66 axe scans (33 routes × 2 schemes, 0 serious/critical), 3 account journeys and 9 journey tests including the AI coding track flow (builder persistence, quiz, proof).',
       'Loop stepper, six-file builder, harness picker, orchestration planner and diff triage inspected at 1440 and 390; no horizontal overflow. Impeccable detector reports advisories only (literal utility font sizes).',
-      'New claim E2 is editorial with a primary source record (Signum harness scaffold, retrieved 2026-12-24); check:stale reports no stale claims; check:versions reports 0 behind.',
+      'New claim E2 is editorial with a primary source record (Signum harness scaffold, retrieved 2026-12-23); check:stale reports no stale claims; check:versions reports 0 behind.',
       'Responsive pass: width sweep 320-1920 across 25 routes with interactive lab states; no horizontal overflow or clipped text; bottom nav now covers the tablet range; hub pills wrap instead of truncating.',
     ],
     quarantined: [

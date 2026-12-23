@@ -14,7 +14,7 @@ stamp says UTC.
   Claude Code memory and subagents, Codex AGENTS.md guide, OpenCode rules, Cursor rules, GitHub
   Copilot instructions, Agent Skills spec, MCP 2026-07-28 spec, Signum harness scaffold),
   proofs with rubrics and whyItMatters. Added editorial claim E2 and primary source record
-  src-signum-harness (retrieved 2026-12-24); reused C1, C3, C7, C9, E1.
+  src-signum-harness (retrieved 2026-12-23); reused C1, C3, C7, C9, E1.
 - Schema and pipeline: ModuleSchema refactored into shared fields; added LabIdSchema,
   AiCodingModuleSchema, AiCodingTrackSchema, AiCodingFileSchema; load-content validates six
   modules, contiguous orders, claims, cheatsheets, playbook ids, prerequisites, free + official

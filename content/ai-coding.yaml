@@ -23,7 +23,7 @@ modules:
         url: https://agents.md/
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: false
         why: "The open format for project instructions: what goes in it, why it is separate from the README and which agents read it."
       - title: "Claude Code: memory and project rules"
@@ -31,7 +31,7 @@ modules:
         url: https://code.claude.com/docs/en/memory
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: Vendor documentation for where Claude Code reads CLAUDE.md and how AGENTS.md is used as a fallback.
       - title: "Codex CLI: AGENTS.md guide"
@@ -39,7 +39,7 @@ modules:
         url: https://developers.openai.com/codex/guides/agents-md
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: Vendor documentation for how Codex discovers AGENTS.md files per directory and when AGENTS.override.md wins.
     cheatsheetIds: [agents-md, agent-spec-prompt]
@@ -140,7 +140,7 @@ modules:
         url: https://github.com/heurema/signum/tree/v4.21.10
         format: repository
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: false
         why: "The scaffold script and templates behind the six-file split: shared frontmatter, fixed sections and TODO prompts."
       - title: "AGENTS.md — a README for agents"
@@ -148,7 +148,7 @@ modules:
         url: https://agents.md/
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: false
         why: The format AGENTS.md follows and the examples that show what belongs in it.
       - title: "Codex CLI: AGENTS.md guide"
@@ -156,7 +156,7 @@ modules:
         url: https://developers.openai.com/codex/guides/agents-md
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: Vendor documentation for how one major harness loads the instruction file this harness is built around.
     cheatsheetIds: [agents-md, agent-spec-prompt]
@@ -256,7 +256,7 @@ modules:
         url: https://code.claude.com/docs/en/memory
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: Where Claude Code reads CLAUDE.md and how AGENTS.md is treated as a fallback.
       - title: "Codex CLI: AGENTS.md guide"
@@ -264,7 +264,7 @@ modules:
         url: https://developers.openai.com/codex/guides/agents-md
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: How Codex discovers AGENTS.md files and when AGENTS.override.md takes precedence.
       - title: OpenCode rules
@@ -272,7 +272,7 @@ modules:
         url: https://opencode.ai/docs/rules/
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: How OpenCode reads AGENTS.md as its primary rule file with compatibility fallbacks.
       - title: Cursor rules
@@ -280,7 +280,7 @@ modules:
         url: https://cursor.com/docs/context/rules
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: Where Cursor reads project rules from AGENTS.md files and .cursor/rules.
       - title: "GitHub Copilot: repository custom instructions"
@@ -288,7 +288,7 @@ modules:
         url: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: Where GitHub Copilot reads repository instructions, including AGENTS.md and .github/copilot-instructions.md.
     cheatsheetIds: [skill-md, mcp-connect]
@@ -388,7 +388,7 @@ modules:
         url: https://code.claude.com/docs/en/sub-agents
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: Vendor documentation for defining subagents and running agent work in parallel.
       - title: Model Context Protocol specification, 2026-07-28
@@ -396,7 +396,7 @@ modules:
         url: https://modelcontextprotocol.io/specification/2026-07-28
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: The current protocol for exposing tools and context to agents, including per-request capability negotiation.
       - title: Agent Skills specification
@@ -404,7 +404,7 @@ modules:
         url: https://agentskills.io/specification
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: The SKILL.md contract for on-demand instructions an agent can load inside a worker role.
     cheatsheetIds: [agent-spec-prompt, mcp-connect]
@@ -504,7 +504,7 @@ modules:
         url: https://agentskills.io/specification
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: Third-party skills are code and instructions you did not write; the spec shows what a skill contains before it loads.
       - title: Model Context Protocol specification, 2026-07-28
@@ -512,7 +512,7 @@ modules:
         url: https://modelcontextprotocol.io/specification/2026-07-28
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: The spec for tools an agent can call; understand what a connection can do before approving it.
       - title: "AGENTS.md — a README for agents"
@@ -520,7 +520,7 @@ modules:
         url: https://agents.md/
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: false
         why: Where the verification rule and boundaries you review against should be written down.
       - title: "Claude Code: memory and project rules"
@@ -528,7 +528,7 @@ modules:
         url: https://code.claude.com/docs/en/memory
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: Vendor documentation for the rule file precedence that determines which instructions the agent actually read.
     cheatsheetIds: [agent-spec-prompt, agents-md]
@@ -628,7 +628,7 @@ modules:
         url: https://agents.md/
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: false
         why: The instruction format you will link in your proof repository.
       - title: "Codex CLI: AGENTS.md guide"
@@ -636,7 +636,7 @@ modules:
         url: https://developers.openai.com/codex/guides/agents-md
         format: docs
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: true
         why: Vendor documentation for how your harness layers AGENTS.md files when you run the proof.
       - title: Signum six-file harness scaffold (v4.21.10)
@@ -644,7 +644,7 @@ modules:
         url: https://github.com/heurema/signum/tree/v4.21.10
         format: repository
         price: free
-        lastVerifiedAt: 2026-12-24
+        lastVerifiedAt: 2026-12-23
         officialVendor: false
         why: The six-file scaffold you can reuse to produce the healthy context for the proof repository.
     cheatsheetIds: [agents-md, agent-spec-prompt]
