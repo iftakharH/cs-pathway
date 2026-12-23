@@ -18,8 +18,11 @@ career switchers using the same path.
 cs-pathway turns "collecting tutorials" into "proving you can build": a five-phase roadmap
 (Foundations → Full-stack → AI engineer → ML engineer → Startup), 31 modules with sourced quiz
 questions, 109 cheatsheets whose runnable snippets execute in CI, and a rubric-scored proof
-project per module. A placement check sets the starting phase; a planner turns weekly hours into
-a schedule; a spaced review queue resurfaces missed questions. Success = a learner finishing
+project per module. Beside the five phases sits the **AI coding engine** track (/ai-coding): six
+modules on working with coding agents (the loop, the six-file harness, harness choice,
+orchestration, review, a run-record proof) with five deterministic browser labs. A placement
+check sets the starting phase; a planner turns weekly hours into a schedule; a spaced review
+queue resurfaces missed questions. Success = a learner finishing
 modules with real, verifiable proof (repo + demo + self-assessment).
 
 ## Positioning
@@ -72,8 +75,8 @@ snippets + public verification pages) or the proof-rubric workflow.
 
 ## Evidence on Hand
 
-- 31 modules / 109 cheatsheets / 155 sourced questions / 14 claims / 12 primary sources /
-  7 verified harness records — all in `/content` YAML, public.
+- 31 path modules + 6 AI-coding modules / 109 cheatsheets / 185 sourced questions / 15 claims /
+  13 primary sources / 7 verified harness records — all in `/content` YAML, public.
 - `/verification` audit trail; executed-snippet results in CI; Lighthouse 93-100 mobile,
   Accessibility 100 on audited routes.
 - No testimonials, user counts or outcome statistics exist yet; nothing of the kind may be

@@ -3,6 +3,46 @@
 Running record of product work sessions. Newest first. Dates are local (UTC+6) unless a content
 stamp says UTC.
 
+## 2026-12-24 - 0.11.0: AI coding engine track (six modules, five browser labs)
+
+- Owner approved the AI Coding track plan (ARCHITECTURE.md Gate 0) after a product discussion:
+  dedicated `/ai-coding` hub beside the five phases, six modules, five deterministic labs, a
+  run-record proof, and the six-file harness methodology (AGENTS.md, ARCHITECTURE.md,
+  docs/PLANS.md, docs/RELIABILITY.md, docs/SECURITY.md, docs/QUALITY_SCORE.md) taught as module 2.
+- Content: new `content/ai-coding.yaml` with six modules (a1-loop, a2-harness, a3-choose,
+  a4-orchestrate, a5-review, a6-ship), 30 sourced quiz questions, official resources (agents.md,
+  Claude Code memory and subagents, Codex AGENTS.md guide, OpenCode rules, Cursor rules, GitHub
+  Copilot instructions, Agent Skills spec, MCP 2026-07-28 spec, Signum harness scaffold),
+  proofs with rubrics and whyItMatters. Added editorial claim E2 and primary source record
+  src-signum-harness (retrieved 2026-12-24); reused C1, C3, C7, C9, E1.
+- Schema and pipeline: ModuleSchema refactored into shared fields; added LabIdSchema,
+  AiCodingModuleSchema, AiCodingTrackSchema, AiCodingFileSchema; load-content validates six
+  modules, contiguous orders, claims, cheatsheets, playbook ids, prerequisites, free + official
+  resources, quiz ids and banned phrases; build-content emits AICODING, manifest.aiCoding,
+  sitemap routes, llms.txt section and route shells (217 total).
+- Labs (deterministic, client-side, no network or model keys; state in state.tools, synced):
+  Loop stepper (6 scripted beats, strong/weak controls, checklist), Six-file harness builder
+  (six files with frontmatter and TODO prompts, tabs, copy, download, example project),
+  Harness picker (filters the 7 verified harness records by native agentsMd/skills/mcp, shows
+  config paths, limitations and doc links), Orchestration planner (roles, iteration cap, gates,
+  handoff contract, runbook + run-record template), Diff triage (4 synthetic diffs with signals
+  and scoring), Run record template lab. Pure logic in src/lib/labs/*, components in
+  src/components/labs/*, LabShell + useLabState hook.
+- Pages and registration: src/pages/AiCoding.tsx (pill explorer over the six modules, six-files
+  panel, proof panel) and src/pages/AiCodingModule.tsx (Module-style reading page with lab,
+  quiz, proof, notes, prev/next, study brief); routes in App.tsx; header nav pill "AI coding"
+  and footer link; route-meta static entry + aiCodingModuleRouteMeta; build-meta shells;
+  server/view-paths allowlist. Quiz and ProofWorkflow props loosened to Pick types so track
+  modules reuse them unchanged.
+- Fixes found by tests: axe scrollable-region-focusable on scrollable pre blocks (added
+  tabIndex=0 + aria-label on every lab output pre); journey test updated to select the module
+  pill before opening the detail link.
+- Verified: `npm run verify` passes (validate, lint, typecheck, 95 unit tests, 27/27 snippets,
+  build 217 route shells); `npx playwright test` 78/78 (66 axe scans across 33 routes ? 2
+  schemes, 0 serious/critical; 3 account journeys; 9 journey tests including the AI coding
+  flow). Local dev server running at http://localhost:5173/ai-coding for owner testing.
+- Not deployed: production remains on 0.9.0 until the owner tests locally and approves push/deploy.
+
 ## 2026-12-23 - 0.10.0: The Elbow Console visual world (design rebuild)
 
 - Ran the Impeccable redesign flow: PRODUCT.md written, direction roll opened as a live decision

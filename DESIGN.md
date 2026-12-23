@@ -302,6 +302,16 @@ two links. Pressing a pill swaps all of it in place with no transition.
 - Footer: four columns of links under gold condensed headings, wordmark and non-commercial line
   left, owner/correction row at the bottom.
 
+### Labs (AI coding track)
+
+- Each lab is a `console-panel` with a condensed h2, a one-line summary and the readout line
+  "Runs in this browser ? nothing is sent anywhere".
+- Controls are pills: gold = selected or active, outlined = idle, peach = a weaker choice,
+  lilac = a highlighted option. Rows are 1.5rem panels; no shadows or gradients.
+- Monospace outputs (generated files, runbooks, diffs) sit in a raised `#151513` well with a
+  1.5rem radius; every scrollable `<pre>` is focusable (`tabIndex=0`) with an aria-label.
+- Copy actions confirm inline ("Copied") for 2 seconds; downloads use a Blob link.
+
 ### Sharing card
 
 `public/og.png` (1200x630) is generated from `scripts/og-card.html` in the same world: black

@@ -23,12 +23,13 @@ Session log: [`docs/activity-log.md`](docs/activity-log.md)
 | Area                | Count                                    |
 | ------------------- | ---------------------------------------- |
 | Phases              | 5 (F, 1, 2, 3, S)                        |
+| AI coding track     | 6 modules, 5 browser labs, 1 run-record proof |
 | Modules             | 31                                       |
-| Quiz questions      | 155, each with a source page             |
+| Quiz questions      | 185 (155 path + 30 AI coding), each sourced |
 | Cheatsheets         | 109                                      |
 | Executable snippets | 27                                       |
-| Claims              | 14                                       |
-| Sources             | 12 (all primary)                         |
+| Claims              | 15                                       |
+| Sources             | 13 (all primary)                         |
 | Harnesses verified  | 7                                        |
 | Playbook entries    | 4                                        |
 | Startup tools       | 8                                        |
@@ -54,6 +55,22 @@ Session log: [`docs/activity-log.md`](docs/activity-log.md)
   “checked against docs, not executed” with the exact source.
 - Weekly checks cover links, stale claims and tool versions (`check:links`, `check:stale`,
   `check:versions`).
+
+### AI coding engine
+
+![AI coding engine hub](docs/screenshots/ai-coding.png)
+
+- **`/ai-coding`**: six modules beside the five-phase path, each with sourced quiz questions,
+  official resources, a proof and a lab you operate in the browser.
+- **The six-file harness** (module 2): AGENTS.md, ARCHITECTURE.md, docs/PLANS.md,
+  docs/RELIABILITY.md, docs/SECURITY.md and docs/QUALITY_SCORE.md with shared frontmatter. The
+  builder turns your project facts into all six documents with TODO prompts; copy or download
+  each file.
+- **Four more labs**: Loop stepper (scripted agent session), Harness picker over the verified
+  records, Orchestration planner (roles, iteration caps, human gates, runbook and run-record
+  template) and Diff triage (four scripted diffs with signals and scoring). All deterministic,
+  local, no network or model keys; state lives in the browser and syncs with your account.
+- **Run-record proof** (module 6): ship one small feature through the loop and submit the record.
 
 ### Career, not just courses
 
@@ -135,6 +152,10 @@ uses the pooled URL.
 | Module with proof workflow                  | Weekly plan and calendar export         |
 | ------------------------------------------- | --------------------------------------- |
 | ![Module page](docs/screenshots/module.png) | ![Plan page](docs/screenshots/plan.png) |
+
+| AI coding engine hub                            | Six-file harness builder                                  |
+| ----------------------------------------------- | --------------------------------------------------------- |
+| ![AI coding hub](docs/screenshots/ai-coding.png) | ![Six-file builder](docs/screenshots/ai-coding-builder.png) |
 
 ## Architecture
 
@@ -289,11 +310,11 @@ Free-tier limits checked on 22 Dec 2026 (re-check before quoting):
 | `npm run validate`        | 31 modules, 109 cheatsheets, 155 questions, 14 claims, 12 sources, 7 harnesses                                                                                                  |
 | `npm run lint`            | Pass, 0 warnings                                                                                                                                                                |
 | `npm run typecheck`       | Pass, strict (also passes with TypeScript 7.1.2)                                                                                                                                |
-| `npm test`                | 80 tests pass                                                                                                                                                                   |
+| `npm test`                | 95 tests pass                                                                                                                                                                   |
 | `npm run test:snippets`   | 27/27 pass locally; also 27/27 with TypeScript 7.1.2 via `TS_TSC`                                                                                                               |
-| `npm run build`           | Pass; writes 210 route HTML shells + `404.html`; initial JS 116 KB gzip                                                                                                         |
-| `npm run e2e`             | 63/63 pass: 3 account journeys, 8 guest/agent journeys, 52 axe scans (26 routes x 2 themes)                                                                                     |
-| axe-core                  | 0 serious/critical on 26 routes in light and dark                                                                                                                               |
+| `npm run build`           | Pass; writes 217 route HTML shells + `404.html`; initial JS 115 KB gzip                                                                                                         |
+| `npm run e2e`             | 78/78 pass: 3 account journeys, 9 guest/agent journeys, 66 axe scans (33 routes x 2 themes)                                                                                     |
+| axe-core                  | 0 serious/critical on 33 routes in both schemes                                                                                                                               |
 | `npm run test:auth`       | Pass against Neon: profile/profile-less writes, tombstones, views/stats, isolation, delete                                                                                      |
 | `npm run test:reset`      | Pass on local API and production (23 Dec 2026): Brevo accepted the reset email, token stored, new password worked, old password rejected, test account deleted |
 | Production 0.8.0          | Per-route HTML shells served at clean URLs with own title/canonical; private pages `noindex`; `/api/config` reports `emailReset: true`; `/og.png` and `/sitemap.xml` live |

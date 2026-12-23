@@ -121,16 +121,16 @@ Report every command actually run. Never claim a check that was skipped; mark it
 ## 6. Project layout
 
 ```
-content/              sources, claims, modules, cheatsheets, playbook, glossary, trends
+content/              sources, claims, modules, ai-coding track, cheatsheets, playbook, glossary, trends
 content/_quarantine/  unverifiable material, with a reason file
 content/LICENSE       CC BY-NC-SA 4.0 for original written content
 docs/                 oauth-setup, email-setup, launch kit, maintenance, activity-log
 scripts/              content build, meta shells, OG card, validator, snippet tests, link check
 server/               Express app, Better Auth, email sender, views/stats, state store
 src/content/          Zod schemas + generated typed content (do not edit generated files)
-src/components/       design-system and shared UI
+src/components/       design-system, shared UI, labs/ (AI coding interactive labs)
 src/pages/            one file per route, lazy-loaded
-src/lib/              store, planner, route-meta, search, formatting, store
+src/lib/              store, planner, route-meta, search, formatting, lib/labs/ (lab logic)
 tests/                Vitest unit + UI tests, Playwright e2e
 ```
 

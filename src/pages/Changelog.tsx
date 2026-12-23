@@ -5,6 +5,31 @@ import { CONTENT_MANIFEST as manifest } from '@/content/generated/manifest'
 
 const entries = [
   {
+    date: '2026-12-24',
+    version: '0.11.0',
+    title: 'AI coding engine: a six-module track on coding agents with five browser labs',
+    changes: [
+      'Added the AI coding track beside the five phases: hub at /ai-coding and six modules (a1-loop, a2-harness, a3-choose, a4-orchestrate, a5-review, a6-ship) with 30 sourced quiz questions, official resources, proofs and rubrics. New nav pill "AI coding", footer link, sitemap entries, llms.txt section and 7 new route shells.',
+      'Module 2 teaches the six-file harness (AGENTS.md, ARCHITECTURE.md, docs/PLANS.md, docs/RELIABILITY.md, docs/SECURITY.md, docs/QUALITY_SCORE.md) with shared frontmatter; the Six-file harness builder generates all six documents from project facts with TODO prompts, copy and download.',
+      'Four more browser labs, deterministic and local with state saved in the browser (state.tools): Loop stepper (six scripted beats), Harness picker (filters the 7 verified records), Orchestration planner (roles, iteration caps, human gates, runbook and run-record template), Diff triage (four scripted diffs with signals and scoring).',
+      'Progress, quiz scores, proofs, notes and pins reuse the existing store maps keyed by track module ids; no server, database or paid API change. New editorial claim E2 and primary source record src-signum-harness document the six-file harness.',
+      'Docs: ARCHITECTURE.md plan for the track, README section and screenshots, DESIGN.md lab components, AGENTS.md layout, PRODUCT.md counts and activity log.',
+    ],
+    verified: [
+      'npm run verify passes: validation, lint, strict typecheck, 95 unit tests, 27/27 snippets, build writing 217 route shells.',
+      'npm run e2e passes 78/78: 66 axe scans (33 routes ? 2 schemes, 0 serious/critical), 3 account journeys and 9 journey tests including the AI coding track flow (builder persistence, quiz, proof).',
+      'Loop stepper, six-file builder, harness picker, orchestration planner and diff triage inspected at 1440 and 390; no horizontal overflow. Impeccable detector reports advisories only (literal utility font sizes).',
+      'New claim E2 is editorial with a primary source record (Signum harness scaffold, retrieved 2026-12-24); check:stale reports no stale claims; check:versions reports 0 behind.',
+    ],
+    quarantined: [
+      'Google and GitHub OAuth remain disabled until provider credentials are configured.',
+    ],
+    deferred: [
+      'DSA, systems and interview-prep modules remain outside the current 31-module path.',
+      'Production deploy of 0.11.0 waits for the owner go-ahead after local testing.',
+    ],
+  },
+  {
     date: '2026-12-23',
     version: '0.10.0',
     title: 'The Elbow Console: a full visual rebuild from the owner-picked design direction',
