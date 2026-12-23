@@ -58,7 +58,7 @@ snippets + public verification pages) or the proof-rubric workflow.
 - **Design bar (owner, 23 Dec 2026):** award-calibre (Awwwards-type) craft; the site is a reading
   product first, so readability stays central; mechanics themselves should be interactive (the
   visitor acts and it responds), never a themed costume over a generic homepage; modern 2027 feel,
-  not retro; committed colour and type ? no beige, no timid palettes.
+  not retro; committed colour and type — no beige, no timid palettes.
 
 - **No jargon (owner, 23 Dec 2026):** no console fiction, invented codes or decorative labels
   anywhere; every label says what the learner needs to know or do, and useful detail with

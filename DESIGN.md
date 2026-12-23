@@ -305,7 +305,7 @@ two links. Pressing a pill swaps all of it in place with no transition.
 ### Labs (AI coding track)
 
 - Each lab is a `console-panel` with a condensed h2, a one-line summary and the readout line
-  "Runs in this browser ? nothing is sent anywhere".
+  "Runs in this browser · nothing is sent anywhere".
 - Controls are pills: gold = selected or active, outlined = idle, peach = a weaker choice,
   lilac = a highlighted option. Rows are 1.5rem panels; no shadows or gradients.
 - Monospace outputs (generated files, runbooks, diffs) sit in a raised `#151513` well with a

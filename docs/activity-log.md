@@ -38,7 +38,7 @@ stamp says UTC.
   tabIndex=0 + aria-label on every lab output pre); journey test updated to select the module
   pill before opening the detail link.
 - Verified: `npm run verify` passes (validate, lint, typecheck, 95 unit tests, 27/27 snippets,
-  build 217 route shells); `npx playwright test` 78/78 (66 axe scans across 33 routes ? 2
+  build 217 route shells); `npx playwright test` 78/78 (66 axe scans across 33 routes × 2
   schemes, 0 serious/critical; 3 account journeys; 9 journey tests including the AI coding
   flow). Local dev server running at http://localhost:5173/ai-coding for owner testing.
 - Responsive pass after owner review: hub pills now wrap their full titles on phones (hours
@@ -49,6 +49,15 @@ stamp says UTC.
   bottom nav now stays visible through the tablet range (768-1023) instead of hiding at 768,
   with main/footer padding moved to lg. Sweep at 320-1920 on 25 routes: 0 overflows, 0 clipped
   elements; npm run verify and npx playwright test 78/78 still pass.
+- Discoverability pass after owner feedback ("finding ai-coding in tablet and mobile view is
+  tough"): the mobile/tablet bottom nav now carries AI coding as its second item (6 columns,
+  tighter label tracking, still fits at 320px); home gets a console-panel entry under the hero
+  ("Working with coding agents? Start with the AI coding engine." + Open AI coding pill); the
+  Path page's 2027 lens row links to /ai-coding; the Harnesses page header links to the harness
+  picker lab (module 3). Fixed a few em-dash/multiplication-sign characters that the shell had
+  turned into literal "?" in Home.tsx, Changelog.tsx, activity log, DESIGN.md and PRODUCT.md.
+  Re-verified: npm run verify passes; npx playwright test 77/78 with the 2-minute Neon
+  multi-device account test timing out once and passing on rerun.
 - Not deployed: production remains on 0.9.0 until the owner tests locally and approves push/deploy.
 
 ## 2026-12-23 - 0.10.0: The Elbow Console visual world (design rebuild)

@@ -35,8 +35,7 @@ export default function Path() {
         <span>5 proofs</span>
         {recommended ? (
           <span>
-            Your placement starts at phase {recommended} ·{' '}
-            {getPhase(recommended)?.name}.{' '}
+            Your placement starts at phase {recommended} · {getPhase(recommended)?.name}.{' '}
             <Link to="/start" className="text-accent underline decoration-line underline-offset-4">
               Retake
             </Link>
@@ -54,6 +53,9 @@ export default function Path() {
         </Link>
         <Link to="/module/p1-ship" className="text-accent hover:underline">
           ship a small product
+        </Link>
+        <Link to="/ai-coding" className="text-accent hover:underline">
+          AI coding engine: 6 modules, 5 labs
         </Link>
       </div>
 
@@ -100,7 +102,9 @@ export default function Path() {
                             {module.summary}
                           </p>
                           <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-faint">
-                            <span>{module.estHours.min}–{module.estHours.max} h</span>
+                            <span>
+                              {module.estHours.min}–{module.estHours.max} h
+                            </span>
                             <span>{module.quizCount} questions</span>
                             <span>{module.cheatsheetIds.length} sheets</span>
                             <StatusBadge status={status} />
@@ -115,11 +119,21 @@ export default function Path() {
                   <table className="w-full min-w-[40rem] text-left text-sm">
                     <thead>
                       <tr className="border-y border-line text-[11px] text-faint">
-                        <th scope="col" className="py-2 pr-3 font-medium">Module</th>
-                        <th scope="col" className="px-3 py-2 font-medium">Estimate</th>
-                        <th scope="col" className="px-3 py-2 font-medium">Quiz</th>
-                        <th scope="col" className="px-3 py-2 font-medium">Sheets</th>
-                        <th scope="col" className="px-3 py-2 font-medium">Status</th>
+                        <th scope="col" className="py-2 pr-3 font-medium">
+                          Module
+                        </th>
+                        <th scope="col" className="px-3 py-2 font-medium">
+                          Estimate
+                        </th>
+                        <th scope="col" className="px-3 py-2 font-medium">
+                          Quiz
+                        </th>
+                        <th scope="col" className="px-3 py-2 font-medium">
+                          Sheets
+                        </th>
+                        <th scope="col" className="px-3 py-2 font-medium">
+                          Status
+                        </th>
                         <th scope="col" className="px-3 py-2 font-medium">
                           <span className="sr-only">Open</span>
                         </th>
@@ -199,8 +213,12 @@ export default function Path() {
         </div>
         <div className="mt-8 flex flex-wrap gap-3">
           <ButtonLink to="/start">Find my starting point</ButtonLink>
-          <ButtonLink to="/plan" variant="secondary">Build a weekly plan</ButtonLink>
-          <ButtonLink to="/cheatsheets" variant="ghost">Browse cheatsheets</ButtonLink>
+          <ButtonLink to="/plan" variant="secondary">
+            Build a weekly plan
+          </ButtonLink>
+          <ButtonLink to="/cheatsheets" variant="ghost">
+            Browse cheatsheets
+          </ButtonLink>
         </div>
       </section>
     </div>

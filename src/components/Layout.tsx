@@ -2,6 +2,7 @@ import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { Link, NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   BookOpen,
+  Bot,
   CalendarDays,
   ExternalLink,
   Map,
@@ -163,6 +164,7 @@ function Header({ onOpenSearch }: { onOpenSearch: () => void }) {
 function MobileNav() {
   const items = [
     { to: '/path', label: 'Path', Icon: Map },
+    { to: '/ai-coding', label: 'AI coding', Icon: Bot },
     { to: '/cheatsheets', label: 'Sheets', Icon: BookOpen },
     { to: '/dashboard', label: 'Plan', Icon: CalendarDays },
     { to: '/pins', label: 'Saved', Icon: Pin },
@@ -173,14 +175,14 @@ function MobileNav() {
       aria-label="Primary mobile"
       className="no-print fixed inset-x-0 bottom-0 z-40 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] lg:hidden"
     >
-      <ul className="grid grid-cols-5">
+      <ul className="grid grid-cols-6">
         {items.map((item) => (
           <li key={item.to}>
             <NavLink
               to={item.to}
               className={({ isActive }) =>
                 cx(
-                  'flex min-h-14 flex-col items-center justify-center gap-1 font-display text-[11px] font-semibold uppercase tracking-[0.12em]',
+                  'flex min-h-14 flex-col items-center justify-center gap-1 whitespace-nowrap font-display text-[10px] font-semibold uppercase leading-none tracking-[0.06em]',
                   isActive ? 'text-gold' : 'text-muted',
                 )
               }

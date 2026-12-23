@@ -82,6 +82,29 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="container-page pt-8">
+        <div className="console-panel flex flex-col gap-5 p-5 sm:flex-row sm:items-center sm:justify-between sm:p-6">
+          <div className="min-w-0">
+            <span
+              className="mb-3 inline-block h-1.5 w-10 rounded-full bg-lilac"
+              aria-hidden="true"
+            />
+            <h2 className="max-w-[24ch] text-2xl leading-[1.05] sm:text-3xl">
+              Working with coding agents? Start with the AI coding engine.
+            </h2>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-muted">
+              Six modules on the agent loop, the six-file harness, choosing a harness, orchestrating
+              more than one agent and reviewing the diff — with five browser labs and a run-record
+              proof.
+            </p>
+          </div>
+          <ButtonLink to="/ai-coding" size="md" className="shrink-0 self-start sm:self-auto">
+            Open AI coding
+            <ArrowRight size={15} aria-hidden="true" />
+          </ButtonLink>
+        </div>
+      </section>
+
       <section className="container-page py-14 sm:py-16">
         <div className="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:gap-14">
           <h2 className="max-w-[15ch] text-3xl leading-[1.05] sm:text-4xl">

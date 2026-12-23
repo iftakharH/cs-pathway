@@ -1,14 +1,8 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
-import {
-  ArrowRight,
-  Check,
-  ExternalLink,
-  Minus,
-  RotateCcw,
-  TriangleAlert,
-} from 'lucide-react'
+import { ArrowRight, Check, ExternalLink, Minus, RotateCcw, TriangleAlert } from 'lucide-react'
 import { PageHeader, Callout } from '@/components/ui/Section'
+import { ButtonLink } from '@/components/ui/Button'
 import { InlineText } from '@/components/InlineText'
 import { HARNESSES } from '@/content/generated/harnesses'
 import type { Harness } from '@/content/schema'
@@ -81,6 +75,12 @@ export default function Harnesses() {
         title="The harness is not the model."
         lede="Seven agent harnesses, checked against their own documentation. The table shows which primitives are first-class, where the files live, and what each vendor does not support."
         breadcrumb={[{ label: 'Home', to: '/' }, { label: 'Harnesses' }]}
+        actions={
+          <ButtonLink to="/ai-coding/a3-choose" variant="secondary" size="sm">
+            Harness picker lab
+            <ArrowRight size={14} aria-hidden="true" />
+          </ButtonLink>
+        }
       />
 
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2 border-b border-line py-3 text-xs text-faint">
@@ -90,9 +90,9 @@ export default function Harnesses() {
       </div>
 
       <Callout tone="warn" title="Gemini CLI is marked legacy">
-        Google says Gemini CLI was replaced by Antigravity CLI for unpaid and Google One users on
-        18 June 2026. The row stays visible for readers on an existing setup, but check the notice
-        on every Gemini CLI docs page before adopting it.
+        Google says Gemini CLI was replaced by Antigravity CLI for unpaid and Google One users on 18
+        June 2026. The row stays visible for readers on an existing setup, but check the notice on
+        every Gemini CLI docs page before adopting it.
       </Callout>
 
       <div className="flex flex-wrap items-end justify-between gap-4 py-6">
@@ -148,11 +148,7 @@ export default function Harnesses() {
       {filtered.length === 0 ? (
         <div className="border-y border-line py-12 text-center">
           <p className="text-sm text-muted">No harness matches those filters.</p>
-          <button
-            type="button"
-            onClick={reset}
-            className="mt-3 text-sm font-medium text-accent"
-          >
+          <button type="button" onClick={reset} className="mt-3 text-sm font-medium text-accent">
             Clear filters
           </button>
         </div>
@@ -165,12 +161,24 @@ export default function Harnesses() {
               </caption>
               <thead>
                 <tr className="border-b border-line text-[11px] text-faint">
-                  <th scope="col" className="py-2.5 pr-3 font-medium">Harness</th>
-                  <th scope="col" className="hidden px-3 py-2.5 font-medium sm:table-cell">Status</th>
-                  <th scope="col" className="px-3 py-2.5 font-medium">Skills</th>
-                  <th scope="col" className="px-3 py-2.5 font-medium">MCP</th>
-                  <th scope="col" className="px-3 py-2.5 font-medium">AGENTS.md</th>
-                  <th scope="col" className="hidden px-3 py-2.5 font-medium md:table-cell">Checked</th>
+                  <th scope="col" className="py-2.5 pr-3 font-medium">
+                    Harness
+                  </th>
+                  <th scope="col" className="hidden px-3 py-2.5 font-medium sm:table-cell">
+                    Status
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 font-medium">
+                    Skills
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 font-medium">
+                    MCP
+                  </th>
+                  <th scope="col" className="px-3 py-2.5 font-medium">
+                    AGENTS.md
+                  </th>
+                  <th scope="col" className="hidden px-3 py-2.5 font-medium md:table-cell">
+                    Checked
+                  </th>
                 </tr>
               </thead>
               <tbody>
@@ -219,9 +227,15 @@ export default function Harnesses() {
                           {statusLabel[harness.status]}
                         </span>
                       </td>
-                      <td className="px-3 py-3"><SupportMark value={harness.skills} /></td>
-                      <td className="px-3 py-3"><SupportMark value={harness.mcp} /></td>
-                      <td className="px-3 py-3"><SupportMark value={harness.agentsMd} /></td>
+                      <td className="px-3 py-3">
+                        <SupportMark value={harness.skills} />
+                      </td>
+                      <td className="px-3 py-3">
+                        <SupportMark value={harness.mcp} />
+                      </td>
+                      <td className="px-3 py-3">
+                        <SupportMark value={harness.agentsMd} />
+                      </td>
                       <td className="mono hidden px-3 py-3 text-[11px] text-faint md:table-cell">
                         {formatDate(harness.verifiedOn)}
                       </td>
@@ -249,7 +263,9 @@ export default function Harnesses() {
                   </span>
                 </div>
 
-                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">{selected.notes}</p>
+                <p className="mt-4 max-w-2xl text-sm leading-relaxed text-muted">
+                  {selected.notes}
+                </p>
 
                 <dl className="mt-5 divide-y divide-line border-y border-line text-sm">
                   {[
@@ -273,10 +289,7 @@ export default function Harnesses() {
                     <p className="text-xs font-semibold text-ink">Set it up in five minutes</p>
                     <ol className="mt-2 space-y-1.5">
                       {selected.quickstart.map((step, index) => (
-                        <li
-                          key={step}
-                          className="flex gap-2 text-xs leading-relaxed text-muted"
-                        >
+                        <li key={step} className="flex gap-2 text-xs leading-relaxed text-muted">
                           <span className="mono w-4 shrink-0 text-accent">{index + 1}</span>
                           <span>
                             <InlineText text={step} />
@@ -292,8 +305,15 @@ export default function Harnesses() {
                     <p className="text-xs font-semibold text-ink">Limitations</p>
                     <ul className="mt-1.5 space-y-1.5">
                       {selected.limitations.map((limitation) => (
-                        <li key={limitation} className="flex gap-2 text-xs leading-relaxed text-muted">
-                          <TriangleAlert size={13} className="mt-0.5 shrink-0 text-warn" aria-hidden="true" />
+                        <li
+                          key={limitation}
+                          className="flex gap-2 text-xs leading-relaxed text-muted"
+                        >
+                          <TriangleAlert
+                            size={13}
+                            className="mt-0.5 shrink-0 text-warn"
+                            aria-hidden="true"
+                          />
                           {limitation}
                         </li>
                       ))}
