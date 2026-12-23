@@ -102,32 +102,70 @@ export const ProofSchema = z.strictObject({
 })
 export type Proof = z.infer<typeof ProofSchema>
 
+const estHoursSchema = z.strictObject({
+  min: z.number().min(0.5).max(80),
+  max: z.number().min(0.5).max(120),
+})
+
+const moduleFields = {
+  id: idString,
+  order: z.number().int().min(1).max(99),
+  title: z.string().min(4).max(120),
+  summary: z.string().min(30).max(400),
+  objectives: z.array(z.string().min(10).max(220)).min(3).max(6),
+  prerequisites: z.array(idString).max(6),
+  estHours: estHoursSchema,
+  claimIds: z.array(idString).max(8),
+  resources: z.array(ResourceSchema).min(2).max(8),
+  cheatsheetIds: z.array(idString).max(20),
+  quiz: z.array(QuizQuestionSchema).min(5).max(10),
+  proof: ProofSchema,
+  playbookIds: z.array(idString).max(8),
+  /** Short, concrete reason this module exists. Personal edit, no invented data. */
+  whyItMatters: z.string().min(20).max(500),
+  /** One honest risk note, required in the startup phase. */
+  riskNote: z.string().max(400).optional(),
+}
+
+const orderedHours = {
+  message: 'estHours.min must be <= estHours.max',
+  path: ['estHours', 'min'],
+}
+
 export const ModuleSchema = z
-  .strictObject({
-    id: idString,
-    phase: PhaseIdSchema,
-    order: z.number().int().min(1).max(99),
-    title: z.string().min(4).max(120),
-    summary: z.string().min(30).max(400),
-    objectives: z.array(z.string().min(10).max(220)).min(3).max(6),
-    prerequisites: z.array(idString).max(6),
-    estHours: z.strictObject({ min: z.number().min(0.5).max(80), max: z.number().min(0.5).max(120) }),
-    claimIds: z.array(idString).max(8),
-    resources: z.array(ResourceSchema).min(2).max(8),
-    cheatsheetIds: z.array(idString).max(20),
-    quiz: z.array(QuizQuestionSchema).min(5).max(10),
-    proof: ProofSchema,
-    playbookIds: z.array(idString).max(8),
-    /** Short, concrete reason this module exists. Personal edit, no invented data. */
-    whyItMatters: z.string().min(20).max(500),
-    /** One honest risk note, required in the startup phase. */
-    riskNote: z.string().max(400).optional(),
-  })
-  .refine((m) => m.estHours.min <= m.estHours.max, {
-    message: 'estHours.min must be <= estHours.max',
-    path: ['estHours', 'min'],
-  })
+  .strictObject({ ...moduleFields, phase: PhaseIdSchema })
+  .refine((m) => m.estHours.min <= m.estHours.max, orderedHours)
 export type Module = z.infer<typeof ModuleSchema>
+
+/** Interactive lab attached to an AI-coding track module. */
+export const LabIdSchema = z.enum([
+  'loop-stepper',
+  'six-file-builder',
+  'harness-picker',
+  'orchestration-planner',
+  'diff-triage',
+  'run-record',
+])
+export type LabId = z.infer<typeof LabIdSchema>
+
+export const AiCodingModuleSchema = z
+  .strictObject({ ...moduleFields, lab: LabIdSchema })
+  .refine((m) => m.estHours.min <= m.estHours.max, orderedHours)
+export type AiCodingModule = z.infer<typeof AiCodingModuleSchema>
+
+export const AiCodingTrackSchema = z.strictObject({
+  id: z.literal('ai-coding'),
+  title: z.string().min(4).max(80),
+  summary: z.string().min(20).max(400),
+  lede: z.string().min(20).max(280),
+})
+export type AiCodingTrack = z.infer<typeof AiCodingTrackSchema>
+
+export const AiCodingFileSchema = z.strictObject({
+  track: AiCodingTrackSchema,
+  modules: z.array(AiCodingModuleSchema).min(1),
+})
+export type AiCodingFile = z.infer<typeof AiCodingFileSchema>
 
 export const SnippetSchema = z.strictObject({
   lang: z.enum([
@@ -326,6 +364,7 @@ export type Content = {
   sources: Source[]
   claims: Claim[]
   modules: Module[]
+  aiCoding: AiCodingFile
   cheatsheets: CheatEntry[]
   playbook: PlaybookEntry[]
   harnesses: Harness[]

@@ -1,0 +1,727 @@
+track:
+  id: ai-coding
+  title: AI coding engine
+  lede: Build with coding agents the way a careful senior engineer does — rules, context files, orchestration and review.
+  summary: "Six modules on working with coding agents, each with an interactive lab you operate in the browser: the agent loop, the six-file harness, choosing a harness, orchestrating more than one agent, reviewing the diff, and shipping with a run record."
+
+modules:
+  - id: a1-loop
+    order: 1
+    title: How a coding agent works
+    summary: A coding agent reads your project, plans, calls tools and proposes a diff. Learn the loop and the three controls — a file limit, a test list, a verification command — that decide whether the result is reviewable.
+    objectives:
+      - "Describe the loop: read context, plan, call tools, propose a diff, verify."
+      - Ask for a plan before any file is edited.
+      - Set a file limit and name the verification command before work starts.
+      - Explain why generated code still has to be tested and reviewed.
+    prerequisites: []
+    estHours: { min: 3, max: 5 }
+    claimIds: [C1, C3, E1]
+    resources:
+      - title: "AGENTS.md — a README for agents"
+        publisher: AGENTS.md
+        url: https://agents.md/
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: false
+        why: "The open format for project instructions: what goes in it, why it is separate from the README and which agents read it."
+      - title: "Claude Code: memory and project rules"
+        publisher: Anthropic
+        url: https://code.claude.com/docs/en/memory
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: Vendor documentation for where Claude Code reads CLAUDE.md and how AGENTS.md is used as a fallback.
+      - title: "Codex CLI: AGENTS.md guide"
+        publisher: OpenAI
+        url: https://developers.openai.com/codex/guides/agents-md
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: Vendor documentation for how Codex discovers AGENTS.md files per directory and when AGENTS.override.md wins.
+    cheatsheetIds: [agents-md, agent-spec-prompt]
+    playbookIds: [pb-plan-feature, pb-docs-lookup]
+    lab: loop-stepper
+    quiz:
+      - id: a1-q1
+        question: What is AGENTS.md meant to be in a repository?
+        choices:
+          - "A README for coding agents: commands, tests and conventions"
+          - A replacement for the project README
+          - A lockfile listing every dependency
+          - A configuration file for Git hooks
+        answerIndex: 0
+        explanation: The AGENTS.md format is a predictable place for the context and instructions coding agents need, kept separate from the human-facing README.
+        sourceUrl: https://agents.md/
+      - id: a1-q2
+        question: Before an agent edits files, which request makes the plan easiest to reject?
+        choices:
+          - Set a file limit, list the tests and name the command that runs them
+          - Ask the agent to make the code better
+          - Ask for the largest possible change in one pass
+          - Skip the plan and review the diff instead
+        answerIndex: 0
+        explanation: A plan that names the files, tests and verification command exposes scope before any code is written, so a bad plan is cheaper to reject than a bad diff.
+        sourceUrl: https://cs-pathway.vercel.app/playbook/pb-plan-feature
+      - id: a1-q3
+        question: In Claude Code, which instruction file is read before AGENTS.md when both exist?
+        choices:
+          - CLAUDE.md
+          - AGENTS.md
+          - CODEOWNERS
+          - package.json
+        answerIndex: 0
+        explanation: Claude Code reads CLAUDE.md in the working directory or above it; AGENTS.md is the fallback when no CLAUDE.md exists.
+        sourceUrl: https://code.claude.com/docs/en/memory
+      - id: a1-q4
+        question: What must an Agent Skill directory contain?
+        choices:
+          - A SKILL.md file
+          - A Dockerfile
+          - A package.json with a start script
+          - A README.md only
+        answerIndex: 0
+        explanation: "An Agent Skill is a directory containing, at minimum, a SKILL.md file: YAML frontmatter followed by Markdown instructions."
+        sourceUrl: https://agentskills.io/specification
+      - id: a1-q5
+        question: In the 2026 Stack Overflow survey, what share of respondents who use AI said they use coding agents?
+        choices:
+          - "66%"
+          - "23%"
+          - "93%"
+          - "12%"
+        answerIndex: 0
+        explanation: Among respondents who use AI, 66% use coding agents and 63% use chatbots; the survey collected more than 30,000 responses.
+        sourceUrl: https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/
+        sourceClaimId: C3
+    proof:
+      title: Run the loop on one small change
+      brief: "Pick a small, real change in a repository. Ask the agent for a plan before any edits: name the file limit, the tests to add and the command that runs them. Approve or reject the plan, then read the diff and run the verification command yourself. Save the plan, the final diff and the command output."
+      evidence: The plan, the final diff, the verification command output, and one sentence on what you rejected or changed in the plan.
+      rubric:
+        - criterion: Plan before edits
+          levels:
+            0: Edits were accepted with no plan at all.
+            1: A plan was requested but edits continued in the same step.
+            2: The plan named the files, the tests and the verification command before any edit.
+            3: The plan was reviewed and at least one step changed before implementation began.
+        - criterion: Verification
+          levels:
+            0: No command was run.
+            1: Only a build or typecheck ran; no test covers the change.
+            2: A test covering the change ran and passed.
+            3: A test failed before the change and passes after, and the exact command is in the evidence.
+        - criterion: Review
+          levels:
+            0: The diff was merged without being read.
+            1: The diff was read but scope creep was accepted.
+            2: The diff stays in scope and every changed file is explained.
+            3: One suggestion was rejected with a reason and a safer alternative.
+    whyItMatters: Agents produce plausible code quickly; the scarce skill is knowing what to reject and how to prove the rest. A short loop with a plan, limits and a verification command turns a fast suggestion into a reviewable change.
+
+  - id: a2-harness
+    order: 2
+    title: The six-file harness
+    summary: One instruction file answers one question; the six-file harness answers the six an agent asks before it commits. Scaffold all six for your own project — AGENTS.md, ARCHITECTURE.md, docs/PLANS.md, docs/RELIABILITY.md, docs/SECURITY.md and docs/QUALITY_SCORE.md.
+    objectives:
+      - Name the six files and the question each one answers for an agent.
+      - Write the shared frontmatter (status, owner, last_reviewed, review_cadence) and use it as a freshness signal.
+      - Complete AGENTS.md as a short map with commands, boundaries and links to the other five files.
+      - Use the harness builder to scaffold the six documents for a real project.
+    prerequisites: [a1-loop]
+    estHours: { min: 4, max: 6 }
+    claimIds: [E2, E1]
+    resources:
+      - title: Signum six-file harness scaffold (v4.21.10)
+        publisher: Signum (heurema)
+        url: https://github.com/heurema/signum/tree/v4.21.10
+        format: repository
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: false
+        why: "The scaffold script and templates behind the six-file split: shared frontmatter, fixed sections and TODO prompts."
+      - title: "AGENTS.md — a README for agents"
+        publisher: AGENTS.md
+        url: https://agents.md/
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: false
+        why: The format AGENTS.md follows and the examples that show what belongs in it.
+      - title: "Codex CLI: AGENTS.md guide"
+        publisher: OpenAI
+        url: https://developers.openai.com/codex/guides/agents-md
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: Vendor documentation for how one major harness loads the instruction file this harness is built around.
+    cheatsheetIds: [agents-md, agent-spec-prompt]
+    playbookIds: [pb-plan-feature, pb-docs-lookup]
+    lab: six-file-builder
+    quiz:
+      - id: a2-q1
+        question: "Which file in the six-file harness answers: what is this codebase actually shaped like?"
+        choices:
+          - ARCHITECTURE.md
+          - docs/PLANS.md
+          - AGENTS.md
+          - docs/SECURITY.md
+        answerIndex: 0
+        explanation: ARCHITECTURE.md describes the system's components, critical flows, data and known risks.
+        sourceUrl: https://github.com/heurema/signum/tree/v4.21.10
+      - id: a2-q2
+        question: "Which file answers: what must keep working, and how do I know it broke?"
+        choices:
+          - docs/RELIABILITY.md
+          - docs/QUALITY_SCORE.md
+          - AGENTS.md
+          - docs/PLANS.md
+        answerIndex: 0
+        explanation: docs/RELIABILITY.md carries critical user journeys, service levels, failure modes and recovery.
+        sourceUrl: https://github.com/heurema/signum/tree/v4.21.10
+      - id: a2-q3
+        question: "Which file answers: what is the bar for done?"
+        choices:
+          - docs/QUALITY_SCORE.md
+          - ARCHITECTURE.md
+          - docs/SECURITY.md
+          - docs/PLANS.md
+        answerIndex: 0
+        explanation: docs/QUALITY_SCORE.md sets the definition of done, quality dimensions and review policy.
+        sourceUrl: https://github.com/heurema/signum/tree/v4.21.10
+      - id: a2-q4
+        question: Which frontmatter does every scaffolded harness document carry?
+        choices:
+          - status, owner, last_reviewed, review_cadence
+          - version, licence, author, created_at
+          - id, priority, estimate, sprint
+          - name, description, tools, model
+        answerIndex: 0
+        explanation: The scaffold writes the same frontmatter to all six files, including the last_reviewed date and a quarterly review cadence.
+        sourceUrl: https://github.com/heurema/signum/tree/v4.21.10
+      - id: a2-q5
+        question: How does the six-file harness scaffold keep structure consistent across projects?
+        choices:
+          - A deterministic script renders fixed templates with TODO prompts
+          - A model writes each document from scratch
+          - It copies the README into six files
+          - It scrapes the repository and publishes finished docs
+        answerIndex: 0
+        explanation: The scaffold is a script over checked-in templates, so every project gets the same headings and TODO prompts to fill truthfully.
+        sourceUrl: https://github.com/heurema/signum/tree/v4.21.10
+    proof:
+      title: Scaffold the six-file harness for a real project
+      brief: Use the six-file builder for a project you are actually building. Scaffold all six documents, replace every TODO you can answer truthfully (commands, boundaries, critical journeys, trust boundaries, definition of done), and commit them with the project. Do not pad a document you cannot fill yet — leave it marked draft.
+      evidence: A link to the six committed files, three TODO prompts you answered with a real fact, and one file still marked draft with the reason.
+      rubric:
+        - criterion: Six files present
+          levels:
+            0: One file or none.
+            1: Fewer than six files, or AGENTS.md is a wall of text.
+            2: All six are committed and AGENTS.md is a short map that links to the rest.
+            3: Each file answers the question it owns and links to the others.
+        - criterion: Truthful content
+          levels:
+            0: Facts were invented or TODO prompts were pasted in as content.
+            1: A few sections are filled, the rest is untouched.
+            2: Commands, boundaries and at least one risk are real.
+            3: Every filled section names a real command, path or owner, and unfinished files are marked draft.
+        - criterion: Freshness
+          levels:
+            0: No frontmatter on any file.
+            1: Some files carry frontmatter.
+            2: All six carry status, owner, last_reviewed and review_cadence.
+            3: At least one file was updated after a real change and its last_reviewed matches.
+    whyItMatters: Most agent failures in a new repository come from missing context, not bad code. Six short documents answer what an agent would otherwise guess.
+
+  - id: a3-choose
+    order: 3
+    title: Choosing a harness without the hype
+    summary: Every coding agent reads a rule file, loads skills and connects tools through MCP in a slightly different way. Learn to compare the verified records instead of the marketing page, then pick one for your project.
+    objectives:
+      - "Read a harness record: agents file, skills path, MCP config, limitations and status."
+      - Compare where each harness reads project rules, including precedence rules.
+      - Find the Skills and MCP configuration paths before installing anything.
+      - Use the picker to shortlist harnesses that fit your requirements.
+    prerequisites: [a2-harness]
+    estHours: { min: 2, max: 4 }
+    claimIds: [C3, C7, C9]
+    resources:
+      - title: "Claude Code: memory and project rules"
+        publisher: Anthropic
+        url: https://code.claude.com/docs/en/memory
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: Where Claude Code reads CLAUDE.md and how AGENTS.md is treated as a fallback.
+      - title: "Codex CLI: AGENTS.md guide"
+        publisher: OpenAI
+        url: https://developers.openai.com/codex/guides/agents-md
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: How Codex discovers AGENTS.md files and when AGENTS.override.md takes precedence.
+      - title: OpenCode rules
+        publisher: OpenCode
+        url: https://opencode.ai/docs/rules/
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: How OpenCode reads AGENTS.md as its primary rule file with compatibility fallbacks.
+      - title: Cursor rules
+        publisher: Cursor
+        url: https://cursor.com/docs/context/rules
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: Where Cursor reads project rules from AGENTS.md files and .cursor/rules.
+      - title: "GitHub Copilot: repository custom instructions"
+        publisher: GitHub
+        url: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: Where GitHub Copilot reads repository instructions, including AGENTS.md and .github/copilot-instructions.md.
+    cheatsheetIds: [skill-md, mcp-connect]
+    playbookIds: [pb-docs-lookup]
+    lab: harness-picker
+    quiz:
+      - id: a3-q1
+        question: Which harness reads CLAUDE.md first and uses AGENTS.md only as a fallback?
+        choices:
+          - Claude Code
+          - OpenCode
+          - Cursor
+          - Codex CLI
+        answerIndex: 0
+        explanation: Claude Code reads CLAUDE.md in the working directory or above it; AGENTS.md counts when no CLAUDE.md exists.
+        sourceUrl: https://code.claude.com/docs/en/memory
+      - id: a3-q2
+        question: In Codex CLI, which file wins inside a directory when both exist?
+        choices:
+          - AGENTS.override.md
+          - AGENTS.md
+          - CLAUDE.md
+          - README.md
+        answerIndex: 0
+        explanation: Codex CLI reads AGENTS.md, and AGENTS.override.md takes precedence in a directory.
+        sourceUrl: https://developers.openai.com/codex/guides/agents-md
+      - id: a3-q3
+        question: Which instruction files does GitHub Copilot read, per the verified harness record?
+        choices:
+          - AGENTS.md (nearest wins) or .github/copilot-instructions.md
+          - GEMINI.md or .gemini/rules
+          - CLAUDE.md only
+          - docs/PLANS.md only
+        answerIndex: 0
+        explanation: The record lists AGENTS.md (nearest one wins) or .github/copilot-instructions.md.
+        sourceUrl: https://docs.github.com/en/copilot/how-tos/copilot-on-github/customize-copilot/add-custom-instructions/add-repository-instructions
+      - id: a3-q4
+        question: Where does Cursor read project rules, per its verified record?
+        choices:
+          - AGENTS.md (root and nested) or .cursor/rules/*.mdc
+          - AGENTS.md only at the home directory
+          - CLAUDE.md or docs/PLANS.md
+          - package.json scripts
+        answerIndex: 0
+        explanation: The record lists AGENTS.md at the root and nested directories, or .cursor/rules/*.mdc files.
+        sourceUrl: https://cursor.com/docs/context/rules
+      - id: a3-q5
+        question: What does the Agent Skills specification require of the name field?
+        choices:
+          - "At most 64 characters: lowercase letters, numbers and hyphens"
+          - Any Unicode text up to 200 characters
+          - A path with at least one slash
+          - A capitalised package name
+        answerIndex: 0
+        explanation: The name field is at most 64 characters using lowercase letters, numbers and hyphens, and cannot start or end with a hyphen.
+        sourceUrl: https://agentskills.io/specification
+    proof:
+      title: Pick a harness for a real project and show why
+      brief: "Use the harness picker, then write a one-page decision for the project you are building: which harness, which instruction files it reads and their precedence, its config paths for skills and MCP, and one stated limitation you accept. Link the vendor docs sections you checked."
+      evidence: The shortlist from the picker, the chosen harness's agents file and config paths, and one cited limitation.
+      rubric:
+        - criterion: Requirements
+          levels:
+            0: No needs were stated.
+            1: The choice is a vague preference such as the best tool.
+            2: Needs are written for the rule file, skills and MCP.
+            3: Needs are ranked and mapped to the harness record fields.
+        - criterion: Evidence
+          levels:
+            0: The harness was chosen from memory.
+            1: A pricing or marketing page was cited.
+            2: Vendor docs are linked for the chosen harness.
+            3: Config paths and a limitation come from the verified record with the doc link.
+        - criterion: Decision
+          levels:
+            0: No choice was made.
+            1: A choice without reasons.
+            2: The choice is tied to the stated needs.
+            3: One alternative was rejected with a reason.
+    whyItMatters: The tools look similar on a pricing page and differ in where they read rules, skills and MCP settings. Ten minutes of checking saves a day of debugging an ignored rule.
+
+  - id: a4-orchestrate
+    order: 4
+    title: Orchestrating more than one agent
+    summary: Most work fits one agent and one plan. When it does not — parallel research, a wide refactor, two independent modules — roles, file boundaries, caps and human gates keep the work reviewable instead of exponential.
+    objectives:
+      - Decide when a task should stay with one agent and when to split it.
+      - Assign roles (planner, worker, reviewer) and write a handoff contract for each.
+      - Set iteration caps, file boundaries and human gates before any agent starts.
+      - Use the planner to produce a runbook you can follow or hand to a team.
+    prerequisites: [a3-choose]
+    estHours: { min: 4, max: 6 }
+    claimIds: [E1, C3, C7]
+    resources:
+      - title: "Claude Code: create custom subagents"
+        publisher: Anthropic
+        url: https://code.claude.com/docs/en/sub-agents
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: Vendor documentation for defining subagents and running agent work in parallel.
+      - title: Model Context Protocol specification, 2026-07-28
+        publisher: Model Context Protocol
+        url: https://modelcontextprotocol.io/specification/2026-07-28
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: The current protocol for exposing tools and context to agents, including per-request capability negotiation.
+      - title: Agent Skills specification
+        publisher: Agent Skills
+        url: https://agentskills.io/specification
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: The SKILL.md contract for on-demand instructions an agent can load inside a worker role.
+    cheatsheetIds: [agent-spec-prompt, mcp-connect]
+    playbookIds: [pb-plan-feature, pb-auth]
+    lab: orchestration-planner
+    quiz:
+      - id: a4-q1
+        question: How does AGENTS.md relate to the README?
+        choices:
+          - It complements the README with agent-focused context such as build steps, tests and conventions
+          - It replaces the README
+          - It is the licence file
+          - It lists every closed issue
+        answerIndex: 0
+        explanation: "The AGENTS.md project describes it as a README for agents: extra context coding agents need, kept separate so the README stays focused on human contributors."
+        sourceUrl: https://agents.md/
+      - id: a4-q2
+        question: What does the description field of a SKILL.md describe?
+        choices:
+          - What the skill does and when to use it
+          - The skill's licence text
+          - The repository's commit history
+          - The model's pricing tier
+        answerIndex: 0
+        explanation: The Agent Skills specification says description is required, non-empty and describes what the skill does and when to use it.
+        sourceUrl: https://agentskills.io/specification
+      - id: a4-q3
+        question: Which message format does the 2026-07-28 MCP specification use?
+        choices:
+          - JSON-RPC 2.0
+          - SOAP envelopes
+          - GraphQL subscriptions
+          - Plain HTTP form posts
+        answerIndex: 0
+        explanation: The specification defines JSON-RPC 2.0 messages, stateless self-contained requests and per-request capability negotiation.
+        sourceUrl: https://modelcontextprotocol.io/specification/2026-07-28
+      - id: a4-q4
+        question: Which harness record accepts AGENTS.md, GEMINI.md or .agents/rules/*.md as rule files?
+        choices:
+          - Antigravity CLI
+          - OpenCode
+          - Claude Code
+          - Cursor
+        answerIndex: 0
+        explanation: The verified record for Antigravity CLI lists AGENTS.md, GEMINI.md or .agents/rules/*.md as its rule files.
+        sourceUrl: https://antigravity.google/docs/rules
+      - id: a4-q5
+        question: According to the feature-plan playbook, what must happen before a dependency is added?
+        choices:
+          - Ask first and name what it replaces
+          - Nothing; the lockfile explains it
+          - Only list the version number
+          - Link the vendor's marketing page
+        answerIndex: 0
+        explanation: The playbook rule is to ask before adding a dependency and to name what it replaces.
+        sourceUrl: https://cs-pathway.vercel.app/playbook/pb-plan-feature
+    proof:
+      title: Write a runbook for a task that needs more than one agent
+      brief: Pick a task in a project you own that is wide enough to split (for example two independent features, or a migration with a research phase). Use the planner to define roles, file boundaries, an iteration cap, human gates and the handoff contract. Run the plan if you can; otherwise record why you kept it on one agent.
+      evidence: The planner's Markdown runbook, the file boundaries per role, the gates you kept, and a one-paragraph note on what you would do differently.
+      rubric:
+        - criterion: Split decision
+          levels:
+            0: Split with no reason.
+            1: A reason is given but the roles overlap.
+            2: Disjoint file boundaries and roles are stated.
+            3: The plan also says when a single agent would have been better.
+        - criterion: Caps and gates
+          levels:
+            0: No limits and no human gates.
+            1: Either a cap or a gate, not both.
+            2: Iteration cap and a plan-approval gate are written.
+            3: High-risk paths add a human verification and merge gate.
+        - criterion: Handoff
+          levels:
+            0: No handoff contract.
+            1: A prompt without inputs or expected evidence.
+            2: Files, inputs and expected evidence are named for each role.
+            3: The reviewer role has a checklist tied to the verification command.
+    whyItMatters: Parallel agents multiply both output and confusion. Roles, file boundaries, caps and gates are what keep a split task reviewable.
+
+  - id: a5-review
+    order: 5
+    title: Review is the real skill
+    summary: "The diff is a proposal, not a result. Read it like the author is in a hurry: check scope, tests, new dependencies and sensitive files, then accept or reject with a reason the next agent can act on."
+    objectives:
+      - Triage a diff against the request and the allowed files.
+      - Spot scope creep, an unannounced dependency and a missing test.
+      - Run the verification command instead of trusting a summary.
+      - Reject a change with a reason the next agent can act on.
+    prerequisites: [a4-orchestrate]
+    estHours: { min: 3, max: 5 }
+    claimIds: [E1, C3]
+    resources:
+      - title: Agent Skills specification
+        publisher: Agent Skills
+        url: https://agentskills.io/specification
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: Third-party skills are code and instructions you did not write; the spec shows what a skill contains before it loads.
+      - title: Model Context Protocol specification, 2026-07-28
+        publisher: Model Context Protocol
+        url: https://modelcontextprotocol.io/specification/2026-07-28
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: The spec for tools an agent can call; understand what a connection can do before approving it.
+      - title: "AGENTS.md — a README for agents"
+        publisher: AGENTS.md
+        url: https://agents.md/
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: false
+        why: Where the verification rule and boundaries you review against should be written down.
+      - title: "Claude Code: memory and project rules"
+        publisher: Anthropic
+        url: https://code.claude.com/docs/en/memory
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: Vendor documentation for the rule file precedence that determines which instructions the agent actually read.
+    cheatsheetIds: [agent-spec-prompt, agents-md]
+    playbookIds: [pb-plan-feature, pb-auth]
+    lab: diff-triage
+    quiz:
+      - id: a5-q1
+        question: A diff adds a dependency the plan never named. What should the reviewer do first?
+        choices:
+          - Stop and check why it exists, what it replaces and whether it is needed
+          - Accept it because the build passes
+          - Rename the import
+          - Delete the lockfile
+        answerIndex: 0
+        explanation: The feature-plan rule is to ask before adding a dependency and name what it replaces; a passing build does not justify an unannounced dependency.
+        sourceUrl: https://cs-pathway.vercel.app/playbook/pb-plan-feature
+      - id: a5-q2
+        question: Which evidence best proves a behaviour change works?
+        choices:
+          - A test that failed before the change and passes after it
+          - A summary that says the agent is confident
+          - A passing build with no new tests
+          - A screenshot of the plan
+        answerIndex: 0
+        explanation: The playbook rule is that every behaviour change needs a test that failed before it.
+        sourceUrl: https://cs-pathway.vercel.app/playbook/pb-plan-feature
+      - id: a5-q3
+        question: What does the SKILL.md description tell an agent before it loads a skill?
+        choices:
+          - What the skill does and when to use it
+          - The licence of the skill
+          - The size of the repository
+          - The name of the model vendor
+        answerIndex: 0
+        explanation: The description field is required and describes what the skill does and when to use it.
+        sourceUrl: https://agentskills.io/specification
+      - id: a5-q4
+        question: Which format does the 2026-07-28 MCP specification define for messages?
+        choices:
+          - JSON-RPC 2.0
+          - Markdown tables
+          - SOAP envelopes
+          - CSV rows
+        answerIndex: 0
+        explanation: The specification defines JSON-RPC 2.0 messages, stateless self-contained requests and per-request capability negotiation.
+        sourceUrl: https://modelcontextprotocol.io/specification/2026-07-28
+      - id: a5-q5
+        question: Which statement about instruction files in Claude Code is correct?
+        choices:
+          - CLAUDE.md takes precedence; AGENTS.md is read as a fallback when no CLAUDE.md exists
+          - AGENTS.md always overrides CLAUDE.md
+          - Claude Code ignores both files
+          - Only a global file is read
+        answerIndex: 0
+        explanation: Claude Code reads CLAUDE.md in the working directory or above it, and AGENTS.md applies when no CLAUDE.md exists.
+        sourceUrl: https://code.claude.com/docs/en/memory
+    proof:
+      title: Triage a real agent diff end to end
+      brief: "Take a real diff an agent produced for you (or generate one on a small task). Write a review note: what was asked, what the diff touches, which checks passed, which signals were missing and your decision — accept, reject or request a smaller change. If you reject, write the reason the next agent can act on."
+      evidence: The diff summary, the verification command output and the review note with your decision and reason.
+      rubric:
+        - criterion: Scope check
+          levels:
+            0: No file list and no comparison with the request.
+            1: The diff is summarised without checking scope.
+            2: Every touched file is compared with the request and allowed paths.
+            3: Scope creep or drift is named with the file that caused it.
+        - criterion: Evidence
+          levels:
+            0: Accepted on the agent's word.
+            1: A build passed; no test covers the change.
+            2: The verification command was run and its output kept.
+            3: A new dependency or sensitive path was checked explicitly.
+        - criterion: Decision
+          levels:
+            0: No decision recorded.
+            1: A decision without reasons.
+            2: Accept or reject with a reason tied to the checklist.
+            3: The rejection names the smallest change that would be acceptable.
+    whyItMatters: The model can write the diff faster than anyone can read it. Review is where scope, tests and security are decided; a rejection with a clear reason is cheaper than a bug in production.
+
+  - id: a6-ship
+    order: 6
+    title: Ship one feature through the loop
+    summary: "The proof project: take one small feature from request to merged change using the loop, the six-file harness, a planner runbook and a review. Submit the run record."
+    objectives:
+      - Write the request, the plan and the constraints before edits start.
+      - Keep a run record of the prompts, diffs, verification output and review decisions.
+      - Submit the proof with the repository link and a rubric self-score.
+      - Explain one thing you rejected and why.
+    prerequisites: [a5-review]
+    estHours: { min: 4, max: 8 }
+    claimIds: [E1, C3]
+    resources:
+      - title: "AGENTS.md — a README for agents"
+        publisher: AGENTS.md
+        url: https://agents.md/
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: false
+        why: The instruction format you will link in your proof repository.
+      - title: "Codex CLI: AGENTS.md guide"
+        publisher: OpenAI
+        url: https://developers.openai.com/codex/guides/agents-md
+        format: docs
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: true
+        why: Vendor documentation for how your harness layers AGENTS.md files when you run the proof.
+      - title: Signum six-file harness scaffold (v4.21.10)
+        publisher: Signum (heurema)
+        url: https://github.com/heurema/signum/tree/v4.21.10
+        format: repository
+        price: free
+        lastVerifiedAt: 2026-12-24
+        officialVendor: false
+        why: The six-file scaffold you can reuse to produce the healthy context for the proof repository.
+    cheatsheetIds: [agents-md, agent-spec-prompt]
+    playbookIds: [pb-plan-feature, pb-docs-lookup]
+    lab: run-record
+    quiz:
+      - id: a6-q1
+        question: Which six-file harness document defines the bar for done and the review policy?
+        choices:
+          - docs/QUALITY_SCORE.md
+          - docs/PLANS.md
+          - ARCHITECTURE.md
+          - AGENTS.md
+        answerIndex: 0
+        explanation: docs/QUALITY_SCORE.md holds the definition of done, quality dimensions and the review policy.
+        sourceUrl: https://github.com/heurema/signum/tree/v4.21.10
+      - id: a6-q2
+        question: Which fields belong in the scaffolded frontmatter?
+        choices:
+          - status, owner, last_reviewed, review_cadence
+          - title, tags, license, version
+          - name, description, tools, model
+          - author, date, branch, commit
+        answerIndex: 0
+        explanation: Every scaffolded document opens with status, owner, last_reviewed and review_cadence so staleness is visible.
+        sourceUrl: https://github.com/heurema/signum/tree/v4.21.10
+      - id: a6-q3
+        question: In Claude Code, which file is read first when CLAUDE.md and AGENTS.md both exist?
+        choices:
+          - CLAUDE.md
+          - AGENTS.md
+          - docs/PLANS.md
+          - ARCHITECTURE.md
+        answerIndex: 0
+        explanation: Claude Code reads CLAUDE.md in the working directory or above it; AGENTS.md is the fallback when no CLAUDE.md exists.
+        sourceUrl: https://code.claude.com/docs/en/memory
+      - id: a6-q4
+        question: What does the 2026-07-28 MCP specification use for messages?
+        choices:
+          - JSON-RPC 2.0
+          - REST XML
+          - WebSockets only
+          - gRPC
+        answerIndex: 0
+        explanation: The specification defines JSON-RPC 2.0 messages, stateless self-contained requests and per-request capability negotiation.
+        sourceUrl: https://modelcontextprotocol.io/specification/2026-07-28
+      - id: a6-q5
+        question: What file must an Agent Skill directory contain?
+        choices:
+          - SKILL.md
+          - AGENTS.md
+          - PLANS.md
+          - RELIABILITY.md
+        answerIndex: 0
+        explanation: An Agent Skill is a directory containing a required SKILL.md file with YAML frontmatter and Markdown instructions.
+        sourceUrl: https://agentskills.io/specification
+    proof:
+      title: The run record
+      brief: "Ship one small feature through the full loop and submit the run record: the request and constraints, the plan, the diff, the verification command output, the review decisions and your rubric self-score. Use a real repository you own, with the six-file harness (or at least AGENTS.md and one more file) committed alongside."
+      evidence: A public repository link with the run record file and the verification output, plus your rubric self-score.
+      rubric:
+        - criterion: Harness
+          levels:
+            0: No context files in the repository.
+            1: Only AGENTS.md, without commands or boundaries.
+            2: AGENTS.md plus at least one more of the six files with real content.
+            3: All six scaffolded, truthful where filled and with frontmatter.
+        - criterion: Loop discipline
+          levels:
+            0: Edits accepted with no plan.
+            1: A plan was requested but not reviewed.
+            2: The plan was reviewed before edits and verification ran.
+            3: One suggestion was rejected with a written reason and a safer alternative shipped.
+        - criterion: Run record
+          levels:
+            0: No run record.
+            1: Only a short summary.
+            2: The record lists the request, plan, diff and verification output.
+            3: The record also notes the review decisions and one thing to change next time.
+    whyItMatters: A run record is evidence you can review later and show to someone else. It turns an agent session into a project artifact.

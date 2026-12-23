@@ -7,7 +7,7 @@ import { cx } from '@/lib/format'
 import { Button } from '@/components/ui/Button'
 import { InlineText } from '@/components/InlineText'
 
-export function Quiz({ module }: { module: Module }) {
+export function Quiz({ module }: { module: Pick<Module, 'id' | 'quiz'> }) {
   const state = useGuestState()
   const previous = state.quizzes[module.id]
   const [answers, setAnswers] = useState<Record<string, number>>({})
@@ -50,8 +50,11 @@ export function Quiz({ module }: { module: Module }) {
 
       {previous ? (
         <p className="mb-4 text-xs text-faint">
-          Last attempt: <span className="text-muted">{previous.score}/{previous.total}</span> on{' '}
-          {formatDate(previous.takenAt.slice(0, 10))}.
+          Last attempt:{' '}
+          <span className="text-muted">
+            {previous.score}/{previous.total}
+          </span>{' '}
+          on {formatDate(previous.takenAt.slice(0, 10))}.
         </p>
       ) : null}
 
@@ -72,11 +75,12 @@ export function Quiz({ module }: { module: Module }) {
                 {question.choices.map((choice, choiceIndex) => {
                   const isChosen = chosen === choiceIndex
                   const isAnswer = question.answerIndex === choiceIndex
-                  const badge = revealed && isAnswer
-                    ? { label: 'Correct', className: 'text-accent', Icon: CheckCircle2 }
-                    : revealed && isChosen && !isAnswer
-                      ? { label: 'Your answer', className: 'text-danger', Icon: XCircle }
-                      : null
+                  const badge =
+                    revealed && isAnswer
+                      ? { label: 'Correct', className: 'text-accent', Icon: CheckCircle2 }
+                      : revealed && isChosen && !isAnswer
+                        ? { label: 'Your answer', className: 'text-danger', Icon: XCircle }
+                        : null
                   return (
                     <div
                       key={choice}

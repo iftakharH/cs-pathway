@@ -190,3 +190,49 @@ test('career checklist persists and route metadata updates on navigation', async
   await expect(page.getByRole('checkbox').first()).toBeChecked()
   await expect(page).toHaveTitle(/Career/)
 })
+
+test('ai coding track: the six-file builder persists and the proof saves', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('link', { name: 'AI coding' }).first().click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('AI coding engine')
+  await page
+    .getByRole('button', { name: /The six-file harness/ })
+    .first()
+    .click()
+  await expect(page.getByRole('link', { name: /Open module 2/ })).toBeVisible()
+
+  await page.getByRole('link', { name: /Open module 2/ }).click()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('The six-file harness')
+
+  await page.getByRole('button', { name: 'Load example project' }).click()
+  await page.getByRole('tab', { name: 'RELIABILITY.md' }).click()
+  await expect(page.locator('#harness-panel pre')).toContainText('Critical user journeys')
+  await page.getByRole('tab', { name: 'AGENTS.md' }).click()
+  await page.getByLabel('Project name').fill('my-notes')
+  await expect(page.locator('#harness-panel pre')).toContainText('my-notes')
+  await page.reload()
+  await expect(page.getByLabel('Project name')).toHaveValue('my-notes')
+  await expect(page.locator('#harness-panel pre')).toContainText('my-notes')
+
+  const quizGroups = page.locator('#quiz fieldset').filter({ hasText: /Question \d of 5/ })
+  const count = await quizGroups.count()
+  expect(count).toBe(5)
+  for (let index = 0; index < count; index += 1) {
+    await quizGroups.nth(index).getByRole('radio').first().check()
+  }
+  await expect(page.getByText(/You scored \d\/5/)).toBeVisible()
+
+  const proof = page.locator('#proof')
+  const radios = proof.getByRole('radio')
+  const total = await radios.count()
+  for (let index = 0; index < total; index += 4) {
+    await radios.nth(index + 2).check()
+  }
+  await proof.locator('#repo-a2-harness').fill('https://github.com/example/harness')
+  await proof.getByRole('button', { name: 'Save and mark done' }).click()
+  await expect(proof.getByText('You marked this module done.')).toBeVisible()
+
+  await page.reload()
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('The six-file harness')
+  await expect(page.locator('#proof').getByText('You marked this module done.')).toBeVisible()
+})

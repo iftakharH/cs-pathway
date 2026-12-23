@@ -3,6 +3,7 @@ import { join } from 'node:path'
 import { parse } from 'yaml'
 import type { ZodType } from 'zod'
 import {
+  AiCodingFileSchema,
   BANNED_PHRASES,
   CheatsheetsFileSchema,
   ClaimsFileSchema,
@@ -52,7 +53,9 @@ function readCollection<T>(
   const result = schema.safeParse(readYaml(path))
   if (!result.success) {
     for (const issue of result.error.issues) {
-      errors.push(`${label} (content/${file}): ${issue.path.join('.') || '(root)'} — ${issue.message}`)
+      errors.push(
+        `${label} (content/${file}): ${issue.path.join('.') || '(root)'} — ${issue.message}`,
+      )
     }
     return null
   }
@@ -123,7 +126,9 @@ function checkClaimRules(claims: Claim[], sources: Source[], errors: string[], w
     if (claim.kind === 'forecast') {
       if (!claim.forecastBy) errors.push(`claims: ${claim.id} is a forecast without forecastBy`)
       if (!claim.falsifiedBy) {
-        errors.push(`claims: ${claim.id} is a forecast without falsifiedBy (what would disprove it)`)
+        errors.push(
+          `claims: ${claim.id} is a forecast without falsifiedBy (what would disprove it)`,
+        )
       }
     }
 
@@ -148,6 +153,11 @@ function scanBannedPhrases(content: Content, errors: string[]) {
     ]),
     ...content.trends.map((trend) => ({ where: `trend ${trend.id}`, text: trend.body })),
     ...content.playbook.map((entry) => ({ where: `playbook ${entry.id}`, text: entry.summary })),
+    { where: 'ai-coding track lede', text: content.aiCoding.track.lede },
+    ...content.aiCoding.modules.flatMap((module) => [
+      { where: `ai-coding ${module.id} summary`, text: module.summary },
+      { where: `ai-coding ${module.id} whyItMatters`, text: module.whyItMatters },
+    ]),
   ]
 
   for (const surface of surfaces) {
@@ -182,17 +192,26 @@ export function loadContent(): LoadResult {
     return result.data
   })()
 
+  const aiCoding = readCollection('ai-coding.yaml', AiCodingFileSchema, 'ai-coding', errors) ?? null
   const phases = readCollection('phases.yaml', PhasesFileSchema, 'phases', errors)?.phases ?? null
-  const sources = readCollection('sources.yaml', SourcesFileSchema, 'sources', errors)?.sources ?? null
+  const sources =
+    readCollection('sources.yaml', SourcesFileSchema, 'sources', errors)?.sources ?? null
   const claims = readCollection('claims.yaml', ClaimsFileSchema, 'claims', errors)?.claims ?? null
-  const playbook = readCollection('playbook.yaml', PlaybookFileSchema, 'playbook', errors)?.entries ?? null
+  const playbook =
+    readCollection('playbook.yaml', PlaybookFileSchema, 'playbook', errors)?.entries ?? null
   const harnesses =
     readCollection('harnesses.yaml', HarnessesFileSchema, 'harnesses', errors)?.harnesses ?? null
   const glossary =
     readCollection('glossary.yaml', GlossaryFileSchema, 'glossary', errors)?.terms ?? null
   const trends = readCollection('trends.yaml', TrendsFileSchema, 'trends', errors)?.trends ?? null
 
-  const modules = readDirCollection('modules', ModulesFileSchema, 'modules', errors, (data) => data.modules)
+  const modules = readDirCollection(
+    'modules',
+    ModulesFileSchema,
+    'modules',
+    errors,
+    (data) => data.modules,
+  )
   const cheatsheets = readDirCollection(
     'cheatsheets',
     CheatsheetsFileSchema,
@@ -201,11 +220,35 @@ export function loadContent(): LoadResult {
     (data) => data.entries,
   )
 
-  if (!site || !phases || !sources || !claims || !modules || !cheatsheets || !playbook || !harnesses || !glossary || !trends) {
+  if (
+    !site ||
+    !phases ||
+    !sources ||
+    !claims ||
+    !modules ||
+    !cheatsheets ||
+    !playbook ||
+    !harnesses ||
+    !glossary ||
+    !trends ||
+    !aiCoding
+  ) {
     return { content: null, errors, warnings }
   }
 
-  const content: Content = { site, phases, sources, claims, modules, cheatsheets, playbook, harnesses, glossary, trends }
+  const content: Content = {
+    site,
+    phases,
+    sources,
+    claims,
+    modules,
+    aiCoding,
+    cheatsheets,
+    playbook,
+    harnesses,
+    glossary,
+    trends,
+  }
 
   // ---- unique ids and references ----
   const sourceIds = new Set<string>()
@@ -249,10 +292,12 @@ export function loadContent(): LoadResult {
     orders.add(module.order)
     ordersByPhase.set(module.phase, orders)
 
-    if (!phaseIds.has(module.phase)) errors.push(`modules: ${module.id} has unknown phase ${module.phase}`)
+    if (!phaseIds.has(module.phase))
+      errors.push(`modules: ${module.id} has unknown phase ${module.phase}`)
 
     for (const claimId of module.claimIds) {
-      if (!claimIds.has(claimId)) errors.push(`modules: ${module.id} references unknown claim ${claimId}`)
+      if (!claimIds.has(claimId))
+        errors.push(`modules: ${module.id} references unknown claim ${claimId}`)
     }
     for (const cheatId of module.cheatsheetIds) {
       if (!cheatIds.has(cheatId)) {
@@ -265,7 +310,8 @@ export function loadContent(): LoadResult {
       }
     }
     for (const prerequisite of module.prerequisites) {
-      if (prerequisite === module.id) errors.push(`modules: ${module.id} lists itself as a prerequisite`)
+      if (prerequisite === module.id)
+        errors.push(`modules: ${module.id} lists itself as a prerequisite`)
       const target = modules.find((candidate) => candidate.id === prerequisite)
       if (!target) {
         errors.push(`modules: ${module.id} references unknown prerequisite ${prerequisite}`)
@@ -279,22 +325,94 @@ export function loadContent(): LoadResult {
     const free = module.resources.filter((resource) => resource.price === 'free')
     const official = module.resources.filter((resource) => resource.officialVendor)
     if (free.length === 0) errors.push(`modules: ${module.id} needs at least one free resource`)
-    if (official.length === 0) errors.push(`modules: ${module.id} needs at least one official resource`)
+    if (official.length === 0)
+      errors.push(`modules: ${module.id} needs at least one official resource`)
     if (new Set(module.quiz.map((q) => q.id)).size !== module.quiz.length) {
       errors.push(`modules: ${module.id} has duplicate quiz ids`)
     }
     if (module.phase === 'S' && !module.riskNote) {
       errors.push(`modules: ${module.id} is a startup module and needs a riskNote`)
     }
-    if (module.proof.rubric.length < 3) errors.push(`modules: ${module.id} needs at least 3 rubric criteria`)
+    if (module.proof.rubric.length < 3)
+      errors.push(`modules: ${module.id} needs at least 3 rubric criteria`)
+  }
+
+  // ---- AI coding track ----
+  const aiIds = new Set<string>()
+  if (aiCoding.modules.length !== 6) {
+    errors.push(`ai-coding: expected 6 modules, found ${aiCoding.modules.length}`)
+  }
+  const aiOrders = new Set<number>()
+  for (const module of aiCoding.modules) {
+    if (aiIds.has(module.id) || moduleIds.has(module.id)) {
+      errors.push(`ai-coding: duplicate id ${module.id}`)
+    }
+    aiIds.add(module.id)
+    if (!/^a\d[a-z0-9-]*$/.test(module.id)) {
+      errors.push(`ai-coding: ${module.id} should look like a1-loop`)
+    }
+    if (aiOrders.has(module.order)) {
+      errors.push(`ai-coding: ${module.id} reuses order ${module.order}`)
+    }
+    aiOrders.add(module.order)
+    if (module.order < 1 || module.order > 6) {
+      errors.push(`ai-coding: ${module.id} order must be between 1 and 6`)
+    }
+    for (const claimId of module.claimIds) {
+      if (!claimIds.has(claimId)) {
+        errors.push(`ai-coding: ${module.id} references unknown claim ${claimId}`)
+      }
+    }
+    for (const cheatId of module.cheatsheetIds) {
+      if (!cheatIds.has(cheatId)) {
+        errors.push(`ai-coding: ${module.id} references unknown cheatsheet ${cheatId}`)
+      }
+    }
+    for (const playbookId of module.playbookIds) {
+      if (!playbookIds.has(playbookId)) {
+        errors.push(`ai-coding: ${module.id} references unknown playbook entry ${playbookId}`)
+      }
+    }
+    const free = module.resources.filter((resource) => resource.price === 'free')
+    const official = module.resources.filter((resource) => resource.officialVendor)
+    if (free.length === 0) errors.push(`ai-coding: ${module.id} needs at least one free resource`)
+    if (official.length === 0) {
+      errors.push(`ai-coding: ${module.id} needs at least one official resource`)
+    }
+    if (new Set(module.quiz.map((q) => q.id)).size !== module.quiz.length) {
+      errors.push(`ai-coding: ${module.id} has duplicate quiz ids`)
+    }
+    if (module.proof.rubric.length < 3) {
+      errors.push(`ai-coding: ${module.id} needs at least 3 rubric criteria`)
+    }
+  }
+  for (const module of aiCoding.modules) {
+    for (const prerequisite of module.prerequisites) {
+      if (prerequisite === module.id) {
+        errors.push(`ai-coding: ${module.id} lists itself as a prerequisite`)
+        continue
+      }
+      const inTrack = aiCoding.modules.find((candidate) => candidate.id === prerequisite)
+      if (inTrack) {
+        if (inTrack.order >= module.order) {
+          errors.push(`ai-coding: ${module.id} depends on later track module ${prerequisite}`)
+        }
+        continue
+      }
+      if (!modules.some((candidate) => candidate.id === prerequisite)) {
+        errors.push(`ai-coding: ${module.id} references unknown prerequisite ${prerequisite}`)
+      }
+    }
   }
 
   for (const entry of cheatsheets) {
     for (const other of entry.seeAlso) {
-      if (!cheatIds.has(other)) errors.push(`cheatsheets: ${entry.id} seeAlso references unknown ${other}`)
+      if (!cheatIds.has(other))
+        errors.push(`cheatsheets: ${entry.id} seeAlso references unknown ${other}`)
     }
     for (const tag of entry.tags) {
-      if (tag.trim() !== tag) errors.push(`cheatsheets: ${entry.id} has a tag with stray whitespace`)
+      if (tag.trim() !== tag)
+        errors.push(`cheatsheets: ${entry.id} has a tag with stray whitespace`)
     }
     if (entry.tool.verifiedOn > today()) {
       errors.push(`cheatsheets: ${entry.id} tool verifiedOn is in the future`)
@@ -303,7 +421,8 @@ export function loadContent(): LoadResult {
 
   for (const entry of playbook) {
     for (const tool of entry.tools) {
-      if (tool.verifiedOn > today()) errors.push(`playbook: ${entry.id} tool ${tool.name} verified in the future`)
+      if (tool.verifiedOn > today())
+        errors.push(`playbook: ${entry.id} tool ${tool.name} verified in the future`)
       if (!tool.verified && tool.install) {
         warnings.push(`playbook: ${entry.id} hides an unverified install line for ${tool.name}`)
       }
@@ -312,7 +431,8 @@ export function loadContent(): LoadResult {
 
   for (const trend of trends) {
     for (const claimId of trend.claimIds) {
-      if (!claimIds.has(claimId)) errors.push(`trends: ${trend.id} references unknown claim ${claimId}`)
+      if (!claimIds.has(claimId))
+        errors.push(`trends: ${trend.id} references unknown claim ${claimId}`)
     }
     if (trend.level === 'forecast' && !trend.falsifiedBy) {
       errors.push(`trends: ${trend.id} is a forecast and needs falsifiedBy`)

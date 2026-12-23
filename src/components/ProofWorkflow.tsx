@@ -17,7 +17,7 @@ function isValidHttps(value: string): boolean {
   }
 }
 
-export function ProofWorkflow({ module }: { module: Module }) {
+export function ProofWorkflow({ module }: { module: Pick<Module, 'id' | 'proof'> }) {
   const state = useGuestState()
   const previous = state.proofs[module.id]
   const status = state.progress[module.id]?.status
@@ -47,7 +47,9 @@ export function ProofWorkflow({ module }: { module: Module }) {
     }
     if (markDone) {
       if (!repoUrl.trim() && !demoUrl.trim()) {
-        setError('Add at least one link — a repository or a live demo — before marking the module done.')
+        setError(
+          'Add at least one link — a repository or a live demo — before marking the module done.',
+        )
         return
       }
       if (scoredCount < module.proof.rubric.length) {
@@ -205,12 +207,18 @@ export function ProofWorkflow({ module }: { module: Module }) {
         </div>
 
         {error ? (
-          <p role="alert" className="mt-3 rounded-sm border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger">
+          <p
+            role="alert"
+            className="mt-3 rounded-sm border border-danger/30 bg-danger-soft px-3 py-2 text-sm text-danger"
+          >
             {error}
           </p>
         ) : null}
         {saved ? (
-          <p role="status" className="mt-3 rounded-sm border border-accent/30 bg-accent-soft px-3 py-2 text-sm text-ink">
+          <p
+            role="status"
+            className="mt-3 rounded-sm border border-accent/30 bg-accent-soft px-3 py-2 text-sm text-ink"
+          >
             {saved}
           </p>
         ) : null}

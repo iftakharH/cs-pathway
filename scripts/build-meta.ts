@@ -6,6 +6,7 @@ import {
   STATIC_ROUTE_META,
   buildMetaTags,
   cheatsheetRouteMeta,
+  aiCodingModuleRouteMeta,
   moduleRouteMeta,
   phaseRouteMeta,
   playbookRouteMeta,
@@ -49,6 +50,7 @@ function main() {
   }))
   for (const phase of content.phases) metas.push(phaseRouteMeta(phase))
   for (const module of content.modules) metas.push(moduleRouteMeta(module))
+  for (const module of content.aiCoding.modules) metas.push(aiCodingModuleRouteMeta(module))
   for (const entry of content.cheatsheets) metas.push(cheatsheetRouteMeta(entry))
   for (const entry of content.playbook) {
     if (entry.id === 'security') continue

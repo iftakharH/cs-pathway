@@ -30,6 +30,7 @@ function main() {
   emit('SOURCES', 'Source', content.sources, true)
   emit('CLAIMS', 'Claim', content.claims, true)
   emit('MODULES', 'Module', content.modules, true)
+  emit('AICODING', 'AiCodingFile', content.aiCoding)
   emit('CHEATSHEETS', 'CheatEntry', content.cheatsheets, true)
   emit('PLAYBOOK', 'PlaybookEntry', content.playbook, true)
   emit('HARNESSES', 'Harness', content.harnesses, true)
@@ -84,6 +85,10 @@ function main() {
       trends: content.trends.length,
     },
     moduleIds: content.modules.map((module) => module.id),
+    aiCoding: {
+      moduleIds: content.aiCoding.modules.map((module) => module.id),
+      quizCount: content.aiCoding.modules.reduce((total, module) => total + module.quiz.length, 0),
+    },
     cheatIds: content.cheatsheets.map((entry) => entry.id),
     playbookIds: content.playbook.map((entry) => entry.id),
     claimIds: content.claims.map((claim) => claim.id),
@@ -107,6 +112,7 @@ function main() {
     '/',
     '/start',
     '/path',
+    '/ai-coding',
     '/plan',
     '/cheatsheets',
     '/startup',
@@ -129,6 +135,7 @@ function main() {
     '/privacy',
     ...content.phases.map((phase) => `/phase/${phase.id}`),
     ...content.modules.map((module) => `/module/${module.id}`),
+    ...content.aiCoding.modules.map((module) => `/ai-coding/${module.id}`),
     ...content.cheatsheets.map((entry) => `/cheatsheet/${entry.id}`),
     ...manifest.topicSlugs.map((slug) => `/cheatsheets/${slug}`),
     ...content.playbook
@@ -153,6 +160,7 @@ function main() {
     '',
     '## Start here',
     `- [The path](${base}/path): five phases, ${manifest.counts.modules} modules and a proof at the end of every phase.`,
+    `- [AI coding](${base}/ai-coding): ${content.aiCoding.modules.length} modules on coding agents, the six-file harness, orchestration and review, each with a lab you operate in the browser.`,
     `- [Verification](${base}/verification): every claim, source, harness row and tool stamp with dates.`,
     `- [Methodology](${base}/methodology): how evidence is graded and when it is re-checked.`,
     `- [Career](${base}/career): turn proof projects into resume lines, interview stories and a job-search checklist.`,
@@ -186,6 +194,16 @@ function main() {
     ),
     '',
   ]
+  const llmsAiCoding = [
+    '## AI coding',
+    `- [${content.aiCoding.track.title}](${base}/ai-coding): ${content.aiCoding.track.summary}`,
+    ...content.aiCoding.modules.map(
+      (module) =>
+        `- [${module.title}](${base}/ai-coding/${module.id}): ${module.summary} ` +
+        `(lab: ${module.lab}; ${module.quiz.length} sourced questions; proof: ${module.proof.title})`,
+    ),
+    '',
+  ]
   const llmsCheatsheets = [
     '## Cheatsheets',
     ...content.cheatsheets.map(
@@ -199,6 +217,7 @@ function main() {
   const llmsFull = [
     ...llmsIntro,
     ...llmsPhases,
+    ...llmsAiCoding,
     ...llmsModules,
     ...llmsCheatsheets,
     ...llmsTrust,
@@ -207,7 +226,7 @@ function main() {
   writeFileSync(join(process.cwd(), 'public', 'llms-full.txt'), llmsFull, 'utf8')
 
   console.log(
-    `content: ${manifest.counts.modules} modules · ${manifest.counts.cheatsheets} cheatsheets · ` +
+    `content: ${manifest.counts.modules} modules (+${content.aiCoding.modules.length} AI coding) · ${manifest.counts.cheatsheets} cheatsheets · ` +
       `${manifest.counts.claims} claims · ${manifest.counts.sources} sources · ` +
       `${manifest.quizCount} quiz questions · ${manifest.runnableSnippets} executable snippets`,
   )

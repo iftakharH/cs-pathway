@@ -28,6 +28,11 @@ export const STATIC_ROUTE_META: Record<string, StaticMeta> = {
     description:
       'Five scenario questions and a self-rating place you at the right phase of the 2027 computer-science roadmap.',
   },
+  '/ai-coding': {
+    title: 'AI coding engine ? cs-pathway',
+    description:
+      'Six modules on working with coding agents: the loop, the six-file harness, choosing a harness, orchestrating more than one agent, review and a run-record proof.',
+  },
   '/path': {
     title: 'The 2027 CS path — cs-pathway',
     description:
@@ -190,6 +195,18 @@ export function moduleRouteMeta(module: { id: string; title: string; summary: st
   return {
     path: `/module/${module.id}`,
     title: `${module.title} — cs-pathway`,
+    description: truncate(module.summary),
+  }
+}
+
+export function aiCodingModuleRouteMeta(module: {
+  id: string
+  title: string
+  summary: string
+}): RouteMeta {
+  return {
+    path: `/ai-coding/${module.id}`,
+    title: `${module.title} ? cs-pathway`,
     description: truncate(module.summary),
   }
 }

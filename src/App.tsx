@@ -18,6 +18,14 @@ const router = createBrowserRouter([
       { index: true, lazy: async () => ({ Component: (await import('@/pages/Home')).default }) },
       { path: 'start', lazy: async () => ({ Component: (await import('@/pages/Start')).default }) },
       { path: 'path', lazy: async () => ({ Component: (await import('@/pages/Path')).default }) },
+      {
+        path: 'ai-coding',
+        lazy: async () => ({ Component: (await import('@/pages/AiCoding')).default }),
+      },
+      {
+        path: 'ai-coding/:id',
+        lazy: async () => ({ Component: (await import('@/pages/AiCodingModule')).default }),
+      },
       { path: 'plan', lazy: async () => ({ Component: (await import('@/pages/Plan')).default }) },
       {
         path: 'phase/:id',

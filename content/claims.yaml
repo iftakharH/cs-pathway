@@ -149,3 +149,13 @@ claims:
     verifiedAt: 2026-11-05
     reviewAfter: 2027-02-05
     topics: [verification, careers]
+
+  - id: E2
+    statement: A six-file harness gives a coding agent typed answers before it edits&#58; AGENTS.md (where to read first and the rules), ARCHITECTURE.md (the system's real shape), docs/PLANS.md (work in flight), docs/RELIABILITY.md (what must keep working and how failure is detected), docs/SECURITY.md (trust boundaries and what cannot be touched) and docs/QUALITY_SCORE.md (the bar for done). All six carry the same frontmatter (status, owner, last_reviewed, review_cadence) so staleness is visible.
+    kind: editorial
+    confidence: medium
+    sourceIds: [src-signum-harness]
+    scope: Methodology guidance on project context files for coding agents
+    verifiedAt: 2026-12-24
+    reviewAfter: 2027-03-24
+    topics: [agents, context]

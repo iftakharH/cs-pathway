@@ -24,6 +24,7 @@ const primaryNav = [
   { to: '/cheatsheets', label: 'Cheatsheets' },
   { to: '/startup', label: 'Startup' },
   { to: '/playbook', label: 'Playbook' },
+  { to: '/ai-coding', label: 'AI coding' },
 ]
 
 const trustPrefixes = [
@@ -215,6 +216,7 @@ function Footer() {
             title="Learn"
             links={[
               { label: 'The path', to: '/path' },
+              { label: 'AI coding', to: '/ai-coding' },
               { label: 'Cheatsheets', to: '/cheatsheets' },
               { label: 'Startup phase', to: '/startup' },
               { label: 'Startup tools', to: '/tools' },
